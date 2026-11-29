@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap placeholder (será actualizado al configurar el dominio final)
+Sitemap: /sitemap.xml

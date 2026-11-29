@@ -1,0 +1,34 @@
+# Operating System files
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# Editor & IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup & Temporary files
+*.bak
+*.backup*
+*.tmp
+*.temp
+scratch/
+audit/
+audit_final/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Credentials
+.env
+.env.*
+!.env.example

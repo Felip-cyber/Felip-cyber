@@ -550,13 +550,17 @@
       background: #ffffff;
       box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
       border: 1px solid rgba(15, 23, 42, 0.08);
-      padding: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hero-main-img {
       width: 100%;
-      height: 380px;
-      object-fit: cover;
+      height: auto;
+      max-height: 480px;
+      object-fit: contain;
       border-radius: calc(var(--radius-lg) - 4px);
       display: block;
     }
@@ -1693,27 +1697,17 @@
           <!-- COLUMNA DERECHA: COMPOSICIÓN VISUAL PROFESIONAL CON BADGES -->
           <div class="hero-visual-col">
             <div class="hero-visual-card">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Emprendedora profesional gestionando proyectos digitales" class="hero-main-img" loading="eager">
+              <img src="assets/hero_tech_showcase.png" alt="Ecosistema digital: Diseño web, posicionamiento en Google, ChatGPT e IA para empresas" class="hero-main-img" loading="eager">
               
-              <!-- BADGES FLOTANTES INTERACTIVOS -->
-              <span class="floating-tech-badge badge-google">
-                <i class="fab fa-google" style="color:#4285F4; font-size:1.1rem;"></i>
-                <span>Google #1 Local</span>
+              <!-- BADGES FLOTANTES COMPLEMENTARIOS DE INGENIERÍA -->
+              <span class="floating-tech-badge badge-pos" style="bottom: 12px; left: -15px;">
+                <i class="fas fa-cash-register" style="color:var(--orange-primary); font-size:1.15rem;"></i>
+                <span>Software POS & Control</span>
               </span>
 
-              <span class="floating-tech-badge badge-chatgpt">
-                <i class="fas fa-robot" style="color:#10a37f; font-size:1.1rem;"></i>
-                <span>ChatGPT & IA 24/7</span>
-              </span>
-
-              <span class="floating-tech-badge badge-whatsapp">
-                <i class="fab fa-whatsapp" style="color:#25D366; font-size:1.25rem;"></i>
-                <span>WhatsApp Ventas</span>
-              </span>
-
-              <span class="floating-tech-badge badge-pos">
-                <i class="fas fa-cash-register" style="color:var(--orange-primary); font-size:1.1rem;"></i>
-                <span>Software & POS</span>
+              <span class="floating-tech-badge badge-google" style="top: 15px; right: -15px; left: auto;">
+                <i class="fas fa-bolt" style="color:var(--orange-bright); font-size:1.15rem;"></i>
+                <span>Carga Rápida &lt; 1s</span>
               </span>
             </div>
           </div>

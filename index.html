@@ -2183,6 +2183,7 @@
                   <span>Enviar por Correo</span>
                 </button>
               </div>
+              <div id="form-action-feedback" style="display: none; margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-size: 0.9rem; line-height: 1.5;"></div>
             </form>
           </div>
 
@@ -2562,72 +2563,100 @@
     // -------------------------------------------------------------------------
     function showFormNotice(msg, isError = true) {
       const box = document.getElementById('form-notice-box');
+      if (!box) return;
+      box.style.display = 'block';
       box.innerText = msg;
       box.className = isError ? 'form-notice error' : 'form-notice';
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function getValidatedFormData() {
+    function readFormData() {
       const name = document.getElementById('form-name').value.trim();
-      const company = document.getElementById('form-company').value.trim() || 'No especificada';
+      const company = document.getElementById('form-company').value.trim();
       const email = document.getElementById('form-email').value.trim();
       const country = document.getElementById('form-country').value.trim();
       const type = document.getElementById('form-type').value;
       const desc = document.getElementById('form-desc').value.trim();
       const budget = document.getElementById('form-budget').value;
+      const hasDetails = Boolean(name || company || email || country || desc);
+      return { name, company, email, country, type, desc, budget, hasDetails };
+    }
 
-      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    function showActionFeedback(html) {
+      const fb = document.getElementById('form-action-feedback');
+      if (!fb) return;
+      fb.innerHTML = html;
+      fb.style.display = 'block';
+    }
 
-      if (!name || !email || !country || !desc) {
-        showFormNotice('Por favor completa todos los campos obligatorios marcados con (*).');
-        return null;
+    function copyOfficialEmail() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(BRAND_CONFIG.email).then(() => {
+          const btn = document.getElementById('copy-email-inline-btn');
+          if (btn) btn.innerText = 'Copiado!';
+        });
       }
-
-      if (!emailPattern.test(email)) {
-        showFormNotice('Por favor ingresa un correo electrónico válido (ej: nombre@empresa.com).');
-        return null;
-      }
-
-      document.getElementById('form-notice-box').style.display = 'none';
-      return { name, company, email, country, type, desc, budget };
     }
 
     function submitByWhatsApp() {
-      const data = getValidatedFormData();
-      if (!data) return;
-
-      const msg = `*SOLICITUD DE COTIZACIÓN — ALIADO SOFT* 🚀\n\n` +
-                  `👤 *Nombre:* ${data.name}\n` +
-                  `🏢 *Empresa:* ${data.company}\n` +
-                  `📧 *Correo:* ${data.email}\n` +
-                  `📍 *Ubicación:* ${data.country}\n` +
-                  `⚙️ *Solución:* ${data.type}\n` +
-                  `💰 *Presupuesto:* ${data.budget}\n\n` +
-                  `📝 *Detalles del Proyecto:*\n${data.desc}\n\n` +
-                  `_Enviado desde el portal oficial aliadosoft.com_`;
+      const d = readFormData();
+      let msg;
+      if (d.hasDetails) {
+        msg = `*SOLICITUD DE COTIZACION - ALIADO SOFT*\n\n` +
+              `- Nombre: ${d.name || 'No especificado'}\n` +
+              `- Empresa: ${d.company || 'No especificada'}\n` +
+              `- Correo: ${d.email || 'No especificado'}\n` +
+              `- Ubicacion: ${d.country || 'No especificada'}\n` +
+              `- Solucion: ${d.type}\n` +
+              `- Presupuesto: ${d.budget}\n\n` +
+              `Detalles del Proyecto:\n${d.desc || 'Quiero recibir asesoria sobre mi proyecto.'}\n\n` +
+              `Enviado desde aliadosoft.com`;
+      } else {
+        msg = `Hola Aliado Soft, estoy en aliadosoft.com y quiero cotizar mi pagina web o software a medida.`;
+      }
 
       const waUrl = `https://wa.me/${BRAND_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showActionFeedback(
+        `<strong>Abriendo WhatsApp directo (+57 311 327 5086)...</strong> Si tu navegador bloquea ventanas emergentes, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;text-decoration:underline;">haz clic aqui para abrir el chat</a>.`
+      );
     }
 
     function submitByEmail() {
-      const data = getValidatedFormData();
-      if (!data) return;
+      const d = readFormData();
+      const subject = d.name
+        ? `Solicitud de Cotizacion: ${d.name} - ${d.type}`
+        : `Solicitud de Cotizacion - Aliado Soft`;
 
-      const subject = `Solicitud de Cotización: ${data.name} — ${data.type}`;
-      const body = `Hola Aliado Soft,\n\n` +
-                   `Deseo solicitar una cotización para un proyecto de software / web:\n\n` +
-                   `• Nombre: ${data.name}\n` +
-                   `• Empresa: ${data.company}\n` +
-                   `• Correo de Contacto: ${data.email}\n` +
-                   `• Ubicación: ${data.country}\n` +
-                   `• Tipo de Solución: ${data.type}\n` +
-                   `• Presupuesto Estimado: ${data.budget}\n\n` +
-                   `Descripción del Proyecto:\n${data.desc}\n\n` +
-                   `---\nEnviado desde aliadosoft.com`;
+      const body = d.hasDetails
+        ? `Hola Aliado Soft,\n\n` +
+          `Deseo solicitar una cotizacion para mi proyecto:\n\n` +
+          `- Nombre: ${d.name || 'No especificado'}\n` +
+          `- Empresa: ${d.company || 'No especificada'}\n` +
+          `- Correo de contacto: ${d.email || 'No especificado'}\n` +
+          `- Ubicacion: ${d.country || 'No especificada'}\n` +
+          `- Tipo de solucion: ${d.type}\n` +
+          `- Presupuesto estimado: ${d.budget}\n\n` +
+          `Descripcion del proyecto:\n${d.desc || 'Quiero recibir asesoria para mi proyecto.'}\n\n` +
+          `---\nEnviado desde aliadosoft.com`
+        : `Hola Aliado Soft,\n\nEstoy visitando aliadosoft.com y me gustaria recibir asesoria y cotizacion para mi proyecto.\n\nQuedo atento a su respuesta.`;
 
       const mailtoUrl = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoUrl;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(BRAND_CONFIG.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        window.location.href = mailtoUrl;
+      } else {
+        window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      showActionFeedback(
+        `<strong>Correo preparado para ${BRAND_CONFIG.email}</strong><br>` +
+        `<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en Gmail</a>` +
+        `<a href="${mailtoUrl}" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en App de Correo</a>` +
+        `<button type="button" id="copy-email-inline-btn" onclick="copyOfficialEmail()" style="background:#0f172a;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">Copiar correo</button>`
+      );
     }
 
     function handleFormSubmit(e) {

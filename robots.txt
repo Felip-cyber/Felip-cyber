@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap placeholder (será actualizado al configurar el dominio final)
-Sitemap: /sitemap.xml
+Sitemap: https://aliadosoft.com/sitemap.xml

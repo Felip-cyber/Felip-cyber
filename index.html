@@ -29,7 +29,7 @@
     "name": "Aliado Soft",
     "url": "https://aliadosoft.com",
     "email": "contacto@aliadosoft.com",
-    "description": "Firma de ingeniería de software especializada en desarrollo de software a medida, páginas web de alto impacto e inteligencia artificial.",
+    "description": "Estudio de desarrollo de software especializado en páginas web, catálogos digitales e inteligencia artificial.",
     "slogan": "Software a Medida, Páginas Web de Alto Impacto e Inteligencia Artificial.",
     "contactPoint": {
       "@type": "ContactPoint",
@@ -45,8 +45,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- FONT AWESOME ICONS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- FONT AWESOME ICONS (CARGA NO BLOQUEANTE PARA SAFARI / IPHONE) -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
   <style>
     /* ==========================================================================
@@ -1256,7 +1258,40 @@
     @media (max-width: 900px) {
       .contact-card-master {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 32px;
+      }
+    }
+
+    .contact-info-col,
+    .contact-form-col {
+      min-width: 0;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .contact-card-master {
+        padding: 20px 14px;
+        gap: 24px;
+      }
+      .contact-form-col {
+        padding: 18px 14px;
+      }
+      .wa-direct-banner {
+        padding: 14px 14px;
+        gap: 10px;
+      }
+      .wa-text-left strong {
+        font-size: 0.86rem;
+      }
+      .nav-brand {
+        white-space: nowrap;
+        font-size: 0.96rem;
+        gap: 8px !important;
+      }
+      .nav-btn-call {
+        padding: 8px 12px !important;
+        font-size: 0.72rem !important;
+        white-space: nowrap;
       }
     }
 
@@ -1310,6 +1345,14 @@
       text-decoration: none;
       transition: var(--transition-smooth);
       min-height: 48px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .wa-text-left {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .wa-direct-banner:hover {
@@ -1623,7 +1666,7 @@
   <nav class="site-nav" aria-label="Navegación principal">
     <div class="container nav-inner">
       <a href="#" class="nav-brand" style="display: inline-flex; align-items: center; gap: 10px;">
-        <img src="assets/logos/aliadosoft_icono_solo.png" alt="Logo Aliado Soft" style="width: 34px; height: 34px; border-radius: 8px; display: block;">
+        <img src="assets/logos/aliadosoft_icono_nav.png" alt="Logo Aliado Soft" width="34" height="34" style="width: 34px; height: 34px; border-radius: 8px; display: block;">
         <span id="nav-brand-name">Aliado Soft</span>
       </a>
 
@@ -1654,7 +1697,7 @@
   <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-header">
       <span class="mobile-nav-brand" style="display: inline-flex; align-items: center; gap: 10px;">
-        <img src="assets/logos/aliadosoft_icono_solo.png" alt="Logo Aliado Soft" style="width: 30px; height: 30px; border-radius: 7px; display: block;">
+        <img src="assets/logos/aliadosoft_icono_nav.png" alt="Logo Aliado Soft" width="30" height="30" style="width: 30px; height: 30px; border-radius: 7px; display: block;">
         <span id="mobile-brand-name">Aliado Soft</span>
       </span>
       <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Cerrar menú">&times;</button>
@@ -1715,7 +1758,7 @@
           <!-- COLUMNA DERECHA: COMPOSICIÓN VISUAL PROFESIONAL ORIGINAL -->
           <div class="hero-visual-col">
             <div class="hero-visual-card">
-              <img src="assets/hero_original_tech.jpg" alt="Ecosistema digital: Páginas web, posicionamiento en Google, software a medida e inteligencia artificial" class="hero-main-img" loading="eager">
+              <img src="assets/hero_original_tech.jpg" alt="Ecosistema digital: Páginas web, posicionamiento en Google, software a medida e inteligencia artificial" class="hero-main-img" loading="eager" fetchpriority="high" decoding="async">
             </div>
           </div>
 
@@ -1818,7 +1861,7 @@
             <div class="hero-tagline-badge" style="margin-bottom: 6px;">PORTFOLIO ARCHIVE</div>
             <h2 class="index-title">Project Index</h2>
             <p class="index-subtitle">
-              Colección de plataformas desplegadas, sistemas de gestión y aplicaciones de ingeniería especializada con estados transparentes.
+              Colección de plataformas desplegadas, sistemas de gestión y aplicaciones de software especializadas con estados transparentes.
             </p>
           </div>
 
@@ -1895,7 +1938,7 @@
             <div class="index-card" tabindex="0" role="button" aria-label="Ver detalles de Nativa" onclick="switchSpotlight('nativa')" onkeydown="handleCardKeydown(event, 'nativa')">
               <div class="index-card-thumb-wrap">
                 <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
-                <img src="assets/projects/nativa/preview.png" alt="Catálogo Territorial de Rutas Reales NATIVA" class="index-card-thumb" width="1080" height="600" loading="lazy">
+                <img src="assets/projects/nativa/preview.jpg" alt="Catálogo Territorial de Rutas Reales NATIVA" class="index-card-thumb" width="1080" height="600" loading="lazy" decoding="async">
               </div>
               <div class="index-card-body">
                 <h3 class="index-card-title">Nativa</h3>
@@ -2029,7 +2072,7 @@
          ======================================================================== -->
     <section id="proceso" class="section-wrap" style="background: rgba(13, 13, 17, 0.4);">
       <div class="container">
-        <div class="section-eyebrow">METODOLOGÍA DE INGENIERÍA</div>
+        <div class="section-eyebrow">CÓMO TRABAJAMOS</div>
         <h2 class="section-heading">Cómo Hacemos Realidad tu Proyecto</h2>
         <p class="section-subtext">
           Un proceso estructurado, transparente y bajo supervisión constante para que veas el avance de tu software en tiempo real.
@@ -2105,7 +2148,7 @@
 
             <a href="https://wa.me/573113275086?text=Hola,%20estoy%20en%20el%20portal%20y%20quiero%20cotizar%20un%20proyecto%20de%20software." target="_blank" class="wa-direct-banner">
               <div class="wa-text-left">
-                <span>Canal Directo de Ingeniería</span>
+                <span>Atención Directa</span>
                 <strong>WhatsApp: +57 311 327 5086</strong>
               </div>
               <i class="fab fa-whatsapp"></i>
@@ -2203,7 +2246,7 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand" style="display: inline-flex; align-items: center; gap: 10px; color: #ffffff;">
-          <img src="assets/logos/aliadosoft_icono_solo.png" alt="Logo Aliado Soft" style="width: 30px; height: 30px; border-radius: 7px; display: block;">
+          <img src="assets/logos/aliadosoft_icono_nav.png" alt="Logo Aliado Soft" width="30" height="30" style="width: 30px; height: 30px; border-radius: 7px; display: block;">
           <span id="footer-brand-name">Aliado Soft</span>
         </div>
         <ul class="footer-links">
@@ -2297,7 +2340,7 @@
         stack: "REACT, TYPESCRIPT, FASTIFY, POSTGIS, PRISMA",
         status: "EN PRODUCCIÓN (OPERATIVO EN LA NUBE)",
         statusColor: "#34d399",
-        image: "assets/projects/nativa/preview.png",
+        image: "assets/projects/nativa/preview.jpg",
         caption: "Captura real de plataforma: Catálogo territorial con 987 rutas reales en el Atlas Nacional, 886 con navegación GPS verificada e inteligencia de trocha.",
         demoUrl: null,
         features: [

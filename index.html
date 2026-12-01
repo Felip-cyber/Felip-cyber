@@ -1850,9 +1850,9 @@
             </tbody>
           </table>
 
-          <!-- CAPTURA VISUAL INMERSIVA -->
+          <!-- VIDEO DEMO INMERSIVO EN VIVO -->
           <div class="featured-mockup-wrapper">
-            <img id="spotlight-image" src="assets/projects/car-center/hero.jpg" alt="Póster de Agenda Car Center" class="featured-mockup-img" width="1280" height="720">
+            <video id="spotlight-video" src="assets/videos/demos/demo_car_center.mp4" poster="assets/projects/car-center/hero.jpg" class="featured-mockup-img" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #09111a;"></video>
           </div>
 
           <p class="featured-caption" id="spotlight-caption">
@@ -1888,7 +1888,7 @@
             <div class="index-card" tabindex="0" role="button" aria-label="Ver detalles de Agenda Car Center" onclick="switchSpotlight('carcenter')" onkeydown="handleCardKeydown(event, 'carcenter')">
               <div class="index-card-thumb-wrap">
                 <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
-                <img src="assets/projects/car-center/hero.jpg" alt="Póster de Agenda Car Center" class="index-card-thumb" width="1280" height="720" loading="lazy">
+                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_car_center.mp4" poster="assets/projects/car-center/hero.jpg" muted loop playsinline preload="none" aria-label="Video demo de Agenda Car Center"></video>
               </div>
               <div class="index-card-body">
                 <h3 class="index-card-title">Agenda Car Center</h3>
@@ -1910,7 +1910,7 @@
             <div class="index-card" tabindex="0" role="button" aria-label="Ver detalles de Asados IA" onclick="switchSpotlight('asados')" onkeydown="handleCardKeydown(event, 'asados')">
               <div class="index-card-thumb-wrap">
                 <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
-                <img src="assets/projects/asados/hero.jpg" alt="Parrilla y cortes cárnicos de Asados" class="index-card-thumb" width="1376" height="768" loading="lazy">
+                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_asados.mp4" poster="assets/projects/asados/hero.jpg" muted loop playsinline preload="none" aria-label="Video demo de Asados IA"></video>
               </div>
               <div class="index-card-body">
                 <h3 class="index-card-title">Asados IA</h3>
@@ -1933,7 +1933,7 @@
             <div class="index-card" tabindex="0" role="button" aria-label="Ver detalles de Felipe Bike SaaS" onclick="switchSpotlight('bike')" onkeydown="handleCardKeydown(event, 'bike')">
               <div class="index-card-thumb-wrap">
                 <span class="index-status-tag tag-rc">● RELEASE CANDIDATE</span>
-                <img src="assets/projects/felipe-bike/workshop.jpg" alt="Servicio técnico de bicicletas en taller" class="index-card-thumb" width="1200" height="675" loading="lazy">
+                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_felipe_bike.mp4" poster="assets/projects/felipe-bike/workshop.jpg" muted loop playsinline preload="none" aria-label="Video demo de Felipe Bike SaaS"></video>
               </div>
               <div class="index-card-body">
                 <h3 class="index-card-title">Felipe Bike SaaS</h3>
@@ -1955,7 +1955,7 @@
             <div class="index-card" tabindex="0" role="button" aria-label="Ver detalles de Nativa" onclick="switchSpotlight('nativa')" onkeydown="handleCardKeydown(event, 'nativa')">
               <div class="index-card-thumb-wrap">
                 <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
-                <img src="assets/projects/nativa/preview.jpg" alt="Catálogo Territorial de Rutas Reales NATIVA" class="index-card-thumb" width="1080" height="600" loading="lazy" decoding="async">
+                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_nativa.mp4" poster="assets/projects/nativa/preview.jpg" muted loop playsinline preload="none" aria-label="Video demo de NATIVA Platform"></video>
               </div>
               <div class="index-card-body">
                 <h3 class="index-card-title">Nativa</h3>
@@ -2358,6 +2358,7 @@
         status: "EN PRODUCCIÓN (OPERATIVO EN LA NUBE)",
         statusColor: "#34d399",
         image: "assets/projects/nativa/preview.jpg",
+        video: "assets/videos/demos/demo_nativa.mp4",
         caption: "Captura real de plataforma: Catálogo territorial con 987 rutas reales en el Atlas Nacional, 886 con navegación GPS verificada e inteligencia de trocha.",
         demoUrl: null,
         features: [
@@ -2379,6 +2380,7 @@
         status: "EN PRODUCCIÓN (OPERATIVO EN LA NUBE)",
         statusColor: "#34d399",
         image: "assets/projects/car-center/hero.jpg",
+        video: "assets/videos/demos/demo_car_center.mp4",
         caption: "Vista operativa de bahía de servicio y mostrador POS: Cierre de órdenes en < 30 segundos y control de inventario de fluidos por unidades enteras.",
         demoUrl: "https://agenda-car-center.onrender.com/",
         features: [
@@ -2400,6 +2402,7 @@
         status: "RELEASE CANDIDATE (DEMO PÚBLICA DISPONIBLE)",
         statusColor: "#fbbf24",
         image: "assets/projects/felipe-bike/workshop.jpg",
+        video: "assets/videos/demos/demo_felipe_bike.mp4",
         caption: "Gestión técnica de bicicletas de alta gama: Calibración de transmisiones electrónicas/mecánicas, control de torques y registro fotográfico de rayones.",
         demoUrl: "https://felipe-bike-saas.onrender.com/",
         features: [
@@ -2421,6 +2424,7 @@
         status: "EN PRODUCCIÓN (OPERATIVO EN LA NUBE)",
         statusColor: "#34d399",
         image: "assets/projects/asados/hero.jpg",
+        video: "assets/videos/demos/demo_asados.mp4",
         caption: "Plataforma en vivo: Calculadora de asados para cualquier número de comensales, 224 recetas con ADN regional y conexión directa con carnicerías.",
         demoUrl: "https://asesor-de-carnes.vercel.app/",
         features: [
@@ -2485,9 +2489,13 @@
       statusEl.innerText = p.status;
       statusEl.style.color = p.statusColor;
 
-      const imgEl = document.getElementById('spotlight-image');
-      imgEl.src = p.image;
-      imgEl.alt = p.title;
+      const vidEl = document.getElementById('spotlight-video');
+      if (vidEl && p.video) {
+        vidEl.poster = p.image;
+        vidEl.src = p.video;
+        vidEl.load();
+        vidEl.play().catch(() => {});
+      }
 
       document.getElementById('spotlight-caption').innerText = p.caption;
 
@@ -2727,6 +2735,38 @@
       e.preventDefault();
       submitByWhatsApp();
     }
+
+    // -------------------------------------------------------------------------
+    // CARGA INTELIGENTE DE VIDEOS DEMO (SOLO AL ENTRAR EN PANTALLA — RÁPIDO EN IPHONE)
+    // -------------------------------------------------------------------------
+    (function initLazyDemoVideos() {
+      const lazyVideos = document.querySelectorAll('video.lazy-demo-video');
+      if (!lazyVideos.length) return;
+
+      const loadAndPlay = (video) => {
+        if (!video.src && video.dataset.src) {
+          video.src = video.dataset.src;
+          video.load();
+        }
+        video.play().catch(() => {});
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              loadAndPlay(vid);
+            } else if (!vid.paused) {
+              vid.pause();
+            }
+          });
+        }, { rootMargin: '120px 0px', threshold: 0.1 });
+        lazyVideos.forEach((v) => io.observe(v));
+      } else {
+        lazyVideos.forEach(loadAndPlay);
+      }
+    })();
   </script>
 
 </body>

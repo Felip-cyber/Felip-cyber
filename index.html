@@ -559,15 +559,59 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: heroCardFloat 6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .hero-img-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: calc(var(--radius-lg) - 4px);
+    }
+
+    .hero-img-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.24) 50%, transparent 70%);
+      transform: translateX(-140%);
+      animation: heroSheenSweep 7s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .hero-main-img {
       width: 100%;
       height: auto;
       max-height: 480px;
-      object-fit: contain;
+      object-fit: cover;
       border-radius: calc(var(--radius-lg) - 4px);
       display: block;
+      transform-origin: 50% 42%;
+      animation: heroCinemaMotion 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes heroCardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes heroCinemaMotion {
+      0% { transform: scale(1.0) translate3d(0%, 0%, 0); }
+      50% { transform: scale(1.055) translate3d(-1.0%, -0.6%, 0); }
+      100% { transform: scale(1.08) translate3d(0.8%, -1.0%, 0); }
+    }
+
+    @keyframes heroSheenSweep {
+      0%, 65% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-visual-card, .hero-main-img, .hero-img-stage::after {
+        animation: none !important;
+      }
     }
 
     .floating-tech-badge {
@@ -1775,7 +1819,9 @@
           <!-- COLUMNA DERECHA: COMPOSICIÓN VISUAL PROFESIONAL ORIGINAL -->
           <div class="hero-visual-col">
             <div class="hero-visual-card">
-              <img src="assets/hero_original_tech.jpg" alt="Ecosistema digital: Páginas web, posicionamiento en Google, software a medida e inteligencia artificial" class="hero-main-img" loading="eager" fetchpriority="high" decoding="async">
+              <div class="hero-img-stage">
+                <img src="assets/hero_original_tech.jpg" alt="Ecosistema digital: Páginas web, posicionamiento en Google, software a medida e inteligencia artificial" class="hero-main-img" loading="eager" fetchpriority="high" decoding="async">
+              </div>
             </div>
           </div>
 

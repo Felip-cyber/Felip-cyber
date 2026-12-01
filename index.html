@@ -1442,9 +1442,21 @@
     }
 
     .btn-submit-master:hover {
-      background: var(--orange-bright);
-      box-shadow: 0 8px 32px rgba(255, 95, 0, 0.6);
+      filter: brightness(1.1);
       transform: translateY(-2px);
+    }
+
+    .form-submit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .form-submit-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* ==========================================================================
@@ -2095,6 +2107,14 @@
               </div>
               <i class="fab fa-whatsapp"></i>
             </a>
+
+            <a href="mailto:contacto@aliadosoft.com?subject=Consulta%20desde%20el%20portal%20Aliado%20Soft" class="wa-direct-banner" style="margin-top: 12px; border-color: #cbd5e1; background: #ffffff;">
+              <div class="wa-text-left">
+                <span style="color: #64748b;">Correo Corporativo Oficial</span>
+                <strong style="color: #0f172a;">contacto@aliadosoft.com</strong>
+              </div>
+              <i class="far fa-envelope" style="color: var(--orange-primary, #ff5500);"></i>
+            </a>
           </div>
 
           <!-- FORMULARIO COMERCIAL PREMIUM -->
@@ -2121,7 +2141,7 @@
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="form-country">País / Ciudad *</label>
-                  <input type="text" id="form-country" class="form-input" placeholder="Ej: Bogotá, Colombia" maxlength="100" required>
+                  <input type="text" id="form-country" class="form-input" placeholder="Ej: Ciudad, País" maxlength="100" required>
                 </div>
               </div>
 
@@ -2153,10 +2173,16 @@
                 </select>
               </div>
 
-              <button type="submit" class="btn-submit-master">
-                <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
-                <span>Enviar Solicitud por WhatsApp</span>
-              </button>
+              <div class="form-submit-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;">
+                <button type="button" onclick="submitByWhatsApp()" class="btn-submit-master" style="background: var(--green-whatsapp, #25D366); color: #ffffff; box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);">
+                  <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
+                  <span>Enviar por WhatsApp</span>
+                </button>
+                <button type="button" onclick="submitByEmail()" class="btn-submit-master" style="background: #0f172a; color: #ffffff; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);">
+                  <i class="far fa-envelope" style="font-size: 1.2rem;"></i>
+                  <span>Enviar por Correo</span>
+                </button>
+              </div>
             </form>
           </div>
 
@@ -2532,7 +2558,7 @@
     });
 
     // -------------------------------------------------------------------------
-    // MANEJADOR DEL FORMULARIO COMERCIAL CON REDIRECCIÓN A WHATSAPP
+    // MANEJADOR DEL FORMULARIO COMERCIAL (WHATSAPP + CORREO CORPORATIVO)
     // -------------------------------------------------------------------------
     function showFormNotice(msg, isError = true) {
       const box = document.getElementById('form-notice-box');
@@ -2541,9 +2567,7 @@
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      
+    function getValidatedFormData() {
       const name = document.getElementById('form-name').value.trim();
       const company = document.getElementById('form-company').value.trim() || 'No especificada';
       const email = document.getElementById('form-email').value.trim();
@@ -2552,33 +2576,63 @@
       const desc = document.getElementById('form-desc').value.trim();
       const budget = document.getElementById('form-budget').value;
 
-      // Validación estricta de correo electrónico
       const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
       if (!name || !email || !country || !desc) {
         showFormNotice('Por favor completa todos los campos obligatorios marcados con (*).');
-        return;
+        return null;
       }
 
       if (!emailPattern.test(email)) {
-        showFormNotice('Por favor ingresa un correo electrónico válido con dominio (ej: nombre@empresa.com).');
-        return;
+        showFormNotice('Por favor ingresa un correo electrónico válido (ej: nombre@empresa.com).');
+        return null;
       }
 
       document.getElementById('form-notice-box').style.display = 'none';
+      return { name, company, email, country, type, desc, budget };
+    }
 
-      const msg = `*SOLICITUD DE COTIZACIÓN DE SOFTWARE* 🚀\n\n` +
-                  `👤 *Nombre:* ${name}\n` +
-                  `🏢 *Empresa:* ${company}\n` +
-                  `📧 *Correo:* ${email}\n` +
-                  `📍 *Ubicación:* ${country}\n` +
-                  `⚙️ *Solución:* ${type}\n` +
-                  `💰 *Presupuesto:* ${budget}\n\n` +
-                  `📝 *Detalles del Proyecto:*\n${desc}\n\n` +
-                  `_Enviado desde el portal oficial de ingeniería._`;
+    function submitByWhatsApp() {
+      const data = getValidatedFormData();
+      if (!data) return;
+
+      const msg = `*SOLICITUD DE COTIZACIÓN — ALIADO SOFT* 🚀\n\n` +
+                  `👤 *Nombre:* ${data.name}\n` +
+                  `🏢 *Empresa:* ${data.company}\n` +
+                  `📧 *Correo:* ${data.email}\n` +
+                  `📍 *Ubicación:* ${data.country}\n` +
+                  `⚙️ *Solución:* ${data.type}\n` +
+                  `💰 *Presupuesto:* ${data.budget}\n\n` +
+                  `📝 *Detalles del Proyecto:*\n${data.desc}\n\n` +
+                  `_Enviado desde el portal oficial aliadosoft.com_`;
 
       const waUrl = `https://wa.me/${BRAND_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank');
+    }
+
+    function submitByEmail() {
+      const data = getValidatedFormData();
+      if (!data) return;
+
+      const subject = `Solicitud de Cotización: ${data.name} — ${data.type}`;
+      const body = `Hola Aliado Soft,\n\n` +
+                   `Deseo solicitar una cotización para un proyecto de software / web:\n\n` +
+                   `• Nombre: ${data.name}\n` +
+                   `• Empresa: ${data.company}\n` +
+                   `• Correo de Contacto: ${data.email}\n` +
+                   `• Ubicación: ${data.country}\n` +
+                   `• Tipo de Solución: ${data.type}\n` +
+                   `• Presupuesto Estimado: ${data.budget}\n\n` +
+                   `Descripción del Proyecto:\n${data.desc}\n\n` +
+                   `---\nEnviado desde aliadosoft.com`;
+
+      const mailtoUrl = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      submitByWhatsApp();
     }
   </script>
 

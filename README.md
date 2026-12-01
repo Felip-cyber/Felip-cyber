@@ -1,45 +1,51 @@
 <div align="center">
 
-# ¡Hola! Soy Javier Felipe Ramírez Noguera 👋
-### Desarrollador Junior de Software | IA Aplicada & Asistentes de Desarrollo
+<a href="https://aliadosoft.com">
+  <img src="assets/logos/aliadosoft_icono_solo.png" alt="Aliado Soft" width="88" />
+</a>
 
+# ¡Hola! Soy Javier Felipe Ramírez Noguera 👋
+### Fundador de [Aliado Soft](https://aliadosoft.com) | Software a Medida, Páginas Web e Inteligencia Artificial
+
+[![Aliado Soft](https://img.shields.io/badge/WEB_OFICIAL-aliadosoft.com-FF5500?style=for-the-badge&logo=cloudflare&logoColor=white)](https://aliadosoft.com)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Asesoría_Directa-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/573113275086?text=Hola%20Aliado%20Soft,%20vengo%20desde%20tu%20perfil%20de%20GitHub)
+[![Email](https://img.shields.io/badge/contacto@aliadosoft.com-0F172A?style=for-the-badge&logo=gmail&logoColor=white)](mailto:contacto@aliadosoft.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/felipe-ramirez-noguera-015513222/)
-[![Digital Flagship](https://img.shields.io/badge/DARX_Flagship-Release_Candidate-FF5722?style=for-the-badge&logo=safari&logoColor=white)](#-darx--digital-flagship--engineering-hub)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:felipejnoguera1978@gmail.com)
 
 </div>
 
 ---
 
-### 🏛️ DARX — Digital Flagship & Engineering Hub
+### 🚀 Aliado Soft — Plataforma Oficial ([aliadosoft.com](https://aliadosoft.com))
 
-> **Plataforma web comercial y vitrina de proyectos de software.**  
-> Diseñada bajo la dirección de arte **DARX** (estética obsidiana, iluminación ambiental naranja y tipografía editorial). Actúa como el centro neurálgico que consolida mis sistemas en producción y productos de software.
+> **Software a Medida, Páginas Web de Alto Impacto e Inteligencia Artificial.**  
+> Plataforma corporativa en producción global desplegada en **Cloudflare Pages** con SSL/TLS 1.3 y enrutamiento de correo corporativo (`contacto@aliadosoft.com`). Diseñada para empresas y negocios que buscan sistematizar su operación, vender por WhatsApp y escalar sus ventas.
 
-- ⚡ **Ingeniería:** Vanilla JavaScript ES6+, CSS Moderno asimétrico, Spotlight interactivo y fichas técnicas modales.
-- 📐 **Calidad:** Diseño responsive estricto (1920px a 360px), auditoría de accesibilidad WCAG 2.2 AA y 0 dependencias externas pesadas.
-- 🎯 **Propósito:** Presentar soluciones tecnológicas reales a clientes, colaboradores y empresas.
+- 🌐 **Producción en Vivo:** [https://aliadosoft.com](https://aliadosoft.com)
+- ⚡ **Ingeniería:** Vanilla JavaScript ES6+, CSS Moderno de alto contraste, carga < 1s y 0 dependencias externas pesadas.
+- 📐 **Calidad:** Diseño 100% responsive (1920px a 360px), formularios con doble canal (WhatsApp + Correo) y auditoría visual en tiempo real.
+- 🎯 **Propósito:** Construir software real, catálogos digitales sin comisiones y sistemas de control POS para negocios y talleres.
 
 ---
 
 ### 👨‍💻 Sobre mí
 
-Tecnólogo en **Análisis y Desarrollo de Software (ADSO - SENA)** con enfoque en el desarrollo web moderno e integración estratégica de **Inteligencia Artificial** para optimizar tiempos de entrega, acelerar pruebas y depuración, y construir soluciones funcionales de alto impacto.
+Tecnólogo en **Análisis y Desarrollo de Software (ADSO - SENA)** y fundador de **Aliado Soft**, enfocado en el desarrollo web moderno, sistemas empresariales a medida e integración estratégica de **Inteligencia Artificial** para entregar soluciones reales de alto impacto.
 
-- 🔭 **Actualmente trabajando en:** [DARX Flagship](#-darx--digital-flagship--engineering-hub), [Nativa Platform](#-nativa-platform) y [Felipe Bike SaaS](#-felipe-bike-saas).
-- 🧠 **Especialización práctica:** Desarrollo web (React, Node.js, Fastify, Express), bases de datos (PostgreSQL, SQLite WAL, Prisma), contenedores Docker y flujos de desarrollo asistidos por IA (Antigravity, Codex, Ollama, CrewAI).
-- 📍 **Ubicación:** Madrid, Cundinamarca, Colombia.
-- 💬 **Contacto directo:** [felipejnoguera1978@gmail.com](mailto:felipejnoguera1978@gmail.com) | (+57) 311 327 5086
+- 🔭 **Actualmente trabajando en:** [Aliado Soft](https://aliadosoft.com), [Nativa Platform](#-ecosistema-de-proyectos-oficiales) y [Felipe Bike SaaS](#-ecosistema-de-proyectos-oficiales).
+- 🧠 **Especialización práctica:** Desarrollo web (React, Node.js, Fastify, Express, Vanilla ES6+), bases de datos (PostgreSQL, PostGIS, SQLite WAL, Prisma), contenedores Docker, Cloudflare Pages y flujos de ingeniería asistidos por IA (Antigravity, Gemini, Ollama, CrewAI).
+- 🌍 **Cobertura:** Proyectos remotos y soluciones digitales a nivel global.
+- 💬 **Contacto directo:** [contacto@aliadosoft.com](mailto:contacto@aliadosoft.com) | WhatsApp: [(+57) 311 327 5086](https://wa.me/573113275086) | Web: [aliadosoft.com](https://aliadosoft.com)
 
 ---
 
-### 🚀 Ecosistema de Proyectos Oficiales
+### 🧩 Ecosistema de Proyectos Oficiales
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <h3 align="center">🚗 Agenda Car Center</h3>
-      <p align="center"><b style="color: #34d399;">● EN PRODUCCIÓN</b></p>
+      <p align="center"><b>🟢 EN PRODUCCIÓN</b></p>
       <p><b>Sistema de Gestión Automotriz & Taller Especializado</b></p>
       <p>Plataforma para agendamiento, control operativo, checklists técnicos 360° y gestión comercial de centros de servicios automotrices.</p>
       <p><b>Stack:</b> Node.js, Express, React, Docker, Git/GitHub, Ollama.</p>
@@ -51,7 +57,7 @@ Tecnólogo en **Análisis y Desarrollo de Software (ADSO - SENA)** con enfoque e
     </td>
     <td width="50%" valign="top">
       <h3 align="center">🥩 Asados IA</h3>
-      <p align="center"><b style="color: #34d399;">● EN PRODUCCIÓN</b></p>
+      <p align="center"><b>🟢 EN PRODUCCIÓN</b></p>
       <p><b>Asistente Culinario & Visión Artificial para Carnes</b></p>
       <p>Web app asistida por IA para la orientación culinaria y técnicas de cocción basadas en fotografías de cortes cárnicos. Desplegada y operativa en la nube.</p>
       <p><b>Stack:</b> JavaScript, Node.js, Express, Prisma, Gemini AI, Render.</p>
@@ -65,7 +71,7 @@ Tecnólogo en **Análisis y Desarrollo de Software (ADSO - SENA)** con enfoque e
   <tr>
     <td width="50%" valign="top">
       <h3 align="center">🌲 Nativa Platform</h3>
-      <p align="center"><b style="color: #34d399;">● EN PRODUCCIÓN</b></p>
+      <p align="center"><b>🟢 EN PRODUCCIÓN</b></p>
       <p><b>Geointeligencia Territorial & Telemetría Outdoor</b></p>
       <p>Catálogo territorial de 987 rutas reales en el Atlas Nacional (886 con navegación GPS verificada). Procesamiento avanzado de tracks GPX a GeoJSON, altimetría y pendientes críticas.</p>
       <p><b>Stack:</b> React, TypeScript, Fastify, PostGIS, Prisma, Leaflet.</p>
@@ -76,7 +82,7 @@ Tecnólogo en **Análisis y Desarrollo de Software (ADSO - SENA)** con enfoque e
     </td>
     <td width="50%" valign="top">
       <h3 align="center">🚲 Felipe Bike SaaS</h3>
-      <p align="center"><b style="color: #fb923c;">● RELEASE CANDIDATE</b></p>
+      <p align="center"><b>🟠 RELEASE CANDIDATE</b></p>
       <p><b>Gestión Especializada para Talleres de Ciclismo</b></p>
       <p>Sistema empresarial para agendamiento transaccional atómico, trazabilidad de bicicletas por marco/serie (Ley 1801), control de caja con arqueo ciego y reportes técnicos.</p>
       <p><b>Stack:</b> Node.js v24, Express, SQLite WAL, Vanilla JS ES6, WhatsApp API, Jest.</p>
@@ -114,7 +120,8 @@ Tecnólogo en **Análisis y Desarrollo de Software (ADSO - SENA)** con enfoque e
 ![CrewAI](https://img.shields.io/badge/CrewAI-Multi--Agent-orange?style=flat-square)
 ![Antigravity](https://img.shields.io/badge/Antigravity-AI_Assisted_Dev-blue?style=flat-square)
 
-#### Infraestructura, DevOps & Herramientas
+#### Infraestructura, Cloud & DevOps
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)

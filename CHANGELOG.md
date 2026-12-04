@@ -1,0 +1,19 @@
+# Changelog — ALIADO SOFT (`felip-cyber`)
+
+Todos los cambios notables de este repositorio se documentan siguiendo el ciclo **ALIADO SOFT — Engineering Delivery Lifecycle**.
+
+## [2026-12-04] — Integración KronoSport, SEO y Cierre IP Shield
+
+### Agregado
+- **Caso de Solución KronoSport**: Integración del caso de éxito `KronoSport` en el spotlight interactivo, cuadrícula de soluciones y modal de ficha técnica con enlace directo a la demo en vivo (`https://florez-sport.vercel.app/`).
+- **Activos Multimedia**: Incorporación de `assets/projects/kronosport/hero.jpg` (77.5 KB) y `assets/videos/demos/demo_kronosport.mp4` (2.73 MB).
+- **Pilares de Solución y PSV**: Sección de 4 pilares (`DIGITALIZAMOS`, `AUTOMATIZAMOS`, `OPTIMIZAMOS`, `ACOMPAÑAMOS`) y resumen estructurado Problema / Solución / Valor en tarjetas y spotlight.
+
+### Mejorado / Seguridad (IP Shield)
+- **Prevención Tabnabbing (`rel="noopener noreferrer"`)**: Añadido `rel="noopener noreferrer"` al enlace dinámico `"Probar Demo en Vivo"` generado en el modal de proyectos (`index.html`).
+- **SEO Técnico**: Actualización de `<title>`, `<meta name="description">`, `<link rel="canonical" href="https://aliadosoft.com/">`, Open Graph / Twitter Cards y fecha `<lastmod>2026-12-03</lastmod>` en `sitemap.xml`.
+- **Validación**: `0` errores de consola, `0` peticiones fallidas (`33` solicitudes locales verificadas), `0` desbordamiento horizontal en Desktop (`1280x800`), Tablet (`840x1180`) y Móvil (`390x844`), `0` archivos `.map` y `0` secretos expuestos.
+
+### Riesgos Residuales Documentados
+- **HTML/CSS/JS Inline y CSP `'unsafe-inline'`**: Al ser un sitio estático de un solo archivo (`index.html`), el CSS/JS inline permanece legible en el navegador y `_headers` mantiene `'unsafe-inline'` en `script-src` y `style-src` (mitigable a futuro extrayendo JS/CSS a archivos externos con hash/nonce).
+- **Estilos/Fuentes Externas sin SRI**: Google Fonts y FontAwesome (`cdnjs.cloudflare.com`) se cargan sin `integrity` (mitigado parcialmente por CSP restrictivo).

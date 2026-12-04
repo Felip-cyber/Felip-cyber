@@ -2,6 +2,18 @@
 
 Todos los cambios notables de este repositorio se documentan siguiendo el ciclo **ALIADO SOFT — Engineering Delivery Lifecycle**.
 
+## [2026-12-04] — P1: Arquitectura Multipágina SEO (5 Páginas de Servicios)
+
+### Agregado
+- **Activos Compartidos (HTML5/CSS3/Vanilla JS):** `assets/css/service-pages.css` y `assets/js/service-pages.js` (Clean White + `#ff5500`, responsive `390x844` / `840x1180` / `1280x800`, navegación móvil accesible con soporte `Escape`, acordeón FAQ y breadcrumbs).
+- **5 Páginas de Servicios SEO (intenciones diferenciadas, sin canibalización):**
+  - `/software-a-medida/` (`software-a-medida/index.html`)
+  - `/desarrollo-web/` (`desarrollo-web/index.html`)
+  - `/automatizacion-empresarial/` (`automatizacion-empresarial/index.html`)
+  - `/inteligencia-artificial/` (`inteligencia-artificial/index.html`)
+  - `/sistemas-pos/` (`sistemas-pos/index.html`)
+- **SEO Técnico y Enlazado Interno:** Titles/descriptions únicos, `lang="es-CO"`, canonicals autorreferenciadas, Open Graph/Twitter Cards, JSON-LD `@graph` (`Service` vinculado a `#organization` + `BreadcrumbList` + `FAQPage`), enlaces contextuales desde `index.html` (`#servicios` + footer) y `sitemap.xml` actualizado con las 6 URLs canónicas.
+
 ## [2026-12-04] — Cumplimiento Legal, Privacidad, Cookies y Minimización de Datos
 
 ### Agregado / Cumplimiento Normativo (Colombia)

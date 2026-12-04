@@ -330,10 +330,12 @@ a {
   background: var(--bg-dark);
 }
 
-.hero-media img {
+.hero-media img,
+.hero-media video {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  display: block;
 }
 
 /* SECTIONS & GRIDS */

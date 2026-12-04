@@ -2,6 +2,16 @@
 
 Todos los cambios notables de este repositorio se documentan siguiendo el ciclo **ALIADO SOFT — Engineering Delivery Lifecycle**.
 
+## [2026-12-04] — Cumplimiento Legal, Privacidad, Cookies y Minimización de Datos
+
+### Agregado / Cumplimiento Normativo (Colombia)
+- **Centro Legal (`#legal-modal`)**: Modal accesible con 5 pestañas: Términos y Condiciones (Ley 527/1999, Ley 23/1982), Política de Privacidad / Habeas Data (Ley 1581/2012, Decreto 1377/2013), Política de Cookies, Política de Reembolso y Retracto (Art. 47 y 51 Ley 1480/2011) y Registro de Aceptación.
+- **Banner y Preferencias de Cookies (`#cookie-banner`)**: Gestión explícita (`Aceptar todas` / `Solo esenciales`) y enlace persistente en footer (`Preferencias de Cookies`).
+- **Dos Casillas Separadas en `#contact-form`**: Casilla 1 obligatoria (T&C, Privacidad y Reembolso) y Casilla 2 opcional (comunicaciones comerciales Ley 2300/2023), ninguna pre-marcada.
+- **Registro de Consentimiento**: Generación de constancia con ID único (`AS-...`), fecha/hora ISO, canal y versión de políticas (`2026-12-04`) almacenada en `localStorage` (exportable `.json`) y adjuntada en los mensajes enviados por WhatsApp y Correo.
+- **Minimización de Datos**: Reducción de campos obligatorios en `#contact-form` a solo Nombre, WhatsApp, Problema y Descripción (Correo y Empresa/Negocio opcionales).
+- **Auditoría de Medios y Cumplimiento**: Inventario de derechos de los 21 activos locales y matriz legal en `docs/LEGAL_COMPLIANCE_AND_MEDIA_RIGHTS.md`; limpieza de `https://images.unsplash.com` no utilizado en `_headers`.
+
 ## [2026-12-04] — Integración KronoSport, SEO y Cierre IP Shield
 
 ### Agregado

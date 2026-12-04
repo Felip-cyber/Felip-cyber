@@ -2036,6 +2036,185 @@
       margin-top: 12px;
     }
 
+    /* CASILLAS DE CONSENTIMIENTO, MODAL LEGAL Y BANNER DE COOKIES */
+    .form-consent-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .form-consent-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .form-consent-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--orange-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .form-consent-item.invalid {
+      color: #b91c1c;
+    }
+
+    .legal-inline-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--orange-deep);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: inherit;
+      font-family: inherit;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.78rem;
+    }
+
+    .footer-legal-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-legal-btn:hover {
+      color: var(--orange-bright);
+    }
+
+    .legal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .legal-tab-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .legal-tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .legal-doc-body {
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .legal-doc-body h4 {
+      color: #0f172a;
+      font-size: 0.96rem;
+      margin: 14px 0 6px;
+      font-weight: 700;
+    }
+
+    .legal-doc-body ul {
+      padding-left: 18px;
+      margin: 6px 0 10px;
+    }
+
+    .legal-doc-body li {
+      margin-bottom: 4px;
+    }
+
+    .cookie-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: min(460px, calc(100vw - 40px));
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      z-index: 1500;
+      display: none;
+    }
+
+    .cookie-banner.active {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .cookie-banner {
+        bottom: 92px;
+        left: 16px;
+        width: calc(100vw - 32px);
+      }
+    }
+
+    .cookie-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cookie-btn-primary {
+      background: var(--orange-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cookie-btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     /* REDUCED MOTION */
     @media (prefers-reduced-motion: reduce) {
       * {
@@ -2692,42 +2871,58 @@
                   <input type="text" id="form-name" name="name" class="form-input" placeholder="Tu nombre completo" autocomplete="name" maxlength="100" required>
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="form-company">Empresa *</label>
-                  <input type="text" id="form-company" name="company" class="form-input" placeholder="Nombre de tu empresa o negocio" autocomplete="organization" maxlength="120" required>
-                </div>
-              </div>
-
-              <div class="form-group-grid">
-                <div class="form-field">
                   <label class="form-label" for="form-whatsapp">WhatsApp *</label>
                   <input type="tel" id="form-whatsapp" name="whatsapp" class="form-input" placeholder="Ej: +57 300 000 0000" inputmode="tel" autocomplete="tel" maxlength="30" required>
                 </div>
-                <div class="form-field">
-                  <label class="form-label" for="form-email">Correo electrónico *</label>
-                  <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
-                </div>
               </div>
 
               <div class="form-group-grid">
                 <div class="form-field">
-                  <label class="form-label" for="form-business-type">Tipo de negocio *</label>
-                  <input type="text" id="form-business-type" name="businessType" class="form-input" placeholder="Ej: Taller, comercio, servicios, salud..." maxlength="100" required>
+                  <label class="form-label" for="form-email">Correo electrónico <span style="font-weight:400;color:#64748b;">(opcional)</span></label>
+                  <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120">
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="form-type">Problema que desea resolver *</label>
-                  <select id="form-type" name="problemType" class="form-select" required>
-                    <option value="Necesito organizar mi operación">Necesito organizar mi operación (Gestión / POS / Inventario)</option>
-                    <option value="Quiero automatizar mi negocio">Quiero automatizar mi negocio y flujos repetitivos</option>
-                    <option value="Quiero implementar un sistema">Quiero implementar un sistema o presencia digital</option>
-                    <option value="Necesito una solución con inteligencia artificial">Necesito una solución con inteligencia artificial</option>
-                    <option value="Quiero que administren mi tecnología">Quiero que administren mi tecnología (Operación y soporte)</option>
-                  </select>
+                  <label class="form-label" for="form-company">Empresa o tipo de negocio <span style="font-weight:400;color:#64748b;">(opcional)</span></label>
+                  <input type="text" id="form-company" name="company" class="form-input" placeholder="Ej: Taller, comercio, servicios..." autocomplete="organization" maxlength="120">
                 </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="form-type">Problema que desea resolver *</label>
+                <select id="form-type" name="problemType" class="form-select" required>
+                  <option value="Necesito organizar mi operación">Necesito organizar mi operación (Gestión / POS / Inventario)</option>
+                  <option value="Quiero automatizar mi negocio">Quiero automatizar mi negocio y flujos repetitivos</option>
+                  <option value="Quiero implementar un sistema">Quiero implementar un sistema o presencia digital</option>
+                  <option value="Necesito una solución con inteligencia artificial">Necesito una solución con inteligencia artificial</option>
+                  <option value="Quiero que administren mi tecnología">Quiero que administren mi tecnología (Operación y soporte)</option>
+                </select>
               </div>
 
               <div class="form-field">
                 <label class="form-label" for="form-desc">¿Qué proceso de tu negocio te gustaría mejorar o dejar de hacer manualmente? *</label>
                 <textarea id="form-desc" name="description" class="form-textarea" placeholder="Ejemplo: Llevamos las órdenes e inventario en papel o Excel y queremos automatizar citas, caja y seguimiento por WhatsApp..." maxlength="2000" required></textarea>
+              </div>
+
+              <!-- DOS CASILLAS SEPARADAS DE CONSENTIMIENTO (LEY 1581/2012 & LEY 2300/2023) -->
+              <div class="form-consent-stack">
+                <label class="form-consent-item" id="consent-legal-label" for="form-consent-legal">
+                  <input type="checkbox" id="form-consent-legal" name="consentLegal" required>
+                  <span>
+                    Acepto los
+                    <button type="button" class="legal-inline-link" onclick="openLegalModal('terminos')">Términos y Condiciones</button>,
+                    la <button type="button" class="legal-inline-link" onclick="openLegalModal('privacidad')">Política de Privacidad</button>
+                    (Ley 1581 de 2012) y la
+                    <button type="button" class="legal-inline-link" onclick="openLegalModal('reembolso')">Política de Reembolso</button>
+                    para el tratamiento de mis datos con el fin de atender esta solicitud. *
+                  </span>
+                </label>
+
+                <label class="form-consent-item" for="form-consent-marketing">
+                  <input type="checkbox" id="form-consent-marketing" name="consentMarketing">
+                  <span>
+                    Autorizo de forma opcional recibir novedades, guías técnicas o comunicaciones comerciales de Aliado Soft por WhatsApp o correo electrónico (Ley 2300 de 2023).
+                  </span>
+                </label>
               </div>
 
               <div class="form-submit-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;">
@@ -2741,7 +2936,8 @@
                 </button>
               </div>
               <p class="form-privacy-note">
-                Tus datos se utilizan únicamente para atender tu solicitud comercial y preparar un diagnóstico inicial conforme a la normativa de protección de datos en Colombia.
+                Solicitamos únicamente los datos mínimos necesarios para tu diagnóstico. Cada envío genera una constancia con fecha, hora y versión de políticas aceptadas.
+                <button type="button" class="legal-inline-link" onclick="openLegalModal('registro')">Ver registro de aceptación</button>.
               </p>
               <div id="form-action-feedback" style="display: none; margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-size: 0.9rem; line-height: 1.5;" aria-live="polite"></div>
             </form>
@@ -2773,9 +2969,18 @@
         </ul>
       </div>
 
+      <div class="footer-legal-links" aria-label="Información legal y privacidad">
+        <button type="button" class="footer-legal-btn" onclick="openLegalModal('terminos')">Términos y Condiciones</button>
+        <button type="button" class="footer-legal-btn" onclick="openLegalModal('privacidad')">Política de Privacidad</button>
+        <button type="button" class="footer-legal-btn" onclick="openLegalModal('cookies')">Política de Cookies</button>
+        <button type="button" class="footer-legal-btn" onclick="openLegalModal('reembolso')">Política de Reembolso</button>
+        <button type="button" class="footer-legal-btn" onclick="openLegalModal('registro')">Registro de Aceptación</button>
+        <button type="button" class="footer-legal-btn" onclick="showCookieBanner()">Preferencias de Cookies</button>
+      </div>
+
       <div class="footer-bottom">
-        <div>&copy; 2026 <span id="footer-copy-brand">ALIADO SOFT</span>. Todos los derechos reservados.</div>
-        <div>Soluciones Digitales &bull; Automatización Empresarial &bull; Inteligencia Artificial &bull; Operación Continua</div>
+        <div>&copy; 2026 <span id="footer-copy-brand">ALIADO SOFT</span> &bull; Colombia &bull; <a href="mailto:contacto@aliadosoft.com" style="color:inherit;text-decoration:underline;">contacto@aliadosoft.com</a></div>
+        <div>Soluciones Digitales &bull; Automatización Empresarial &bull; Inteligencia Artificial &bull; Cumplimiento Ley 1581 / Ley 1480</div>
       </div>
     </div>
   </footer>
@@ -2816,6 +3021,45 @@
       </div>
     </div>
   </div>
+
+  <!-- ========================================================================
+       MODAL LEGAL Y REGISTRO DE CONSENTIMIENTO (COLOMBIA: LEY 1581 / 1480 / 527 / 2300)
+       ======================================================================== -->
+  <div id="legal-modal" class="modal-overlay" onclick="closeLegalModal(event)" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-btn" id="legal-modal-close-btn" onclick="closeLegalModalDirect()" aria-label="Cerrar documentos legales">&times;</button>
+
+      <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--orange-primary); font-weight: 700; margin-bottom: 6px;">
+        // CENTRO LEGAL Y PRIVACIDAD &bull; VERSIÓN 2026-12-04
+      </div>
+      <h3 id="legal-modal-title" style="font-family: var(--font-display); font-size: clamp(1.3rem, 2.8vw, 1.65rem); color: #0f172a; margin-bottom: 14px;">
+        Documentos Legales
+      </h3>
+
+      <div class="legal-tabs" role="tablist" aria-label="Secciones legales">
+        <button type="button" class="legal-tab-btn" data-legal-tab="terminos" onclick="renderLegalTab('terminos')">Términos y Condiciones</button>
+        <button type="button" class="legal-tab-btn" data-legal-tab="privacidad" onclick="renderLegalTab('privacidad')">Privacidad (Ley 1581)</button>
+        <button type="button" class="legal-tab-btn" data-legal-tab="cookies" onclick="renderLegalTab('cookies')">Cookies</button>
+        <button type="button" class="legal-tab-btn" data-legal-tab="reembolso" onclick="renderLegalTab('reembolso')">Reembolso (Ley 1480)</button>
+        <button type="button" class="legal-tab-btn" data-legal-tab="registro" onclick="renderLegalTab('registro')">Registro de Aceptación</button>
+      </div>
+
+      <div id="legal-modal-body" class="legal-doc-body"></div>
+    </div>
+  </div>
+
+  <!-- BANNER DE PREFERENCIAS DE COOKIES -->
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Preferencias de cookies y almacenamiento">
+    <div style="font-size: 0.84rem; line-height: 1.5; color: #e2e8f0;">
+      <strong style="color: #ffffff; display: block; margin-bottom: 4px;">Cookies y Transparencia</strong>
+      Usamos almacenamiento técnico esencial y analítica agregada sin cookies invasivas (Cloudflare Web Analytics). No usamos cookies publicitarias ni vendemos tus datos.
+      <button type="button" onclick="openLegalModal('cookies')" style="background:none;border:none;color:#fb923c;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit;font-weight:600;">Ver Política de Cookies</button>.
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" class="cookie-btn-primary" onclick="saveCookiePreference('all')">Aceptar todas</button>
+      <button type="button" class="cookie-btn-secondary" onclick="saveCookiePreference('essential')">Solo esenciales</button>
+    </div>
+  </aside>
 
   <!-- ========================================================================
        CENTRALIZED BRAND CONFIGURATION & INTERACTIVE CONTROLLERS
@@ -3116,10 +3360,13 @@
     // GESTIÓN DE ESCAPE Y TRAP DE FOCO
     document.addEventListener('keydown', (e) => {
       const modal = document.getElementById('project-modal');
+      const legalModal = document.getElementById('legal-modal');
       const drawer = document.getElementById('mobile-nav-drawer');
 
       if (e.key === 'Escape') {
-        if (modal.classList.contains('active')) {
+        if (legalModal && legalModal.classList.contains('active')) {
+          closeLegalModalDirect();
+        } else if (modal.classList.contains('active')) {
           closeProjectModalDirect();
         } else if (drawer.classList.contains('active')) {
           closeMobileNav();
@@ -3177,6 +3424,223 @@
     // -------------------------------------------------------------------------
     // MANEJADOR DEL FORMULARIO COMERCIAL (WHATSAPP + CORREO CORPORATIVO)
     // -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // CENTRO LEGAL, REGISTRO DE CONSENTIMIENTO Y COOKIES (COLOMBIA)
+    // -------------------------------------------------------------------------
+    const LEGAL_POLICY_VERSION = '2026-12-04';
+    const CONSENT_LOG_STORAGE_KEY = 'aliadosoft_consent_log_v1';
+    const COOKIE_PREF_STORAGE_KEY = 'aliadosoft_cookie_consent_v1';
+
+    function getConsentLog() {
+      try {
+        const raw = localStorage.getItem(CONSENT_LOG_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    function recordConsentAcceptance({ channel, termsAccepted, marketingAccepted, cookiePreference, contactSummary }) {
+      const now = new Date();
+      const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const entry = {
+        consentId: `AS-${now.getTime()}-${randomPart}`,
+        acceptedAtIso: now.toISOString(),
+        acceptedAtLocal: now.toLocaleString('es-CO', { timeZoneName: 'short' }),
+        channel,
+        policyVersion: LEGAL_POLICY_VERSION,
+        termsAndPrivacyAccepted: Boolean(termsAccepted),
+        marketingAccepted: Boolean(marketingAccepted),
+        cookiePreference: cookiePreference || localStorage.getItem(COOKIE_PREF_STORAGE_KEY) || 'not_set',
+        contactSummary: contactSummary || '',
+        origin: window.location.origin,
+      };
+      try {
+        const current = getConsentLog();
+        current.unshift(entry);
+        localStorage.setItem(CONSENT_LOG_STORAGE_KEY, JSON.stringify(current.slice(0, 50)));
+      } catch (_e) {
+        // Storage unavailable (private mode); consent proof is still attached to the outgoing message
+      }
+      return entry;
+    }
+
+    function exportConsentLog() {
+      const data = JSON.stringify(getConsentLog(), null, 2);
+      const blob = new Blob([data], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `aliadosoft-registro-consentimiento-${LEGAL_POLICY_VERSION}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    const LEGAL_DOCS = {
+      terminos: {
+        title: 'Términos y Condiciones de Uso',
+        html: `
+          <p><strong>Última actualización:</strong> 2026-12-04 &bull; <strong>Responsable:</strong> Aliado Soft (Colombia) &bull; <strong>Contacto:</strong> contacto@aliadosoft.com / +57 311 327 5086.</p>
+          <h4>1. Objeto del Portal</h4>
+          <p>Este sitio web tiene carácter informativo y comercial para presentar las soluciones digitales, automatización, sistemas POS e inteligencia artificial desarrolladas y operadas por Aliado Soft. La información publicada no constituye oferta mercantil vinculante hasta la emisión y aceptación de una propuesta formal.</p>
+          <h4>2. Uso Permitido</h4>
+          <p>El usuario se compromete a suministrar información veraz en el formulario de contacto y a no realizar ingeniería inversa maliciosa, extracción automatizada abusiva ni uso indebido de los recursos o demos enlazados.</p>
+          <h4>3. Propiedad Intelectual (Ley 23 de 1982)</h4>
+          <p>La marca Aliado Soft, el diseño del portal, textos, código fuente, demos y material audiovisual propio están protegidos por la legislación colombiana e internacional de derechos de autor. Queda prohibida su reproducción comercial no autorizada.</p>
+          <h4>4. Limitación de Responsabilidad y Enlaces Externos</h4>
+          <p>Aliado Soft no garantiza disponibilidad ininterrumpida de servicios de terceros (WhatsApp, Gmail, plataformas de demo). Cada demo o servicio contratado se rige por su acuerdo técnico específico.</p>
+          <h4>5. Legislación Aplicable</h4>
+          <p>Estos términos se rigen por las leyes de la República de Colombia, incluyendo la Ley 527 de 1999 (comercio electrónico y mensajes de datos) y la Ley 1480 de 2011 (Estatuto del Consumidor).</p>
+        `
+      },
+      privacidad: {
+        title: 'Política de Privacidad y Tratamiento de Datos (Ley 1581 de 2012)',
+        html: `
+          <p><strong>Responsable del Tratamiento:</strong> Aliado Soft (Colombia) &bull; <strong>Correo:</strong> contacto@aliadosoft.com &bull; <strong>Teléfono/WhatsApp:</strong> +57 311 327 5086.</p>
+          <h4>1. Marco Normativo</h4>
+          <p>El tratamiento de datos personales se realiza conforme a la <strong>Ley 1581 de 2012</strong>, el <strong>Decreto 1377 de 2013</strong> y la <strong>Ley 2300 de 2023</strong> (regulación de canales y horarios de contacto comercial en Colombia).</p>
+          <h4>2. Minimización y Datos Recolectados</h4>
+          <p>Solo solicitamos los datos estrictamente necesarios para atender tu diagnóstico: <strong>Nombre</strong>, <strong>WhatsApp</strong>, <strong>necesidad principal</strong> y <strong>descripción del proceso</strong>. El correo electrónico y el nombre de empresa/negocio son opcionales.</p>
+          <h4>3. Finalidades del Tratamiento</h4>
+          <ul>
+            <li><strong>Obligatoria (Casilla 1):</strong> Atender tu solicitud, responder consultas técnicas/comerciales y elaborar una propuesta o diagnóstico inicial.</li>
+            <li><strong>Opcional (Casilla 2):</strong> Enviar novedades, guías técnicas o comunicaciones comerciales únicamente si marcas expresamente la casilla separada, respetando los horarios y canales autorizados por la Ley 2300 de 2023.</li>
+          </ul>
+          <h4>4. Almacenamiento y Registro de Aceptación</h4>
+          <p>Este portal es un sitio estático sin base de datos oculta de seguimiento. Al enviar el formulario, tus datos se transfieren directamente al canal que eliges (WhatsApp o correo electrónico) junto con la constancia de fecha, hora y versión de políticas aceptadas. Adicionalmente, se guarda una copia local del registro de consentimiento en el navegador (<code>localStorage</code>) que puedes consultar o exportar en cualquier momento.</p>
+          <h4>5. Derechos del Titular (ARCO) y Atención de Reclamos</h4>
+          <p>Tienes derecho a <strong>Conocer, Actualizar, Rectificar, Suprimir</strong> tus datos y <strong>Revocar</strong> la autorización otorgada enviando solicitud a <strong>contacto@aliadosoft.com</strong>. Conforme a los artículos 14 y 15 de la Ley 1581 de 2012, las consultas serán atendidas en un término máximo de 10 días hábiles y los reclamos en un máximo de 15 días hábiles.</p>
+        `
+      },
+      cookies: {
+        title: 'Política de Cookies y Almacenamiento Local',
+        html: `
+          <p><strong>Estado actual del sitio:</strong> <code>aliadosoft.com</code> <strong>NO instala cookies publicitarias, de retargeting ni de rastreo de terceros</strong>.</p>
+          <h4>1. Tecnologías Utilizadas</h4>
+          <ul>
+            <li><strong>Almacenamiento local esencial (<code>localStorage</code>):</strong> Se usa exclusivamente para recordar tu preferencia de cookies (<code>aliadosoft_cookie_consent_v1</code>) y conservar tu registro de constancias de aceptación (<code>aliadosoft_consent_log_v1</code>).</li>
+            <li><strong>Analítica agregada sin cookies invasivas:</strong> Cloudflare Web Analytics (<code>cloudflareinsights.com</code>) mide métricas agregadas de rendimiento y visitas sin crear perfiles publicitarios ni almacenar cookies de seguimiento entre sitios.</li>
+            <li><strong>Recursos estáticos externos:</strong> Tipografías de Google Fonts e iconos de FontAwesome (CDN), sujetos a las políticas técnicas de dichos proveedores.</li>
+          </ul>
+          <h4>2. ¿Necesito dar consentimiento?</h4>
+          <p>Aunque el sitio no emplea cookies publicitarias que requieran consentimiento invasivo, ponemos a tu disposición el selector de preferencias para que elijas libremente entre <strong>Aceptar todas</strong> o <strong>Solo esenciales</strong> y puedas modificar tu decisión en cualquier momento.</p>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="cookie-btn-primary" onclick="saveCookiePreference('all'); closeLegalModalDirect();">Aceptar todas</button>
+            <button type="button" class="cookie-btn-secondary" style="color:#0f172a;border-color:#cbd5e1;" onclick="saveCookiePreference('essential'); closeLegalModalDirect();">Solo esenciales</button>
+          </div>
+        `
+      },
+      reembolso: {
+        title: 'Política de Reembolso, Retracto y Cancelación (Ley 1480 de 2011)',
+        html: `
+          <p>Esta política regula los reembolsos, cancelaciones y derecho de retracto para los servicios digitales, desarrollos a medida y suscripciones SaaS contratados con <strong>Aliado Soft</strong> en Colombia.</p>
+          <h4>1. Derecho de Retracto (Art. 47, Ley 1480 de 2011)</h4>
+          <p>Para contrataciones a distancia de servicios estándar o suscripciones que no hayan comenzado a ejecutarse ni hayan sido consumidas o personalizadas, el cliente podrá ejercer el derecho de retracto dentro de los <strong>cinco (5) días hábiles</strong> siguientes a la contratación, con devolución íntegra del dinero en un plazo máximo de treinta (30) días calendario.</p>
+          <h4>2. Desarrollo de Software a Medida e Implementaciones</h4>
+          <p>En proyectos a medida con cronograma por fases o hitos, los anticipos cubren análisis, arquitectura y horas ejecutadas. Si el cliente decide cancelar antes de iniciar una fase pactada, se reembolsará el saldo correspondiente a las fases no iniciadas; los entregables ya ejecutados o aprobados no son objeto de devolución.</p>
+          <h4>3. Suscripciones SaaS y Soporte Mensual</h4>
+          <p>El cliente puede cancelar su suscripción en cualquier momento antes de la fecha de corte del siguiente periodo sin penalidades. No se realizan cobros futuros tras la cancelación confirmada.</p>
+          <h4>4. Reversión del Pago (Art. 51, Ley 1480 de 2011 / Decreto 587 de 2016)</h4>
+          <p>Procede la reversión del pago en casos de fraude, operación no solicitada, cobro duplicado o incumplimiento del servicio contratado, notificando dentro de los cinco (5) días hábiles siguientes al conocimiento del hecho.</p>
+          <h4>5. Procedimiento de Solicitud</h4>
+          <p>Envía tu solicitud con comprobante de pago y motivo a <strong>contacto@aliadosoft.com</strong> o al WhatsApp <strong>+57 311 327 5086</strong>. Recibirás respuesta formal en máximo 5 días hábiles y el reembolso aprobado se efectuará por el mismo medio de pago en máximo 30 días calendario.</p>
+        `
+      }
+    };
+
+    function renderLegalTab(tabKey) {
+      const titleEl = document.getElementById('legal-modal-title');
+      const bodyEl = document.getElementById('legal-modal-body');
+      if (!titleEl || !bodyEl) return;
+
+      document.querySelectorAll('.legal-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.legalTab === tabKey);
+      });
+
+      if (tabKey === 'registro') {
+        titleEl.innerText = 'Registro de Aceptación y Consentimiento';
+        const logs = getConsentLog();
+        if (!logs.length) {
+          bodyEl.innerHTML = `<p>Aún no existen registros de aceptación guardados en este navegador. Al aceptar preferencias de cookies o enviar el formulario de contacto, aquí se registrará la fecha, hora, canal y versión de políticas aceptadas.</p>`;
+          return;
+        }
+        const rows = logs.map(item => `
+          <div style="padding:10px 12px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px; background:#f8fafc; font-size:0.8rem;">
+            <div><strong>ID:</strong> <code>${item.consentId}</code> &bull; <strong>Canal:</strong> ${item.channel}</div>
+            <div><strong>Fecha ISO:</strong> ${item.acceptedAtIso} (${item.acceptedAtLocal})</div>
+            <div><strong>Versión políticas:</strong> ${item.policyVersion} &bull; <strong>T&amp;C/Privacidad:</strong> ${item.termsAndPrivacyAccepted ? 'Aceptado' : 'No'} &bull; <strong>Comercial (opcional):</strong> ${item.marketingAccepted ? 'Autorizado' : 'No autorizado'}</div>
+          </div>
+        `).join('');
+        bodyEl.innerHTML = `
+          <p>Constancias registradas en este navegador (últimos ${logs.length} eventos). Cada envío del formulario también adjunta esta constancia en el mensaje enviado a Aliado Soft.</p>
+          <div style="margin:10px 0 14px;">
+            <button type="button" class="cookie-btn-primary" onclick="exportConsentLog()">Descargar registro (.json)</button>
+          </div>
+          ${rows}
+        `;
+        return;
+      }
+
+      const doc = LEGAL_DOCS[tabKey] || LEGAL_DOCS.terminos;
+      titleEl.innerText = doc.title;
+      bodyEl.innerHTML = doc.html;
+    }
+
+    function openLegalModal(tabKey = 'terminos') {
+      renderLegalTab(tabKey);
+      const modal = document.getElementById('legal-modal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        const closeBtn = document.getElementById('legal-modal-close-btn');
+        if (closeBtn) closeBtn.focus();
+      }
+    }
+
+    function closeLegalModal(e) {
+      if (e.target.id === 'legal-modal') closeLegalModalDirect();
+    }
+
+    function closeLegalModalDirect() {
+      const modal = document.getElementById('legal-modal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function showCookieBanner() {
+      const banner = document.getElementById('cookie-banner');
+      if (banner) banner.classList.add('active');
+    }
+
+    function saveCookiePreference(level) {
+      try {
+        localStorage.setItem(COOKIE_PREF_STORAGE_KEY, level);
+      } catch (_e) {}
+      recordConsentAcceptance({
+        channel: 'banner_cookies',
+        termsAccepted: true,
+        marketingAccepted: false,
+        cookiePreference: level,
+      });
+      const banner = document.getElementById('cookie-banner');
+      if (banner) banner.classList.remove('active');
+    }
+
+    (function initCookieBanner() {
+      try {
+        if (!localStorage.getItem(COOKIE_PREF_STORAGE_KEY)) {
+          showCookieBanner();
+        }
+      } catch (_e) {
+        showCookieBanner();
+      }
+    })();
+
     function showFormNotice(msg, isError = true) {
       const box = document.getElementById('form-notice-box');
       if (!box) return;
@@ -3195,29 +3659,27 @@
       const company = document.getElementById('form-company').value.trim();
       const whatsapp = document.getElementById('form-whatsapp').value.trim();
       const email = document.getElementById('form-email').value.trim();
-      const businessType = document.getElementById('form-business-type').value.trim();
       const type = document.getElementById('form-type').value;
       const desc = document.getElementById('form-desc').value.trim();
-      const hasDetails = Boolean(name || company || whatsapp || email || businessType || desc);
-      return { name, company, whatsapp, email, businessType, type, desc, hasDetails };
+      const consentLegal = Boolean(document.getElementById('form-consent-legal')?.checked);
+      const consentMarketing = Boolean(document.getElementById('form-consent-marketing')?.checked);
+      const hasDetails = Boolean(name || company || whatsapp || email || desc);
+      return { name, company, whatsapp, email, type, desc, consentLegal, consentMarketing, hasDetails };
     }
 
     function validateContactForm() {
       const form = document.getElementById('contact-form');
       if (!form) return true;
-      const fields = [
+      const requiredFields = [
         { el: document.getElementById('form-name'), label: 'Nombre' },
-        { el: document.getElementById('form-company'), label: 'Empresa' },
         { el: document.getElementById('form-whatsapp'), label: 'WhatsApp' },
-        { el: document.getElementById('form-email'), label: 'Correo electrónico' },
-        { el: document.getElementById('form-business-type'), label: 'Tipo de negocio' },
         { el: document.getElementById('form-desc'), label: 'Descripción del proceso' }
       ];
 
-      for (const f of fields) {
+      for (const f of requiredFields) {
         if (!f.el) continue;
         const val = f.el.value.trim();
-        if (!val || (f.el.type === 'email' && !f.el.checkValidity())) {
+        if (!val) {
           f.el.setAttribute('aria-invalid', 'true');
           showFormNotice(`Por favor completa correctamente el campo: ${f.label}.`, true);
           f.el.focus();
@@ -3225,17 +3687,50 @@
         }
         f.el.removeAttribute('aria-invalid');
       }
+
+      const emailEl = document.getElementById('form-email');
+      if (emailEl && emailEl.value.trim() && !emailEl.checkValidity()) {
+        emailEl.setAttribute('aria-invalid', 'true');
+        showFormNotice('Por favor ingresa un correo electrónico válido (o déjalo vacío si prefieres no proporcionarlo).', true);
+        emailEl.focus();
+        return false;
+      }
+      if (emailEl) emailEl.removeAttribute('aria-invalid');
+
+      const consentLegalEl = document.getElementById('form-consent-legal');
+      const consentLegalLabel = document.getElementById('consent-legal-label');
+      if (consentLegalEl && !consentLegalEl.checked) {
+        consentLegalEl.setAttribute('aria-invalid', 'true');
+        if (consentLegalLabel) consentLegalLabel.classList.add('invalid');
+        showFormNotice('Debes aceptar los Términos y Condiciones, la Política de Privacidad y la Política de Reembolso para continuar.', true);
+        consentLegalEl.focus();
+        return false;
+      }
+      if (consentLegalEl) consentLegalEl.removeAttribute('aria-invalid');
+      if (consentLegalLabel) consentLegalLabel.classList.remove('invalid');
+
       showFormNotice('', false);
       return true;
     }
 
     document.querySelectorAll('#contact-form input, #contact-form select, #contact-form textarea').forEach(el => {
-      el.addEventListener('input', () => {
-        if (el.getAttribute('aria-invalid') === 'true' && el.value.trim() && el.checkValidity()) {
+      const clearInvalid = () => {
+        if (el.type === 'checkbox') {
+          if (el.checked) {
+            el.removeAttribute('aria-invalid');
+            const lbl = document.getElementById('consent-legal-label');
+            if (lbl) lbl.classList.remove('invalid');
+            showFormNotice('', false);
+          }
+          return;
+        }
+        if (el.getAttribute('aria-invalid') === 'true' && (el.value.trim() || !el.required) && el.checkValidity()) {
           el.removeAttribute('aria-invalid');
           showFormNotice('', false);
         }
-      });
+      };
+      el.addEventListener('input', clearInvalid);
+      el.addEventListener('change', clearInvalid);
     });
 
     function showActionFeedback(html) {
@@ -3257,16 +3752,27 @@
     function submitByWhatsApp(allowEmpty = false) {
       if (!allowEmpty && !validateContactForm()) return;
       const d = readFormData();
+      let consent = null;
+      if (!allowEmpty) {
+        consent = recordConsentAcceptance({
+          channel: 'formulario_whatsapp',
+          termsAccepted: d.consentLegal,
+          marketingAccepted: d.consentMarketing,
+          contactSummary: `${d.name} (${d.whatsapp})`,
+        });
+      }
       let msg;
       if (d.hasDetails) {
         msg = `*SOLICITUD DE SOLUCION DIGITAL - ALIADO SOFT*\n\n` +
               `- Nombre: ${d.name || 'No especificado'}\n` +
-              `- Empresa: ${d.company || 'No especificada'}\n` +
               `- WhatsApp: ${d.whatsapp || 'No especificado'}\n` +
-              `- Correo: ${d.email || 'No especificado'}\n` +
-              `- Tipo de negocio: ${d.businessType || 'No especificado'}\n` +
+              (d.email ? `- Correo: ${d.email}\n` : '') +
+              (d.company ? `- Empresa / Negocio: ${d.company}\n` : '') +
               `- Necesidad principal: ${d.type}\n\n` +
               `Proceso que desea mejorar o automatizar:\n${d.desc || 'Quiero recibir diagnostico inicial para mi negocio.'}\n\n` +
+              (consent
+                ? `Constancia de aceptacion: ${consent.consentId} | ${consent.acceptedAtIso} | Politicas v${consent.policyVersion} | T&C y Privacidad: Aceptado | Comunicaciones comerciales (opcional): ${d.consentMarketing ? 'Si' : 'No'}\n`
+                : '') +
               `Enviado desde aliadosoft.com`;
       } else {
         msg = `Hola Aliado Soft, estoy en aliadosoft.com y quiero contarles que necesita mi negocio.`;
@@ -3275,28 +3781,41 @@
       const waUrl = `https://wa.me/${BRAND_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       showActionFeedback(
-        `<strong>Abriendo WhatsApp directo (+57 311 327 5086)...</strong> Si tu navegador bloquea ventanas emergentes, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;text-decoration:underline;">haz clic aqui para abrir el chat</a>.`
+        `<strong>Abriendo WhatsApp directo (+57 311 327 5086)...</strong> ` +
+        (consent ? `Constancia registrada: <code>${consent.consentId}</code> (${consent.acceptedAtLocal}). ` : '') +
+        `Si tu navegador bloquea ventanas emergentes, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;text-decoration:underline;">haz clic aqui para abrir el chat</a>.`
       );
     }
 
     function submitByEmail(allowEmpty = false) {
       if (!allowEmpty && !validateContactForm()) return;
       const d = readFormData();
+      let consent = null;
+      if (!allowEmpty) {
+        consent = recordConsentAcceptance({
+          channel: 'formulario_correo',
+          termsAccepted: d.consentLegal,
+          marketingAccepted: d.consentMarketing,
+          contactSummary: `${d.name} (${d.email || d.whatsapp})`,
+        });
+      }
       const subject = d.name
-        ? `Diagnostico de Solucion: ${d.name} (${d.company || d.businessType || 'Empresa'})`
+        ? `Diagnostico de Solucion: ${d.name}${d.company ? ` (${d.company})` : ''}`
         : `Solicitud de Diagnostico - Aliado Soft`;
 
       const body = d.hasDetails
         ? `Hola Aliado Soft,\n\n` +
           `Quiero contarles sobre un proceso que deseamos mejorar o automatizar en nuestro negocio:\n\n` +
           `- Nombre: ${d.name || 'No especificado'}\n` +
-          `- Empresa: ${d.company || 'No especificada'}\n` +
           `- WhatsApp: ${d.whatsapp || 'No especificado'}\n` +
-          `- Correo de contacto: ${d.email || 'No especificado'}\n` +
-          `- Tipo de negocio: ${d.businessType || 'No especificado'}\n` +
+          (d.email ? `- Correo de contacto: ${d.email}\n` : '') +
+          (d.company ? `- Empresa / Negocio: ${d.company}\n` : '') +
           `- Problema que desea resolver: ${d.type}\n\n` +
           `Proceso a mejorar o dejar de hacer manualmente:\n${d.desc || 'Quiero recibir diagnostico inicial.'}\n\n` +
-          `---\nEnviado desde aliadosoft.com`
+          (consent
+            ? `---\nConstancia de aceptacion:\n- ID: ${consent.consentId}\n- Fecha/Hora ISO: ${consent.acceptedAtIso}\n- Canal: ${consent.channel}\n- Version politicas: ${consent.policyVersion}\n- Terminos, Privacidad y Reembolso: Aceptado\n- Comunicaciones comerciales (opcional): ${d.consentMarketing ? 'Autorizado' : 'No autorizado'}\n`
+            : '---\n') +
+          `Enviado desde aliadosoft.com`
         : `Hola Aliado Soft,\n\nEstoy visitando aliadosoft.com y me gustaria conversar sobre una solucion digital para mi negocio.\n\nQuedo atento a su respuesta.`;
 
       const mailtoUrl = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -3310,7 +3829,8 @@
       }
 
       showActionFeedback(
-        `<strong>Correo preparado para ${BRAND_CONFIG.email}</strong><br>` +
+        `<strong>Correo preparado para ${BRAND_CONFIG.email}</strong> ` +
+        (consent ? `(Constancia: <code>${consent.consentId}</code>)` : '') + `<br>` +
         `<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en Gmail</a>` +
         `<a href="${mailtoUrl}" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en App de Correo</a>` +
         `<button type="button" id="copy-email-inline-btn" onclick="copyOfficialEmail()" style="background:#0f172a;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">Copiar correo</button>`

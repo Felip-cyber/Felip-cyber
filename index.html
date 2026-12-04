@@ -3013,8 +3013,7 @@
                 </button>
               </div>
               <p class="form-privacy-note">
-                Solicitamos únicamente los datos mínimos necesarios para tu diagnóstico. Cada envío genera una constancia con fecha, hora y versión de políticas aceptadas.
-                <button type="button" class="legal-inline-link" onclick="openLegalModal('registro')">Ver registro de aceptación</button>.
+                Solicitamos únicamente los datos mínimos necesarios para tu diagnóstico. Cada envío adjunta la constancia de fecha, hora y versión de políticas aceptadas.
               </p>
               <div id="form-action-feedback" style="display: none; margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-size: 0.9rem; line-height: 1.5;" aria-live="polite"></div>
             </form>
@@ -3059,7 +3058,6 @@
         <button type="button" class="footer-legal-btn" onclick="openLegalModal('privacidad')">Política de Privacidad</button>
         <button type="button" class="footer-legal-btn" onclick="openLegalModal('cookies')">Política de Cookies</button>
         <button type="button" class="footer-legal-btn" onclick="openLegalModal('reembolso')">Política de Reembolso</button>
-        <button type="button" class="footer-legal-btn" onclick="openLegalModal('registro')">Registro de Aceptación</button>
         <button type="button" class="footer-legal-btn" onclick="showCookieBanner()">Preferencias de Cookies</button>
       </div>
 
@@ -3126,7 +3124,6 @@
         <button type="button" class="legal-tab-btn" data-legal-tab="privacidad" onclick="renderLegalTab('privacidad')">Privacidad (Ley 1581)</button>
         <button type="button" class="legal-tab-btn" data-legal-tab="cookies" onclick="renderLegalTab('cookies')">Cookies</button>
         <button type="button" class="legal-tab-btn" data-legal-tab="reembolso" onclick="renderLegalTab('reembolso')">Reembolso (Ley 1480)</button>
-        <button type="button" class="legal-tab-btn" data-legal-tab="registro" onclick="renderLegalTab('registro')">Registro de Aceptación</button>
       </div>
 
       <div id="legal-modal-body" class="legal-doc-body"></div>
@@ -3551,19 +3548,6 @@
       return entry;
     }
 
-    function exportConsentLog() {
-      const data = JSON.stringify(getConsentLog(), null, 2);
-      const blob = new Blob([data], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `aliadosoft-registro-consentimiento-${LEGAL_POLICY_VERSION}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
     const LEGAL_DOCS = {
       terminos: {
         title: 'Términos y Condiciones de Uso',
@@ -3595,7 +3579,7 @@
             <li><strong>Opcional (Casilla 2):</strong> Enviar novedades, guías técnicas o comunicaciones comerciales únicamente si marcas expresamente la casilla separada, respetando los horarios y canales autorizados por la Ley 2300 de 2023.</li>
           </ul>
           <h4>4. Almacenamiento y Registro de Aceptación</h4>
-          <p>Este portal es un sitio estático sin base de datos oculta de seguimiento. Al enviar el formulario, tus datos se transfieren directamente al canal que eliges (WhatsApp o correo electrónico) junto con la constancia de fecha, hora y versión de políticas aceptadas. Adicionalmente, se guarda una copia local del registro de consentimiento en el navegador (<code>localStorage</code>) que puedes consultar o exportar en cualquier momento.</p>
+          <p>Este portal es un sitio estático sin base de datos oculta de seguimiento. Al enviar el formulario, tus datos se transfieren directamente al canal que eliges (WhatsApp o correo electrónico) junto con la constancia de fecha, hora y versión de políticas aceptadas para respaldo de tu solicitud.</p>
           <h4>5. Derechos del Titular (ARCO) y Atención de Reclamos</h4>
           <p>Tienes derecho a <strong>Conocer, Actualizar, Rectificar, Suprimir</strong> tus datos y <strong>Revocar</strong> la autorización otorgada enviando solicitud a <strong>contacto@aliadosoft.com</strong>. Conforme a los artículos 14 y 15 de la Ley 1581 de 2012, las consultas serán atendidas en un término máximo de 10 días hábiles y los reclamos en un máximo de 15 días hábiles.</p>
         `
@@ -3644,30 +3628,6 @@
       document.querySelectorAll('.legal-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.legalTab === tabKey);
       });
-
-      if (tabKey === 'registro') {
-        titleEl.innerText = 'Registro de Aceptación y Consentimiento';
-        const logs = getConsentLog();
-        if (!logs.length) {
-          bodyEl.innerHTML = `<p>Aún no existen registros de aceptación guardados en este navegador. Al aceptar preferencias de cookies o enviar el formulario de contacto, aquí se registrará la fecha, hora, canal y versión de políticas aceptadas.</p>`;
-          return;
-        }
-        const rows = logs.map(item => `
-          <div style="padding:10px 12px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px; background:#f8fafc; font-size:0.8rem;">
-            <div><strong>ID:</strong> <code>${item.consentId}</code> &bull; <strong>Canal:</strong> ${item.channel}</div>
-            <div><strong>Fecha ISO:</strong> ${item.acceptedAtIso} (${item.acceptedAtLocal})</div>
-            <div><strong>Versión políticas:</strong> ${item.policyVersion} &bull; <strong>T&amp;C/Privacidad:</strong> ${item.termsAndPrivacyAccepted ? 'Aceptado' : 'No'} &bull; <strong>Comercial (opcional):</strong> ${item.marketingAccepted ? 'Autorizado' : 'No autorizado'}</div>
-          </div>
-        `).join('');
-        bodyEl.innerHTML = `
-          <p>Constancias registradas en este navegador (últimos ${logs.length} eventos). Cada envío del formulario también adjunta esta constancia en el mensaje enviado a Aliado Soft.</p>
-          <div style="margin:10px 0 14px;">
-            <button type="button" class="cookie-btn-primary" onclick="exportConsentLog()">Descargar registro (.json)</button>
-          </div>
-          ${rows}
-        `;
-        return;
-      }
 
       const doc = LEGAL_DOCS[tabKey] || LEGAL_DOCS.terminos;
       titleEl.innerText = doc.title;

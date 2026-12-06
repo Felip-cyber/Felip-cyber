@@ -20,13 +20,13 @@ Se auditaron todas las etiquetas `<img>`, `<video>` y `poster` en `index.html`.
 | `assets/projects/felipe-bike/workshop.jpg` | JPG | Poster caso Felipe Bike SaaS | Captura/activo propio del proyecto |
 | `assets/projects/kronosport/hero.jpg` | JPG | Poster caso KronoSport | Captura/activo propio del proyecto |
 | `assets/projects/nativa/preview.jpg` | JPG | Poster caso NATIVA Platform | Captura/activo propio del proyecto |
-| `assets/projects/cotizamudanzas/hero.jpg` | JPG | Poster caso y landing CotizaMudanzas | Composición propia con capturas reales del software |
+| `assets/projects/cotizamudanzas/hero_v2.jpg` | JPG | Poster caso y landing CotizaMudanzas | Composición propia con capturas reales del software |
 | `assets/videos/demos/demo_car_center.mp4` | MP4 | Demo Agenda Car Center | Grabación propia de demo |
 | `assets/videos/demos/demo_asados.mp4` | MP4 | Demo Asados IA | Grabación propia de demo |
 | `assets/videos/demos/demo_felipe_bike.mp4` | MP4 | Demo Felipe Bike SaaS | Grabación propia de demo |
 | `assets/videos/demos/demo_kronosport.mp4` | MP4 | Demo KronoSport | Grabación propia de demo |
 | `assets/videos/demos/demo_nativa.mp4` | MP4 | Demo NATIVA Platform | Grabación propia de demo |
-| `assets/videos/demos/demo_cotizamudanzas.mp4` | MP4 | Demo CotizaMudanzas (portada y `/cotizamudanzas/`) | Video HD propio con narración y capturas reales |
+| `assets/videos/demos/demo_cotizamudanzas_v2.mp4` | MP4 | Demo CotizaMudanzas (portada y `/cotizamudanzas/`) | Video HD propio con narración y capturas reales |
 | `assets/videos/servicios/srv_2.jpg` / `.mp4` | JPG/MP4 | Servicio: Presencia digital | Video/poster generado con Google Flow (commit `0516257`) |
 | `assets/videos/servicios/srv_4.jpg` / `.mp4` | JPG/MP4 | Servicio: Automatización e IA | Video/poster generado con Google Flow (commit `0516257`) |
 | `assets/videos/servicios/srv_5.jpg` / `.mp4` | JPG/MP4 | Servicio: Digitalización empresarial | Video/poster generado con Google Flow (commit `0516257`) |

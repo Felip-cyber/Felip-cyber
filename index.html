@@ -3907,6 +3907,37 @@
       }
     }
 
+    const FLOW_STUDIO_WEBHOOK_URL = 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead';
+
+    async function sendLeadToFlowStudio(d, channel, consent) {
+      const payload = {
+        name: d.name || '',
+        businessName: d.company || d.name || 'Cliente Web',
+        company: d.company || '',
+        whatsapp: d.whatsapp || '',
+        phone: d.whatsapp || '',
+        email: d.email || '',
+        serviceType: d.type || 'Diagnóstico general',
+        description: d.desc || 'Quiero recibir diagnóstico inicial para mi negocio.',
+        channel,
+        consentId: consent ? consent.consentId : '',
+        consentAtIso: consent ? consent.acceptedAtIso : new Date().toISOString(),
+        marketingAccepted: Boolean(d.consentMarketing),
+        source: 'https://aliadosoft.com/'
+      };
+      try {
+        const res = await fetch(FLOW_STUDIO_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        });
+        return res.ok;
+      } catch (_err) {
+        return false;
+      }
+    }
+
     function submitByWhatsApp(allowEmpty = false) {
       if (!allowEmpty && !validateContactForm()) return;
       const d = readFormData();
@@ -3918,6 +3949,7 @@
           marketingAccepted: d.consentMarketing,
           contactSummary: `${d.name} (${d.whatsapp})`,
         });
+        void sendLeadToFlowStudio(d, 'whatsapp', consent);
       }
       let msg;
       if (d.hasDetails) {
@@ -3945,7 +3977,7 @@
       );
     }
 
-    function submitByEmail(allowEmpty = false) {
+    async function submitByEmail(allowEmpty = false) {
       if (!allowEmpty && !validateContactForm()) return;
       const d = readFormData();
       let consent = null;
@@ -3978,6 +4010,25 @@
 
       const mailtoUrl = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(BRAND_CONFIG.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      if (!allowEmpty) {
+        showActionFeedback(
+          `<strong>Enviando tu solicitud a ${BRAND_CONFIG.email}...</strong> Por favor espera unos segundos.`
+        );
+        const sent = await sendLeadToFlowStudio(d, 'email', consent);
+        if (sent) {
+          const safeEmail = (d.email || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+          showActionFeedback(
+            `<strong>¡Solicitud enviada con éxito!</strong> ` +
+            (consent ? `Constancia: <code>${consent.consentId}</code>. ` : '') +
+            (safeEmail
+              ? `Te enviamos un diagnóstico inicial automático a <strong>${safeEmail}</strong> y nuestro equipo ya fue notificado en ${BRAND_CONFIG.email}.`
+              : `Nuestro equipo ya recibió tu solicitud en ${BRAND_CONFIG.email} y te contactará pronto.`)
+          );
+          return;
+        }
+      }
+
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       if (isMobile) {

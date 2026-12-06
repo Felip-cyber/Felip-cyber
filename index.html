@@ -2405,30 +2405,6 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .auto-video-showcase {
-      margin-top: 28px;
-      margin-bottom: 36px;
-      background: #0f172a;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #1e293b;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
-    }
-
-    .auto-video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #020617;
-    }
-
-    .auto-video-frame video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .auto-demo-shell {
       background: #f8fafc;
       border: 1px solid var(--border-subtle);
@@ -2714,13 +2690,52 @@
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
-      padding: 28px 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plan-media-head {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .plan-media-head video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .plan-media-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: var(--orange-primary);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+    }
+
+    .plan-body {
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      flex: 1;
     }
 
     .plan-card:hover {
@@ -3499,15 +3514,8 @@
         <div class="section-eyebrow">AUTOMATIZACIÓN E IA EN VIVO</div>
         <h2 class="section-heading">Mira Cómo Trabaja Tu Negocio en Piloto Automático</h2>
         <p class="section-subtext">
-          Deja de perder clientes por responder tarde o por citas sin confirmar. Mira cómo opera un negocio automatizado, prueba la demo interactiva y solicita el plan ideal para tu operación.
+          Deja de perder clientes por responder tarde o por citas sin confirmar. Prueba nuestra demo interactiva en 10 segundos y mira cómo funciona en negocios reales como el tuyo.
         </p>
-
-        <!-- VIDEO COMERCIAL DE AUTOMATIZACIÓN ALIADO SOFT (16:9 HD, 100% ENFOCADO AL CLIENTE) -->
-        <div class="auto-video-showcase">
-          <div class="auto-video-frame">
-            <video class="lazy-demo-video" data-src="assets/videos/demos/demo_automatizacion_aliadosoft.mp4" poster="assets/projects/automatizacion/poster_v2.jpg" muted loop playsinline controls preload="none" aria-label="Video comercial de automatización empresarial 24/7 de Aliado Soft"></video>
-          </div>
-        </div>
 
         <!-- DEMO INTERACTIVA ACCESIBLE (3 ESCENARIOS REALES) -->
         <div class="auto-demo-shell" aria-label="Demostración interactiva de automatizaciones">
@@ -3710,79 +3718,94 @@
         </div>
 
         <div class="plans-grid">
-          <!-- PLAN 1 -->
+          <!-- PLAN 1: CONSULTORIO ODONTOLÓGICO / SERVICIOS -->
           <article class="plan-card">
-            <div>
-              <span class="plan-badge">PLAN INICIAL · LEADS &amp; CRM</span>
-              <h4 class="plan-title">Captura Web + IA + CRM</h4>
-              <p class="plan-audience">Ideal para consultores, inmobiliarias, abogados y empresas de servicios.</p>
-              <div class="plan-pricing">
-                <div class="plan-price-setup">
-                  <small>Inversión</small>
-                  Cotización a la medida
-                </div>
-                <div class="plan-price-monthly">Montaje único + acompañamiento mensual según tu volumen</div>
-              </div>
-              <ul class="plan-features">
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Formulario web conectado 24/7 sin pérdida de contactos.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Respuesta inicial personalizada con Inteligencia Artificial.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Registro automático en tu CRM de Google Sheets.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Alertas inmediatas a tu correo corporativo y soporte continuo.</span></li>
-              </ul>
+            <div class="plan-media-head">
+              <video class="lazy-demo-video" data-src="assets/videos/demos/plan_odontologia.mp4" poster="assets/projects/automatizacion/plan_odontologia.jpg" muted loop playsinline preload="none" aria-label="Recepción de consultorio odontológico con agenda y CRM automático"></video>
+              <span class="plan-media-badge">A. Consultorios y Servicios</span>
             </div>
-            <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Inicial: Captura Web + IA + CRM (cotización a la medida)')">
-              <span>Solicitar cotización</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
+            <div class="plan-body">
+              <div>
+                <h4 class="plan-title">Captura Web + IA + CRM</h4>
+                <p class="plan-audience">Ideal para consultorios odontológicos, clínicas, inmobiliarias y firmas de servicios.</p>
+                <div class="plan-pricing">
+                  <div class="plan-price-setup">
+                    <small>Inversión</small>
+                    Cotización a la medida
+                  </div>
+                  <div class="plan-price-monthly">Montaje único + acompañamiento mensual según tu volumen</div>
+                </div>
+                <ul class="plan-features">
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Formulario web conectado 24/7 sin pérdida de contactos.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Respuesta inicial personalizada con Inteligencia Artificial.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Registro automático en tu CRM de Google Sheets.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Alertas inmediatas a tu correo corporativo y soporte continuo.</span></li>
+                </ul>
+              </div>
+              <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Inicial: Captura Web + IA + CRM (cotización a la medida)')">
+                <span>Solicitar cotización</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
           </article>
 
-          <!-- PLAN 2 (DESTACADO) -->
+          <!-- PLAN 2 (DESTACADO): VETERINARIAS / CITAS Y RECORDATORIOS -->
           <article class="plan-card plan-featured">
-            <div>
-              <span class="plan-badge"><i class="fas fa-star" aria-hidden="true"></i> MÁS SOLICITADO · CITAS</span>
-              <h4 class="plan-title">Agenda + Recordatorios</h4>
-              <p class="plan-audience">Ideal para clínicas, odontólogos, estética, barberías y talleres.</p>
-              <div class="plan-pricing">
-                <div class="plan-price-setup">
-                  <small>Inversión</small>
-                  Cotización a la medida
-                </div>
-                <div class="plan-price-monthly">Montaje único + acompañamiento mensual según tus citas</div>
-              </div>
-              <ul class="plan-features">
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Todo lo incluido en el Plan Captura Web + IA + CRM.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Agendamiento automático sincronizado con Google Calendar.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Recordatorios automáticos para reducir citas perdidas.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Confirmación rápida y control diario de asistencia en CRM.</span></li>
-              </ul>
+            <div class="plan-media-head">
+              <video class="lazy-demo-video" data-src="assets/videos/demos/plan_veterinaria.mp4" poster="assets/projects/automatizacion/plan_veterinaria.jpg" muted loop playsinline preload="none" aria-label="Recepción de clínica veterinaria con recordatorios automáticos de citas"></video>
+              <span class="plan-media-badge">★ Más Solicitado · Citas</span>
             </div>
-            <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Agenda + Recordatorios Anti-Inasistencia (cotización a la medida)')">
-              <span>Cotizar este plan</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
+            <div class="plan-body">
+              <div>
+                <h4 class="plan-title">Agenda + Recordatorios</h4>
+                <p class="plan-audience">Ideal para veterinarias, clínicas, estética, barberías y negocios por cita.</p>
+                <div class="plan-pricing">
+                  <div class="plan-price-setup">
+                    <small>Inversión</small>
+                    Cotización a la medida
+                  </div>
+                  <div class="plan-price-monthly">Montaje único + acompañamiento mensual según tus citas</div>
+                </div>
+                <ul class="plan-features">
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Todo lo incluido en el Plan Captura Web + IA + CRM.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Agendamiento automático sincronizado con Google Calendar.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Recordatorios automáticos para reducir citas perdidas.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Confirmación rápida y control diario de asistencia en CRM.</span></li>
+                </ul>
+              </div>
+              <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Agenda + Recordatorios Anti-Inasistencia (cotización a la medida)')">
+                <span>Cotizar este plan</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
           </article>
 
-          <!-- PLAN 3 -->
+          <!-- PLAN 3: TALLERES Y COMERCIOS / WHATSAPP 24/7 -->
           <article class="plan-card">
-            <div>
-              <span class="plan-badge">PLAN AVANZADO · WHATSAPP 24/7</span>
-              <h4 class="plan-title">WhatsApp IA + Seguimiento</h4>
-              <p class="plan-audience">Ideal para negocios con alto volumen de mensajes, cotizaciones y ventas.</p>
-              <div class="plan-pricing">
-                <div class="plan-price-setup">
-                  <small>Inversión</small>
-                  Cotización a la medida
-                </div>
-                <div class="plan-price-monthly">Montaje único + acompañamiento mensual según canales</div>
-              </div>
-              <ul class="plan-features">
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Asistente comercial WhatsApp 24/7 con memoria de conversación.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Cotización inicial y calificación automática de prospectos.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Seguimiento automático a las 24 horas para recuperar ventas.</span></li>
-                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Escalado a asesor humano y enlace de pago opcional.</span></li>
-              </ul>
+            <div class="plan-media-head">
+              <video class="lazy-demo-video" data-src="assets/videos/demos/plan_taller.mp4" poster="assets/projects/automatizacion/plan_taller.jpg" muted loop playsinline preload="none" aria-label="Asesor de taller automotriz atendiendo cotizaciones y seguimiento automático por WhatsApp"></video>
+              <span class="plan-media-badge">C. Talleres y WhatsApp 24/7</span>
             </div>
-            <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Avanzado: WhatsApp IA 24/7 + Seguimiento (cotización a la medida)')">
-              <span>Solicitar cotización</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
+            <div class="plan-body">
+              <div>
+                <h4 class="plan-title">WhatsApp IA + Seguimiento</h4>
+                <p class="plan-audience">Ideal para talleres, mudanzas y negocios con alto volumen de mensajes y cotizaciones.</p>
+                <div class="plan-pricing">
+                  <div class="plan-price-setup">
+                    <small>Inversión</small>
+                    Cotización a la medida
+                  </div>
+                  <div class="plan-price-monthly">Montaje único + acompañamiento mensual según canales</div>
+                </div>
+                <ul class="plan-features">
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Asistente comercial WhatsApp 24/7 con memoria de conversación.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Cotización inicial y calificación automática de prospectos.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Seguimiento automático a las 24 horas para recuperar ventas.</span></li>
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Escalado a asesor humano y enlace de pago opcional.</span></li>
+                </ul>
+              </div>
+              <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Avanzado: WhatsApp IA 24/7 + Seguimiento (cotización a la medida)')">
+                <span>Solicitar cotización</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
           </article>
         </div>
       </div>

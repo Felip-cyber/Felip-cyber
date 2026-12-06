@@ -2405,6 +2405,30 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
+    .auto-video-showcase {
+      margin-top: 28px;
+      margin-bottom: 36px;
+      background: #0f172a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    .auto-video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+    }
+
+    .auto-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .auto-demo-shell {
       background: #f8fafc;
       border: 1px solid var(--border-subtle);
@@ -3475,8 +3499,15 @@
         <div class="section-eyebrow">AUTOMATIZACIÓN E IA EN VIVO</div>
         <h2 class="section-heading">Mira Cómo Trabaja Tu Negocio en Piloto Automático</h2>
         <p class="section-subtext">
-          Deja de perder clientes por responder tarde o por citas sin confirmar. Prueba nuestra demo interactiva en 10 segundos y solicita el plan ideal para tu operación.
+          Deja de perder clientes por responder tarde o por citas sin confirmar. Mira cómo opera un negocio automatizado, prueba la demo interactiva y solicita el plan ideal para tu operación.
         </p>
+
+        <!-- VIDEO COMERCIAL DE AUTOMATIZACIÓN ALIADO SOFT (16:9 HD, 100% ENFOCADO AL CLIENTE) -->
+        <div class="auto-video-showcase">
+          <div class="auto-video-frame">
+            <video class="lazy-demo-video" data-src="assets/videos/demos/demo_automatizacion_aliadosoft.mp4" poster="assets/projects/automatizacion/poster.jpg" muted loop playsinline controls preload="none" aria-label="Video comercial de automatización empresarial 24/7 de Aliado Soft"></video>
+          </div>
+        </div>
 
         <!-- DEMO INTERACTIVA ACCESIBLE (3 ESCENARIOS REALES) -->
         <div class="auto-demo-shell" aria-label="Demostración interactiva de automatizaciones">

@@ -4443,18 +4443,30 @@
       const selectEl = document.getElementById('form-type');
       if (selectEl) {
         selectEl.value = intentValue;
+        selectEl.style.transition = 'box-shadow 0.25s ease, border-color 0.25s ease';
+        selectEl.style.borderColor = 'var(--orange-primary)';
+        selectEl.style.boxShadow = '0 0 0 3px rgba(255, 85, 0, 0.22)';
+        setTimeout(() => {
+          selectEl.style.borderColor = '';
+          selectEl.style.boxShadow = '';
+        }, 1200);
       }
+      if (typeof showFormNotice === 'function') {
+        showFormNotice(`Seleccionaste: "${intentValue}". Completa tus datos abajo y te respondemos en segundos.`, false);
+      }
+      const formEl = document.getElementById('contact-form');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      const nameEl = document.getElementById('form-name');
       const descEl = document.getElementById('form-desc');
-      if (descEl && !descEl.value.trim()) {
-        descEl.focus({ preventScroll: true });
+      const targetFocus = nameEl && !nameEl.value.trim() ? nameEl : descEl;
+      if (targetFocus) {
+        setTimeout(() => targetFocus.focus({ preventScroll: true }), 420);
       }
     }
 
     function selectIntentAndScroll(intentValue) {
-      const contactSection = document.getElementById('contacto');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
       const pills = Array.from(document.querySelectorAll('.cta-intent-pill'));
       const matchingPill = pills.find(p => p.innerText.trim().toLowerCase() === intentValue.toLowerCase()) || null;
       selectIntent(matchingPill, intentValue);
@@ -4893,15 +4905,20 @@
     function selectPlanAndScroll(planLabel) {
       const selectEl = document.getElementById('form-type');
       if (selectEl) {
-        selectEl.value = 'Quiero automatizar mi negocio y flujos repetitivos';
+        selectEl.value = 'Quiero automatizar mi negocio';
       }
+      const pills = Array.from(document.querySelectorAll('.cta-intent-pill'));
+      const matchingPill = pills.find(p => p.innerText.trim().toLowerCase().includes('automatizar')) || null;
+      pills.forEach(p => p.classList.remove('active'));
+      if (matchingPill) matchingPill.classList.add('active');
+
       const descEl = document.getElementById('form-desc');
       if (descEl) {
         descEl.value = `Hola Aliado Soft, me interesa: ${planLabel}. Quisiera recibir un diagnóstico para implementarlo en mi negocio.`;
       }
-      const contactSection = document.getElementById('contacto');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const formEl = document.getElementById('contact-form');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       const nameEl = document.getElementById('form-name');
       if (nameEl) {

@@ -2395,6 +2395,444 @@
         transition: none !important;
       }
     }
+
+    /* ==========================================================================
+       SECTION: AUTOMATIZACIÓN 24/7 — DEMO INTERACTIVA + PLANES
+       ========================================================================== */
+    .auto-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .auto-demo-shell {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-top: 32px;
+      margin-bottom: 56px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+    }
+
+    .auto-demo-tablist {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 16px;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+    .auto-demo-tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    .auto-demo-tab {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      background: transparent;
+      border: none;
+      color: #475569;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 16px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .auto-demo-tab:hover {
+      color: #0f172a;
+    }
+
+    .auto-demo-tab[aria-selected="true"] {
+      color: var(--orange-primary);
+    }
+
+    .auto-demo-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--orange-primary);
+    }
+
+    .auto-demo-panels {
+      display: grid;
+    }
+
+    .auto-demo-panel {
+      grid-area: 1 / 1;
+    }
+
+    .auto-demo-panel-inner {
+      padding: clamp(20px, 3vw, 34px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .auto-demo-panel-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auto-demo-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .auto-demo-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auto-step-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    .auto-step-card.is-running {
+      border-color: var(--orange-primary);
+      box-shadow: 0 6px 20px rgba(255, 85, 0, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .auto-step-card.is-done {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .auto-step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .auto-step-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .auto-step-card.is-running .auto-step-badge {
+      background: rgba(255, 85, 0, 0.12);
+      color: var(--orange-primary);
+    }
+
+    .auto-step-card.is-done .auto-step-badge {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .auto-step-card h4 {
+      font-size: 0.96rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .auto-step-card p {
+      font-size: 0.84rem;
+      color: #475569;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .auto-preview-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auto-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 10px;
+    }
+
+    .auto-preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .auto-preview-msg {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .auto-preview-crm {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: #d1fae5;
+      font-family: var(--font-mono);
+      word-break: break-word;
+    }
+
+    .auto-demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .auto-demo-input {
+      flex: 1 1 200px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .auto-btn-sim {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--orange-primary);
+      color: #050507;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .auto-btn-sim:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .auto-btn-live-link {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease;
+    }
+
+    .auto-btn-live-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* PLANES COMERCIALES (3 TARJETAS) */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 980px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .plan-card.plan-featured {
+      border: 2px solid var(--orange-primary);
+      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 35%);
+    }
+
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+
+    .plan-card.plan-featured .plan-badge {
+      background: var(--orange-primary);
+      color: #050507;
+    }
+
+    .plan-title {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .plan-audience {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .plan-pricing {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .plan-price-setup {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .plan-price-setup small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .plan-price-monthly {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.86rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .plan-features i {
+      color: #10b981;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .plan-cta-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1px solid #0f172a;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .plan-cta-btn:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .plan-card.plan-featured .plan-cta-btn {
+      background: var(--orange-primary);
+      border-color: var(--orange-primary);
+      color: #050507;
+      font-weight: 800;
+    }
+
+    .plan-card.plan-featured .plan-cta-btn:hover {
+      filter: brightness(1.06);
+    }
   </style>
 </head>
 <body>
@@ -2430,6 +2868,7 @@
           </div>
         </li>
         <li><a href="#acompanamiento">Acompañamiento</a></li>
+        <li><a href="#planes-automatizacion">Planes IA</a></li>
         <li><a href="#proceso">Proceso</a></li>
       </ul>
 
@@ -2460,6 +2899,7 @@
       <li><a href="/automatizacion-empresarial/" onclick="closeMobileNav()"><span>Automatización Empresarial</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/inteligencia-artificial/" onclick="closeMobileNav()"><span>Inteligencia Artificial</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/sistemas-pos/" onclick="closeMobileNav()"><span>Sistemas POS</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
+      <li><a href="#planes-automatizacion" onclick="closeMobileNav()"><span>Planes de Automatización IA</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="#acompanamiento" onclick="closeMobileNav()"><span>Acompañamiento</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="#contacto" onclick="closeMobileNav()"><span>Contacto</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
     </ul>
@@ -3023,6 +3463,296 @@
             </p>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION: AUTOMATIZACIÓN 24/7 — DEMO EN VIVO Y PLANES COMERCIALES
+         ======================================================================== -->
+    <section id="planes-automatizacion" class="section-wrap auto-section">
+      <div class="container">
+        <div class="section-eyebrow">AUTOMATIZACIÓN E IA EN VIVO</div>
+        <h2 class="section-heading">Mira Cómo Trabaja Tu Negocio en Piloto Automático</h2>
+        <p class="section-subtext">
+          Deja de perder clientes por responder tarde o por citas sin confirmar. Prueba nuestra demo interactiva en 10 segundos y elige el plan ideal para tu operación.
+        </p>
+
+        <!-- DEMO INTERACTIVA ACCESIBLE (3 ESCENARIOS REALES) -->
+        <div class="auto-demo-shell" aria-label="Demostración interactiva de automatizaciones">
+          <div class="auto-demo-tablist" role="tablist" aria-label="Escenarios de automatización">
+            <button type="button" class="auto-demo-tab" role="tab" id="tab-demo-leads" aria-selected="true" tabindex="0" onclick="switchAutoDemoTab('leads')">
+              <i class="fas fa-bolt" aria-hidden="true"></i> Captura Web + CRM + IA
+            </button>
+            <button type="button" class="auto-demo-tab" role="tab" id="tab-demo-agenda" aria-selected="false" tabindex="-1" onclick="switchAutoDemoTab('agenda')">
+              <i class="far fa-calendar-check" aria-hidden="true"></i> Agenda y Recordatorios
+            </button>
+            <button type="button" class="auto-demo-tab" role="tab" id="tab-demo-whatsapp" aria-selected="false" tabindex="-1" onclick="switchAutoDemoTab('whatsapp')">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp IA 24/7 + Seguimiento
+            </button>
+          </div>
+
+          <div class="auto-demo-panels">
+            <!-- PANEL 1: CAPTURA WEB + CRM + IA -->
+            <div class="auto-demo-panel" role="tabpanel" id="panel-demo-leads" aria-labelledby="tab-demo-leads" tabindex="0">
+              <div class="auto-demo-panel-inner">
+                <div>
+                  <span class="plan-badge" style="margin-bottom:8px;">ACTIVO EN ESTE SITIO WEB 24/7</span>
+                  <h3 style="font-size:1.35rem;color:#0f172a;margin-bottom:8px;">Cada cliente que escribe recibe respuesta en segundos y queda en tu CRM</h3>
+                  <p style="font-size:0.92rem;color:#475569;">Escribe el nombre de un negocio de prueba y haz clic en <strong>Simular flujo</strong> para ver paso a paso lo que ocurre sin intervención manual.</p>
+
+                  <div class="auto-demo-controls">
+                    <input type="text" id="demo-input-leads" class="auto-demo-input" value="Clínica Dental Sonrisa" aria-label="Nombre del negocio de prueba" maxlength="60">
+                    <button type="button" class="auto-btn-sim" onclick="runAutoDemo('leads')">
+                      <i class="fas fa-play" aria-hidden="true"></i> Simular flujo ahora
+                    </button>
+                  </div>
+
+                  <div class="auto-demo-steps" id="steps-demo-leads">
+                    <div class="auto-step-card" data-step="0">
+                      <div class="auto-step-top"><span>PASO 01</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Captura inmediata</h4>
+                      <p>Recibe los datos del formulario web o anuncio sin copiar y pegar.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="1">
+                      <div class="auto-step-top"><span>PASO 02</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Diagnóstico con IA</h4>
+                      <p>Analiza la necesidad y redacta una respuesta comercial personalizada.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="2">
+                      <div class="auto-step-top"><span>PASO 03</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Registro en CRM</h4>
+                      <p>Guarda automáticamente la fila en Google Sheets lista para seguimiento.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="3">
+                      <div class="auto-step-top"><span>PASO 04</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Respuesta y Alerta</h4>
+                      <p>Envía confirmación al cliente y te avisa al correo corporativo.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="auto-preview-box">
+                  <div class="auto-preview-header">
+                    <span>RESULTADO PARA EL CLIENTE</span>
+                    <span class="auto-preview-pill" id="status-demo-leads">● Operativo 24/7</span>
+                  </div>
+                  <div class="auto-preview-msg" id="msg-demo-leads">
+                    <strong>Correo automático enviado al prospecto:</strong><br>
+                    "Hola, equipo de Clínica Dental Sonrisa. Recibimos tu solicitud: podemos organizar tu agenda, activar recordatorios automáticos para reducir inasistencias y centralizar cada paciente en un CRM propio. ¿Coordinamos una llamada de 10 minutos?"
+                  </div>
+                  <div class="auto-preview-crm" id="crm-demo-leads">
+                    CRM Google Sheets → Fila nueva: Clínica Dental Sonrisa | Solicitud Web | Estado: NUEVO | Diagnóstico IA guardado ✓
+                  </div>
+                  <a href="#contacto" class="auto-btn-live-link" onclick="selectPlanAndScroll('Prueba real en vivo — Captura Web + CRM + IA')">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i> Probar el envío real en el formulario ↓
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: AGENDA Y RECORDATORIOS -->
+            <div class="auto-demo-panel" role="tabpanel" id="panel-demo-agenda" aria-labelledby="tab-demo-agenda" hidden="until-found">
+              <div class="auto-demo-panel-inner">
+                <div>
+                  <span class="plan-badge" style="margin-bottom:8px;">IDEAL PARA CLÍNICAS, TALLERES Y ESTÉTICA</span>
+                  <h3 style="font-size:1.35rem;color:#0f172a;margin-bottom:8px;">Adiós a los huecos vacíos y al ida y vuelta coordinando horarios</h3>
+                  <p style="font-size:0.92rem;color:#475569;">El sistema agenda en tu calendario, envía confirmación inmediata y recuerda la cita automáticamente antes de la hora.</p>
+
+                  <div class="auto-demo-controls">
+                    <input type="text" id="demo-input-agenda" class="auto-demo-input" value="Taller Automotriz El Prado" aria-label="Nombre del negocio con citas" maxlength="60">
+                    <button type="button" class="auto-btn-sim" onclick="runAutoDemo('agenda')">
+                      <i class="fas fa-play" aria-hidden="true"></i> Simular agenda
+                    </button>
+                  </div>
+
+                  <div class="auto-demo-steps" id="steps-demo-agenda">
+                    <div class="auto-step-card" data-step="0">
+                      <div class="auto-step-top"><span>PASO 01</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Reserva de horario</h4>
+                      <p>El cliente solicita servicio, día y hora sin llamadas interminables.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="1">
+                      <div class="auto-step-top"><span>PASO 02</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Evento en Google Calendar</h4>
+                      <p>Bloquea el espacio real en tu calendario evitando cruces de citas.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="2">
+                      <div class="auto-step-top"><span>PASO 03</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Recordatorio previo</h4>
+                      <p>Envía recordatorio cordial pidiendo responder CONFIRMO o REPROGRAMAR.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="3">
+                      <div class="auto-step-top"><span>PASO 04</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Control de asistencia</h4>
+                      <p>Actualiza el listado diario en CRM para que tu equipo solo atienda.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="auto-preview-box">
+                  <div class="auto-preview-header">
+                    <span>FLUJO DE CITAS EN ACCIÓN</span>
+                    <span class="auto-preview-pill" id="status-demo-agenda">● Cero huecos vacíos</span>
+                  </div>
+                  <div class="auto-preview-msg" id="msg-demo-agenda">
+                    <strong>Recordatorio automático enviado al cliente:</strong><br>
+                    "Hola Carlos, te recordamos tu cita mañana a las 10:00 a.m. en Taller Automotriz El Prado (Mantenimiento preventivo). Responde CONFIRMO para mantener tu espacio o REPROGRAMAR si necesitas otra hora."
+                  </div>
+                  <div class="auto-preview-crm" id="crm-demo-agenda">
+                    Google Calendar → Evento creado ✓ | CRM Citas → Carlos | Taller Automotriz El Prado | CONFIRMADA
+                  </div>
+                  <a href="#contacto" class="auto-btn-live-link" onclick="selectPlanAndScroll('Plan Agenda + Recordatorios Anti-Inasistencia')">
+                    <i class="far fa-calendar-check" aria-hidden="true"></i> Quiero esto para mi agenda ↓
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 3: WHATSAPP IA 24/7 + SEGUIMIENTO -->
+            <div class="auto-demo-panel" role="tabpanel" id="panel-demo-whatsapp" aria-labelledby="tab-demo-whatsapp" hidden="until-found">
+              <div class="auto-demo-panel-inner">
+                <div>
+                  <span class="plan-badge" style="margin-bottom:8px;">ATENCIÓN 24/7 + SEGUIMIENTO 24H</span>
+                  <h3 style="font-size:1.35rem;color:#0f172a;margin-bottom:8px;">Atiende preguntas frecuentes, cotiza y hace seguimiento si no responden</h3>
+                  <p style="font-size:0.92rem;color:#475569;">Ideal para negocios que reciben muchos mensajes: responde al instante con memoria real, filtra prospectos calificados y vuelve a contactar a las 24 horas.</p>
+
+                  <div class="auto-demo-controls">
+                    <input type="text" id="demo-input-whatsapp" class="auto-demo-input" value="Mudanzas Express Colombia" aria-label="Nombre del negocio WhatsApp" maxlength="60">
+                    <button type="button" class="auto-btn-sim" onclick="runAutoDemo('whatsapp')">
+                      <i class="fas fa-play" aria-hidden="true"></i> Simular atención IA
+                    </button>
+                  </div>
+
+                  <div class="auto-demo-steps" id="steps-demo-whatsapp">
+                    <div class="auto-step-card" data-step="0">
+                      <div class="auto-step-top"><span>PASO 01</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Atención instantánea</h4>
+                      <p>Responde dudas de horarios, servicios y requisitos a cualquier hora.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="1">
+                      <div class="auto-step-top"><span>PASO 02</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Calificación inteligente</h4>
+                      <p>Identifica qué necesita, para cuándo y si está listo para comprar.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="2">
+                      <div class="auto-step-top"><span>PASO 03</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Seguimiento 24 horas</h4>
+                      <p>Si el cliente dejó de responder, retoma la conversación automáticamente.</p>
+                    </div>
+                    <div class="auto-step-card" data-step="3">
+                      <div class="auto-step-top"><span>PASO 04</span><span class="auto-step-badge">Listo</span></div>
+                      <h4>Cierre o escalado humano</h4>
+                      <p>Envía enlace de pago o avisa al vendedor cuando el cliente dice sí.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="auto-preview-box">
+                  <div class="auto-preview-header">
+                    <span>ASISTENTE COMERCIAL 24/7</span>
+                    <span class="auto-preview-pill" id="status-demo-whatsapp">● Memoria activa</span>
+                  </div>
+                  <div class="auto-preview-msg" id="msg-demo-whatsapp">
+                    <strong>Respuesta automática del asistente:</strong><br>
+                    "¡Perfecto! En Mudanzas Express Colombia ya tengo tu ruta (Bogotá → Medellín, 2 camas, nevera y 10 cajas). El estimado para tu servicio es inmediato y puedes reservar tu cupo aquí mismo. ¿Te envío el enlace de reserva?"
+                  </div>
+                  <div class="auto-preview-crm" id="crm-demo-whatsapp">
+                    Calificación IA → PROSPECTO CALIFICADO | Seguimiento 24h programado | Alerta enviada al equipo ✓
+                  </div>
+                  <a href="#contacto" class="auto-btn-live-link" onclick="selectPlanAndScroll('Plan WhatsApp IA 24/7 + Seguimiento y Cobro')">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero un asistente 24/7 ↓
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLANES COMERCIALES CLAROS EN COP -->
+        <div style="text-align:center;max-width:740px;margin:0 auto;">
+          <div class="section-eyebrow">PLANES DE AUTOMATIZACIÓN (COP)</div>
+          <h3 style="font-size:clamp(1.6rem,3vw,2.2rem);color:#0f172a;margin-bottom:10px;">Inversión Clara: Montaje Único + Acompañamiento Mensual</h3>
+          <p style="font-size:0.95rem;color:#475569;">
+            Empieza con una sola automatización que resuelva tu mayor cuello de botella hoy y escala cuando veas los resultados.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- PLAN 1 -->
+          <article class="plan-card">
+            <div>
+              <span class="plan-badge">PLAN INICIAL · LEADS &amp; CRM</span>
+              <h4 class="plan-title">Captura Web + IA + CRM</h4>
+              <p class="plan-audience">Ideal para consultores, inmobiliarias, abogados y empresas de servicios.</p>
+              <div class="plan-pricing">
+                <div class="plan-price-setup">
+                  <small>Montaje único desde</small>
+                  $600.000 COP
+                </div>
+                <div class="plan-price-monthly">Acompañamiento mensual: $150.000 COP/mes</div>
+              </div>
+              <ul class="plan-features">
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Formulario web conectado 24/7 sin pérdida de contactos.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Respuesta inicial personalizada con Inteligencia Artificial.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Registro automático en tu CRM de Google Sheets.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Alertas inmediatas a tu correo corporativo y soporte continuo.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Inicial: Captura Web + IA + CRM ($600.000 montaje + $150.000/mes)')">
+              <span>Solicitar este plan</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <!-- PLAN 2 (DESTACADO) -->
+          <article class="plan-card plan-featured">
+            <div>
+              <span class="plan-badge"><i class="fas fa-star" aria-hidden="true"></i> MÁS SOLICITADO · CITAS</span>
+              <h4 class="plan-title">Agenda + Recordatorios</h4>
+              <p class="plan-audience">Ideal para clínicas, odontólogos, estética, barberías y talleres.</p>
+              <div class="plan-pricing">
+                <div class="plan-price-setup">
+                  <small>Montaje único desde</small>
+                  $900.000 COP
+                </div>
+                <div class="plan-price-monthly">Acompañamiento mensual: $220.000 COP/mes</div>
+              </div>
+              <ul class="plan-features">
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Todo lo incluido en el Plan Captura Web + IA + CRM.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Agendamiento automático sincronizado con Google Calendar.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Recordatorios automáticos para reducir citas perdidas.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Confirmación rápida y control diario de asistencia en CRM.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Agenda + Recordatorios Anti-Inasistencia ($900.000 montaje + $220.000/mes)')">
+              <span>Quiero este plan</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <!-- PLAN 3 -->
+          <article class="plan-card">
+            <div>
+              <span class="plan-badge">PLAN AVANZADO · WHATSAPP 24/7</span>
+              <h4 class="plan-title">WhatsApp IA + Seguimiento</h4>
+              <p class="plan-audience">Ideal para negocios con alto volumen de mensajes, cotizaciones y ventas.</p>
+              <div class="plan-pricing">
+                <div class="plan-price-setup">
+                  <small>Montaje único desde</small>
+                  $1.500.000 COP
+                </div>
+                <div class="plan-price-monthly">Acompañamiento mensual: $350.000 COP/mes</div>
+              </div>
+              <ul class="plan-features">
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Asistente comercial WhatsApp 24/7 con memoria de conversación.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Cotización inicial y calificación automática de prospectos.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Seguimiento automático a las 24 horas para recuperar ventas.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Escalado a asesor humano y enlace de pago opcional.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Avanzado: WhatsApp IA 24/7 + Seguimiento ($1.500.000 montaje + $350.000/mes)')">
+              <span>Solicitar este plan</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
         </div>
       </div>
     </section>
@@ -4104,6 +4834,127 @@
         `<a href="${mailtoUrl}" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en App de Correo</a>` +
         `<button type="button" id="copy-email-inline-btn" onclick="copyOfficialEmail()" style="background:#0f172a;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">Copiar correo</button>`
       );
+    }
+
+    function selectPlanAndScroll(planLabel) {
+      const selectEl = document.getElementById('form-type');
+      if (selectEl) {
+        selectEl.value = 'Quiero automatizar mi negocio y flujos repetitivos';
+      }
+      const descEl = document.getElementById('form-desc');
+      if (descEl) {
+        descEl.value = `Hola Aliado Soft, me interesa: ${planLabel}. Quisiera recibir un diagnóstico para implementarlo en mi negocio.`;
+      }
+      const contactSection = document.getElementById('contacto');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const nameEl = document.getElementById('form-name');
+      if (nameEl) {
+        setTimeout(() => nameEl.focus({ preventScroll: true }), 450);
+      }
+    }
+
+    function switchAutoDemoTab(tabKey) {
+      const keys = ['leads', 'agenda', 'whatsapp'];
+      keys.forEach((k) => {
+        const tab = document.getElementById(`tab-demo-${k}`);
+        const panel = document.getElementById(`panel-demo-${k}`);
+        const selected = k === tabKey;
+        if (tab) {
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) {
+            tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        }
+        if (panel) {
+          if (selected) {
+            panel.removeAttribute('hidden');
+            panel.tabIndex = 0;
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
+          }
+        }
+      });
+    }
+
+    (function initAutoDemoTabsAccessibility() {
+      const tablist = document.querySelector('.auto-demo-tablist');
+      if (!tablist) return;
+      const order = ['leads', 'agenda', 'whatsapp'];
+      tablist.addEventListener('keydown', (e) => {
+        const current = document.activeElement;
+        if (!current || current.getAttribute('role') !== 'tab') return;
+        const idx = order.findIndex((k) => current.id === `tab-demo-${k}`);
+        if (idx === -1) return;
+        let nextIdx = idx;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % order.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + order.length) % order.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = order.length - 1;
+        else return;
+        e.preventDefault();
+        const nextKey = order[nextIdx];
+        switchAutoDemoTab(nextKey);
+        document.getElementById(`tab-demo-${nextKey}`)?.focus();
+      });
+
+      order.forEach((k) => {
+        const panel = document.getElementById(`panel-demo-${k}`);
+        if (panel) {
+          panel.addEventListener('beforematch', () => switchAutoDemoTab(k));
+        }
+      });
+    })();
+
+    function runAutoDemo(tabKey) {
+      const inputEl = document.getElementById(`demo-input-${tabKey}`);
+      const rawName = (inputEl?.value || '').trim() || 'Tu Negocio';
+      const safeName = rawName.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      const container = document.getElementById(`steps-demo-${tabKey}`);
+      const statusEl = document.getElementById(`status-demo-${tabKey}`);
+      const msgEl = document.getElementById(`msg-demo-${tabKey}`);
+      const crmEl = document.getElementById(`crm-demo-${tabKey}`);
+      if (!container) return;
+
+      const cards = Array.from(container.querySelectorAll('.auto-step-card'));
+      cards.forEach((c) => {
+        c.classList.remove('is-running', 'is-done');
+        const badge = c.querySelector('.auto-step-badge');
+        if (badge) badge.textContent = 'En cola';
+      });
+      if (statusEl) statusEl.textContent = '● Ejecutando flujo...';
+
+      cards.forEach((card, i) => {
+        setTimeout(() => {
+          card.classList.add('is-running');
+          const badge = card.querySelector('.auto-step-badge');
+          if (badge) badge.textContent = 'Procesando...';
+        }, i * 420);
+
+        setTimeout(() => {
+          card.classList.remove('is-running');
+          card.classList.add('is-done');
+          const badge = card.querySelector('.auto-step-badge');
+          if (badge) badge.textContent = 'Completado ✓';
+
+          if (i === cards.length - 1) {
+            if (statusEl) statusEl.textContent = '● Completado en 1.8 s ✓';
+            if (tabKey === 'leads' && msgEl && crmEl) {
+              msgEl.innerHTML = `<strong>Correo automático enviado a ${safeName}:</strong><br>"Hola, equipo de ${safeName}. Recibimos tu solicitud: podemos automatizar tu atención, registrar cada contacto en tu CRM y responder en segundos con IA. ¿Agendamos una llamada de 10 minutos?"`;
+              crmEl.textContent = `CRM Google Sheets → Fila nueva: ${rawName} | Solicitud Web | Estado: NUEVO | Alerta enviada ✓`;
+            } else if (tabKey === 'agenda' && msgEl && crmEl) {
+              msgEl.innerHTML = `<strong>Recordatorio automático de ${safeName}:</strong><br>"Hola, te recordamos tu cita programada en ${safeName} mañana a las 10:00 a.m. Responde CONFIRMO para asegurar tu espacio o REPROGRAMAR si necesitas otro horario."`;
+              crmEl.textContent = `Google Calendar → Cita confirmada en ${rawName} ✓ | Recordatorio 24h activo`;
+            } else if (tabKey === 'whatsapp' && msgEl && crmEl) {
+              msgEl.innerHTML = `<strong>Respuesta WhatsApp 24/7 de ${safeName}:</strong><br>"¡Hola! En ${safeName} ya recibimos los detalles de tu solicitud. Te compartimos el estimado inicial y el enlace para confirmar hoy mismo. Si prefieres, un asesor te llama ahora."`;
+              crmEl.textContent = `Calificación IA → ${rawName} · PROSPECTO CALIFICADO | Seguimiento 24h programado ✓`;
+            }
+          }
+        }, i * 420 + 360);
+      });
     }
 
     function handleFormSubmit(e) {

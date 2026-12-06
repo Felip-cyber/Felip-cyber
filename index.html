@@ -2580,6 +2580,7 @@
               <button type="button" class="switch-btn" onclick="switchSpotlight('bike')">Felipe Bike</button>
               <button type="button" class="switch-btn" onclick="switchSpotlight('kronosport')">KronoSport</button>
               <button type="button" class="switch-btn" onclick="switchSpotlight('nativa')">Nativa</button>
+              <button type="button" class="switch-btn" onclick="switchSpotlight('cotizamudanzas')">CotizaMudanzas</button>
             </div>
           </div>
 
@@ -2733,7 +2734,7 @@
             </div>
 
             <!-- 5. NATIVA -->
-            <div class="index-card index-card-span-2" tabindex="0" role="button" aria-label="Ver caso Nativa" onclick="switchSpotlight('nativa')" onkeydown="handleCardKeydown(event, 'nativa')">
+            <div class="index-card" tabindex="0" role="button" aria-label="Ver caso Nativa" onclick="switchSpotlight('nativa')" onkeydown="handleCardKeydown(event, 'nativa')">
               <div class="index-card-thumb-wrap">
                 <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
                 <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_nativa.mp4" poster="assets/projects/nativa/preview.jpg" muted loop playsinline preload="none" aria-label="Video demo de NATIVA Platform"></video>
@@ -2747,6 +2748,25 @@
                 </div>
                 <a href="javascript:void(0)" class="index-card-link" onclick="openProjectModal('nativa'); event.stopPropagation();">
                   <span>Ver Ficha Técnica</span> <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- 6. COTIZAMUDANZAS -->
+            <div class="index-card" tabindex="0" role="button" aria-label="Ver caso CotizaMudanzas" onclick="switchSpotlight('cotizamudanzas')" onkeydown="handleCardKeydown(event, 'cotizamudanzas')">
+              <div class="index-card-thumb-wrap">
+                <span class="index-status-tag tag-live">● NUEVO SAAS IA</span>
+                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_cotizamudanzas.mp4" poster="assets/projects/cotizamudanzas/hero.jpg" muted loop playsinline preload="none" aria-label="Video demo de CotizaMudanzas"></video>
+              </div>
+              <div class="index-card-body">
+                <h3 class="index-card-title">CotizaMudanzas</h3>
+                <div class="index-card-psv">
+                  <div><strong>Problema:</strong> Cotizaciones lentas a ojo, manipulación de distancias y doble reserva en empresas de mudanzas.</div>
+                  <div><strong>Solución:</strong> SaaS multi-empresa con ruta real en servidor, Visión IA Google Gemini, PDF con IVA y reservas atómicas.</div>
+                  <div><strong>Valor:</strong> Cotizaciones exactas en minutos desde PC y celular con control operativo total.</div>
+                </div>
+                <a href="/cotizamudanzas/" class="index-card-link" onclick="event.stopPropagation()">
+                  <span>Ver Planes y Demo</span> <i class="fas fa-arrow-right"></i>
                 </a>
               </div>
             </div>
@@ -3415,6 +3435,31 @@
           "Panel administrativo SaaS con 16 módulos, control de acceso por roles (RBAC) y aislamiento multiempresa en PostgreSQL RLS.",
           "Punto de Venta (POS) táctil con pagos mixtos, devoluciones compensatorias e idempotencia transaccional.",
           "Caja con arqueo a ciegas antifraude protegido en backend, conteo por denominaciones en COP y autorización de supervisor."
+        ]
+      },
+      cotizamudanzas: {
+        key: "cotizamudanzas",
+        badge: "LOGÍSTICA & IA SAAS // LIVE",
+        title: "CotizaMudanzas",
+        desc: "Plataforma SaaS multi-empresa para empresas de mudanzas en Colombia: cálculo real de distancia en servidor, caracterización de inmuebles, análisis de fotos con Google Gemini, PDF con IVA y agenda sin doble reserva.",
+        problem: "Cotizaciones lentas a ojo, manipulación de kilómetros/tarifas y cruces de camiones por gestión manual.",
+        solution: "SaaS multi-tenant con ruteo anti-manipulación, Visión IA Google Gemini, motor de precios en COP + PDF y reservas atómicas.",
+        value: "Cotizaciones precisas en minutos, trazabilidad operativa en PC y Android y cumplimiento Ley 1581.",
+        sector: "MUDANZAS, ACARREOS & LOGÍSTICA URBANA",
+        role: "ARQUITECTURA SAAS, IA & IMPLEMENTACIÓN",
+        year: "2026",
+        stack: "REACT, TYPESCRIPT, FASTIFY V5, POSTGRESQL + POSTGIS RLS, GEMINI VISION",
+        status: "LISTO PARA OPERAR (PLANES Y DEMO DISPONIBLES)",
+        statusColor: "#059669",
+        image: "assets/projects/cotizamudanzas/hero.jpg",
+        video: "assets/videos/demos/demo_cotizamudanzas.mp4",
+        caption: "Demo real en PC y Android: ruta anti-manipulación en Colombia, caracterización origen/destino, Visión IA Gemini, PDF con IVA y reserva atómica.",
+        demoUrl: "/cotizamudanzas/",
+        features: [
+          "Distancia real por carretera calculada en backend con nomenclatura colombiana y snapshots de precios inmutables.",
+          "Caracterización independiente de inmuebles origen y destino (pisos, ascensor, accesos, cargue y parqueadero).",
+          "Inventario técnico y análisis visual con Google Gemini (hasta 8 fotos sin metadatos EXIF y con confirmación humana).",
+          "Generación instantánea de PDF con IVA en COP, reservas atómicas sin doble agenda, flujo WhatsApp y Ley 1581."
         ]
       }
     };

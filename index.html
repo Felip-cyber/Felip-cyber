@@ -2417,6 +2417,80 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
+    .auto-reels-showcase {
+      margin: 32px auto 56px;
+      max-width: 1180px;
+    }
+    .auto-reels-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+    .auto-reels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+    .auto-reel-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .auto-reel-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #070d19;
+      border: 2px solid #0f172a;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+    .auto-reel-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .auto-reel-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .auto-reel-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ea580c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .auto-reel-meta h4 {
+      font-size: 1.08rem;
+      color: #0f172a;
+      margin: 2px 0 0;
+    }
+    .auto-reel-meta p {
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.45;
+      margin: 0;
+    }
+
     .auto-demo-shell {
       background: #f8fafc;
       border: 1px solid var(--border-subtle);
@@ -3074,197 +3148,141 @@
         <div class="section-eyebrow">AUTOMATIZACIÓN E IA EN VIVO</div>
         <h2 class="section-heading">Mira Cómo Trabaja Tu Negocio en Piloto Automático</h2>
         <p class="section-subtext">
-          Deja de perder clientes por responder tarde o por citas sin confirmar. Prueba nuestra demo interactiva en 10 segundos y mira cómo funciona en negocios reales como el tuyo.
+          Deja de perder clientes por responder tarde, citas sin confirmar o fugas en caja. Dale <strong>Play con sonido</strong> a cada video de 15 segundos y mira cómo automatizamos negocios reales como el tuyo.
         </p>
 
-        <!-- DEMO INTERACTIVA ACCESIBLE (3 ESCENARIOS REALES) -->
-        <div class="auto-demo-shell" aria-label="Demostración interactiva de automatizaciones">
-          <div class="auto-demo-tablist" role="tablist" aria-label="Escenarios de automatización">
-            <button type="button" class="auto-demo-tab" role="tab" id="tab-demo-leads" aria-selected="true" tabindex="0" onclick="switchAutoDemoTab('leads')">
-              <i class="fas fa-bolt" aria-hidden="true"></i> Captura Web + CRM + IA
-            </button>
-            <button type="button" class="auto-demo-tab" role="tab" id="tab-demo-agenda" aria-selected="false" tabindex="-1" onclick="switchAutoDemoTab('agenda')">
-              <i class="far fa-calendar-check" aria-hidden="true"></i> Agenda y Recordatorios
-            </button>
-            <button type="button" class="auto-demo-tab" role="tab" id="tab-demo-whatsapp" aria-selected="false" tabindex="-1" onclick="switchAutoDemoTab('whatsapp')">
-              <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp IA 24/7 + Seguimiento
-            </button>
-          </div>
-
-          <div class="auto-demo-panels">
-            <!-- PANEL 1: CAPTURA WEB + CRM + IA -->
-            <div class="auto-demo-panel" role="tabpanel" id="panel-demo-leads" aria-labelledby="tab-demo-leads" tabindex="0">
-              <div class="auto-demo-panel-inner">
-                <div>
-                  <span class="plan-badge" style="margin-bottom:8px;">ACTIVO EN ESTE SITIO WEB 24/7</span>
-                  <h3 style="font-size:1.35rem;color:#0f172a;margin-bottom:8px;">Cada cliente que escribe recibe respuesta en segundos y queda en tu CRM</h3>
-                  <p style="font-size:0.92rem;color:#475569;">Escribe el nombre de un negocio de prueba y haz clic en <strong>Simular flujo</strong> para ver paso a paso lo que ocurre sin intervención manual.</p>
-
-                  <div class="auto-demo-controls">
-                    <input type="text" id="demo-input-leads" class="auto-demo-input" value="Clínica Dental Sonrisa" aria-label="Nombre del negocio de prueba" maxlength="60">
-                    <button type="button" class="auto-btn-sim" onclick="runAutoDemo('leads')">
-                      <i class="fas fa-play" aria-hidden="true"></i> Simular flujo ahora
-                    </button>
-                  </div>
-
-                  <div class="auto-demo-steps" id="steps-demo-leads">
-                    <div class="auto-step-card" data-step="0">
-                      <div class="auto-step-top"><span>PASO 01</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Captura inmediata</h4>
-                      <p>Recibe los datos del formulario web o anuncio sin copiar y pegar.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="1">
-                      <div class="auto-step-top"><span>PASO 02</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Diagnóstico con IA</h4>
-                      <p>Analiza la necesidad y redacta una respuesta comercial personalizada.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="2">
-                      <div class="auto-step-top"><span>PASO 03</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Registro en CRM</h4>
-                      <p>Guarda automáticamente la fila en Google Sheets lista para seguimiento.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="3">
-                      <div class="auto-step-top"><span>PASO 04</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Respuesta y Alerta</h4>
-                      <p>Envía confirmación al cliente y te avisa al correo corporativo.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="auto-preview-box">
-                  <div class="auto-preview-header">
-                    <span>RESULTADO PARA EL CLIENTE</span>
-                    <span class="auto-preview-pill" id="status-demo-leads">● Operativo 24/7</span>
-                  </div>
-                  <div class="auto-preview-msg" id="msg-demo-leads">
-                    <strong>Correo automático enviado al prospecto:</strong><br>
-                    "Hola, equipo de Clínica Dental Sonrisa. Recibimos tu solicitud: podemos organizar tu agenda, activar recordatorios automáticos para reducir inasistencias y centralizar cada paciente en un CRM propio. ¿Coordinamos una llamada de 10 minutos?"
-                  </div>
-                  <div class="auto-preview-crm" id="crm-demo-leads">
-                    CRM Google Sheets → Fila nueva: Clínica Dental Sonrisa | Solicitud Web | Estado: NUEVO | Diagnóstico IA guardado ✓
-                  </div>
-                  <a href="#contacto" class="auto-btn-live-link" onclick="selectPlanAndScroll('Prueba real en vivo — Captura Web + CRM + IA')">
-                    <i class="fas fa-paper-plane" aria-hidden="true"></i> Probar el envío real en el formulario ↓
-                  </a>
-                </div>
+        <!-- REELS EN VIDEO REAL DE AUTOMATIZACIONES (5 NICHOS) -->
+        <div class="auto-reels-showcase" id="reels-automatizacion" aria-label="Videos cortos de automatización en acción por tipo de negocio">
+          <div class="auto-reels-grid">
+            <article class="auto-reel-card">
+              <div class="auto-reel-frame">
+                <video
+                  controls
+                  loading="lazy"
+                  preload="metadata"
+                  playsinline
+                  width="360"
+                  height="640"
+                  poster="assets/videos/reels/reel1_poster.png"
+                  aria-label="Reel: WhatsApp IA 24/7 + Agenda automática en Google Calendar y CRM"
+                >
+                  <source src="assets/videos/reels/reel1_whatsapp_ia.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
               </div>
-            </div>
-
-            <!-- PANEL 2: AGENDA Y RECORDATORIOS -->
-            <div class="auto-demo-panel" role="tabpanel" id="panel-demo-agenda" aria-labelledby="tab-demo-agenda" hidden="until-found">
-              <div class="auto-demo-panel-inner">
-                <div>
-                  <span class="plan-badge" style="margin-bottom:8px;">IDEAL PARA CLÍNICAS, TALLERES Y ESTÉTICA</span>
-                  <h3 style="font-size:1.35rem;color:#0f172a;margin-bottom:8px;">Adiós a los huecos vacíos y al ida y vuelta coordinando horarios</h3>
-                  <p style="font-size:0.92rem;color:#475569;">El sistema agenda en tu calendario, envía confirmación inmediata y recuerda la cita automáticamente antes de la hora.</p>
-
-                  <div class="auto-demo-controls">
-                    <input type="text" id="demo-input-agenda" class="auto-demo-input" value="Taller Automotriz El Prado" aria-label="Nombre del negocio con citas" maxlength="60">
-                    <button type="button" class="auto-btn-sim" onclick="runAutoDemo('agenda')">
-                      <i class="fas fa-play" aria-hidden="true"></i> Simular agenda
-                    </button>
-                  </div>
-
-                  <div class="auto-demo-steps" id="steps-demo-agenda">
-                    <div class="auto-step-card" data-step="0">
-                      <div class="auto-step-top"><span>PASO 01</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Reserva de horario</h4>
-                      <p>El cliente solicita servicio, día y hora sin llamadas interminables.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="1">
-                      <div class="auto-step-top"><span>PASO 02</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Evento en Google Calendar</h4>
-                      <p>Bloquea el espacio real en tu calendario evitando cruces de citas.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="2">
-                      <div class="auto-step-top"><span>PASO 03</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Recordatorio previo</h4>
-                      <p>Envía recordatorio cordial pidiendo responder CONFIRMO o REPROGRAMAR.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="3">
-                      <div class="auto-step-top"><span>PASO 04</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Control de asistencia</h4>
-                      <p>Actualiza el listado diario en CRM para que tu equipo solo atienda.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="auto-preview-box">
-                  <div class="auto-preview-header">
-                    <span>FLUJO DE CITAS EN ACCIÓN</span>
-                    <span class="auto-preview-pill" id="status-demo-agenda">● Cero huecos vacíos</span>
-                  </div>
-                  <div class="auto-preview-msg" id="msg-demo-agenda">
-                    <strong>Recordatorio automático enviado al cliente:</strong><br>
-                    "Hola Carlos, te recordamos tu cita mañana a las 10:00 a.m. en Taller Automotriz El Prado (Mantenimiento preventivo). Responde CONFIRMO para mantener tu espacio o REPROGRAMAR si necesitas otra hora."
-                  </div>
-                  <div class="auto-preview-crm" id="crm-demo-agenda">
-                    Google Calendar → Evento creado ✓ | CRM Citas → Carlos | Taller Automotriz El Prado | CONFIRMADA
-                  </div>
-                  <a href="#contacto" class="auto-btn-live-link" onclick="selectPlanAndScroll('Plan Agenda + Recordatorios Anti-Inasistencia')">
-                    <i class="far fa-calendar-check" aria-hidden="true"></i> Quiero esto para mi agenda ↓
-                  </a>
-                </div>
+              <div class="auto-reel-meta">
+                <span class="auto-reel-tag">Reel 01 · WhatsApp IA 24/7</span>
+                <h4>Atención fuera de horario + Agenda + CRM</h4>
+                <p>Un cliente escribe a las 8:42 p. m., la IA responde en 3 segundos, agenda en Google Calendar y guarda el contacto en tu CRM.</p>
+                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 01 — Prueba 15 días gratis WhatsApp IA 24/7 + Agenda')">
+                  <span>Activar 15 días gratis</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
               </div>
-            </div>
+            </article>
 
-            <!-- PANEL 3: WHATSAPP IA 24/7 + SEGUIMIENTO -->
-            <div class="auto-demo-panel" role="tabpanel" id="panel-demo-whatsapp" aria-labelledby="tab-demo-whatsapp" hidden="until-found">
-              <div class="auto-demo-panel-inner">
-                <div>
-                  <span class="plan-badge" style="margin-bottom:8px;">ATENCIÓN 24/7 + SEGUIMIENTO 24H</span>
-                  <h3 style="font-size:1.35rem;color:#0f172a;margin-bottom:8px;">Atiende preguntas frecuentes, cotiza y hace seguimiento si no responden</h3>
-                  <p style="font-size:0.92rem;color:#475569;">Ideal para negocios que reciben muchos mensajes: responde al instante con memoria real, filtra prospectos calificados y vuelve a contactar a las 24 horas.</p>
-
-                  <div class="auto-demo-controls">
-                    <input type="text" id="demo-input-whatsapp" class="auto-demo-input" value="Mudanzas Express Colombia" aria-label="Nombre del negocio WhatsApp" maxlength="60">
-                    <button type="button" class="auto-btn-sim" onclick="runAutoDemo('whatsapp')">
-                      <i class="fas fa-play" aria-hidden="true"></i> Simular atención IA
-                    </button>
-                  </div>
-
-                  <div class="auto-demo-steps" id="steps-demo-whatsapp">
-                    <div class="auto-step-card" data-step="0">
-                      <div class="auto-step-top"><span>PASO 01</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Atención instantánea</h4>
-                      <p>Responde dudas de horarios, servicios y requisitos a cualquier hora.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="1">
-                      <div class="auto-step-top"><span>PASO 02</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Calificación inteligente</h4>
-                      <p>Identifica qué necesita, para cuándo y si está listo para comprar.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="2">
-                      <div class="auto-step-top"><span>PASO 03</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Seguimiento 24 horas</h4>
-                      <p>Si el cliente dejó de responder, retoma la conversación automáticamente.</p>
-                    </div>
-                    <div class="auto-step-card" data-step="3">
-                      <div class="auto-step-top"><span>PASO 04</span><span class="auto-step-badge">Listo</span></div>
-                      <h4>Cierre o escalado humano</h4>
-                      <p>Envía enlace de pago o avisa al vendedor cuando el cliente dice sí.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="auto-preview-box">
-                  <div class="auto-preview-header">
-                    <span>ASISTENTE COMERCIAL 24/7</span>
-                    <span class="auto-preview-pill" id="status-demo-whatsapp">● Memoria activa</span>
-                  </div>
-                  <div class="auto-preview-msg" id="msg-demo-whatsapp">
-                    <strong>Respuesta automática del asistente:</strong><br>
-                    "¡Perfecto! En Mudanzas Express Colombia ya tengo tu ruta (Bogotá → Medellín, 2 camas, nevera y 10 cajas). El estimado para tu servicio es inmediato y puedes reservar tu cupo aquí mismo. ¿Te envío el enlace de reserva?"
-                  </div>
-                  <div class="auto-preview-crm" id="crm-demo-whatsapp">
-                    Calificación IA → PROSPECTO CALIFICADO | Seguimiento 24h programado | Alerta enviada al equipo ✓
-                  </div>
-                  <a href="#contacto" class="auto-btn-live-link" onclick="selectPlanAndScroll('Plan WhatsApp IA 24/7 + Seguimiento y Cobro')">
-                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero un asistente 24/7 ↓
-                  </a>
-                </div>
+            <article class="auto-reel-card">
+              <div class="auto-reel-frame">
+                <video
+                  controls
+                  loading="lazy"
+                  preload="metadata"
+                  playsinline
+                  width="360"
+                  height="640"
+                  poster="assets/videos/reels/reel2_poster.png"
+                  aria-label="Reel: Cotizaciones en 30 segundos con Google Gemini IA y PDF con IVA"
+                >
+                  <source src="assets/videos/reels/reel2_cotizaciones_ia.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
               </div>
-            </div>
+              <div class="auto-reel-meta">
+                <span class="auto-reel-tag">Reel 02 · Cotizaciones con IA</span>
+                <h4>De 40 minutos manuales a 30 segundos con Gemini</h4>
+                <p>Análisis visual de fotos con IA, cálculo exacto sin errores, generación de PDF con IVA en COP y agenda sin doble reserva.</p>
+                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 02 — Cotizaciones automáticas con IA (Prueba 15 días gratis)')">
+                  <span>Quiero esto en mi negocio</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+
+            <article class="auto-reel-card">
+              <div class="auto-reel-frame">
+                <video
+                  controls
+                  loading="lazy"
+                  preload="metadata"
+                  playsinline
+                  width="360"
+                  height="640"
+                  poster="assets/videos/reels/reel3_poster.png"
+                  aria-label="Reel: Talleres Mecánicos y Servitecas con Agenda Car Center y arqueo de caja ciego"
+                >
+                  <source src="assets/videos/reels/reel3_talleres.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+              </div>
+              <div class="auto-reel-meta">
+                <span class="auto-reel-tag">Reel 03 · Talleres y Servitecas</span>
+                <h4>Control de caja ciego e inventario por placa</h4>
+                <p>Órdenes de trabajo, descuento automático de aceites y repuestos al facturar, arqueo antifraude y ticket digital al WhatsApp.</p>
+                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 03 — Demo Agenda Car Center para Talleres y Servitecas')">
+                  <span>Ver para mi taller</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+
+            <article class="auto-reel-card">
+              <div class="auto-reel-frame">
+                <video
+                  controls
+                  loading="lazy"
+                  preload="metadata"
+                  playsinline
+                  width="360"
+                  height="640"
+                  poster="assets/videos/reels/reel4_poster.png"
+                  aria-label="Reel: Clínicas, Veterinarias y Estética con Google Calendar y recordatorios automáticos"
+                >
+                  <source src="assets/videos/reels/reel4_clinicas.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+              </div>
+              <div class="auto-reel-meta">
+                <span class="auto-reel-tag">Reel 04 · Clínicas y Veterinarias</span>
+                <h4>Agenda sin cruces + Recordatorios WhatsApp</h4>
+                <p>Tus pacientes reservan 24/7 directo a Google Calendar y reciben recordatorios automáticos para reducir citas perdidas.</p>
+                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 04 — Plan Agenda + Recordatorios para Clínicas (15 días gratis)')">
+                  <span>Probar 15 días gratis</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+
+            <article class="auto-reel-card">
+              <div class="auto-reel-frame">
+                <video
+                  controls
+                  loading="lazy"
+                  preload="metadata"
+                  playsinline
+                  width="360"
+                  height="640"
+                  poster="assets/videos/reels/reel5_poster.png"
+                  aria-label="Reel: Tiendas Deportivas y Retail con KronoSport POS e inventario por tallas"
+                >
+                  <source src="assets/videos/reels/reel5_retail_pos.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+              </div>
+              <div class="auto-reel-meta">
+                <span class="auto-reel-tag">Reel 05 · Tiendas y Retail POS</span>
+                <h4>POS táctil + Stock por tallas y caja antifraude</h4>
+                <p>Pagos mixtos (Nequi + efectivo), descuento automático por talla y arqueo ciego por denominaciones en COP en tiempo real.</p>
+                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 05 — Demo KronoSport POS para Tiendas y Retail')">
+                  <span>Solicitar demo POS</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
           </div>
         </div>
 

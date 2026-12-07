@@ -2471,6 +2471,55 @@
       grid-area: 1 / 1;
     }
 
+    .auto-demo-panel[hidden] {
+      pointer-events: none !important;
+      visibility: hidden;
+      z-index: 0;
+    }
+
+    .auto-demo-panel:not([hidden]) {
+      position: relative;
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    section[id],
+    #contact-form {
+      scroll-margin-top: 96px;
+    }
+
+    .nav-brand,
+    .nav-status-pill,
+    .nav-links a,
+    .nav-btn-call {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1340px) {
+      .nav-links {
+        gap: 18px;
+      }
+      .nav-status-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-btn-call {
+        display: none;
+      }
+      .nav-brand {
+        font-size: 0.86rem;
+        gap: 8px;
+      }
+    }
+
     .auto-demo-panel-inner {
       padding: clamp(20px, 3vw, 34px);
       display: grid;
@@ -2874,7 +2923,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <!-- ENLACE ACCESIBLE PARA SALTAR AL CONTENIDO (WCAG 2.2 AA) -->
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -2884,7 +2933,7 @@
        ======================================================================== -->
   <nav class="site-nav" aria-label="Navegación principal">
     <div class="container nav-inner">
-      <a href="#" class="nav-brand" style="display: inline-flex; align-items: center; gap: 10px;">
+      <a href="#top" class="nav-brand" style="display: inline-flex; align-items: center; gap: 10px;">
         <img src="assets/logos/aliadosoft_icono_nav.png" alt="Logo Aliado Soft" width="34" height="34" style="width: 34px; height: 34px; border-radius: 8px; display: block;">
         <span id="nav-brand-name">Aliado Soft</span>
       </a>
@@ -4456,13 +4505,15 @@
       }
       const formEl = document.getElementById('contact-form');
       if (formEl) {
-        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        formEl.scrollIntoView({ behavior: window.innerWidth < 900 ? 'instant' : 'smooth', block: 'start' });
       }
-      const nameEl = document.getElementById('form-name');
-      const descEl = document.getElementById('form-desc');
-      const targetFocus = nameEl && !nameEl.value.trim() ? nameEl : descEl;
-      if (targetFocus) {
-        setTimeout(() => targetFocus.focus({ preventScroll: true }), 420);
+      if (window.innerWidth >= 900) {
+        const nameEl = document.getElementById('form-name');
+        const descEl = document.getElementById('form-desc');
+        const targetFocus = nameEl && !nameEl.value.trim() ? nameEl : descEl;
+        if (targetFocus) {
+          setTimeout(() => targetFocus.focus({ preventScroll: true }), 550);
+        }
       }
     }
 
@@ -4702,6 +4753,36 @@
         f.el.removeAttribute('aria-invalid');
       }
 
+      const nameEl = document.getElementById('form-name');
+      if (nameEl && nameEl.value.trim().length < 2) {
+        nameEl.setAttribute('aria-invalid', 'true');
+        showFormNotice('Por favor ingresa tu nombre completo (mínimo 2 caracteres).', true);
+        nameEl.focus();
+        return false;
+      }
+
+      const waEl = document.getElementById('form-whatsapp');
+      if (waEl) {
+        const digits = waEl.value.replace(/\D/g, '');
+        const validCoMobile = (digits.length === 10 && digits.startsWith('3')) || (digits.length === 12 && digits.startsWith('573'));
+        const validIntl = digits.length >= 10 && digits.length <= 15;
+        if (!validCoMobile && !validIntl) {
+          waEl.setAttribute('aria-invalid', 'true');
+          showFormNotice('Por favor ingresa un número de WhatsApp válido (ej. 311 327 5086 o +57 311 327 5086).', true);
+          waEl.focus();
+          return false;
+        }
+        waEl.removeAttribute('aria-invalid');
+      }
+
+      const descEl = document.getElementById('form-desc');
+      if (descEl && descEl.value.trim().length < 10) {
+        descEl.setAttribute('aria-invalid', 'true');
+        showFormNotice('Cuéntanos un poco más sobre el proceso que deseas mejorar (mínimo 10 caracteres).', true);
+        descEl.focus();
+        return false;
+      }
+
       const emailEl = document.getElementById('form-email');
       if (emailEl && emailEl.value.trim() && !emailEl.checkValidity()) {
         emailEl.setAttribute('aria-invalid', 'true');
@@ -4764,6 +4845,17 @@
     }
 
     const FLOW_STUDIO_WEBHOOK_URL = 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead';
+    let isSubmittingLead = false;
+
+    function setFormSubmitBusy(busy) {
+      isSubmittingLead = busy;
+      document.querySelectorAll('#contact-form .btn-submit-master').forEach((btn) => {
+        btn.disabled = busy;
+        btn.style.opacity = busy ? '0.65' : '';
+        btn.style.cursor = busy ? 'wait' : '';
+        btn.setAttribute('aria-busy', String(busy));
+      });
+    }
 
     async function sendLeadToFlowStudio(d, channel, consent) {
       const payload = {
@@ -4834,6 +4926,7 @@
     }
 
     async function submitByEmail(allowEmpty = false) {
+      if (!allowEmpty && isSubmittingLead) return;
       if (!allowEmpty && !validateContactForm()) return;
       const d = readFormData();
       let consent = null;
@@ -4868,10 +4961,12 @@
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(BRAND_CONFIG.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
       if (!allowEmpty) {
+        setFormSubmitBusy(true);
         showActionFeedback(
           `<strong>Enviando tu solicitud a ${BRAND_CONFIG.email}...</strong> Por favor espera unos segundos.`
         );
         const sent = await sendLeadToFlowStudio(d, 'email', consent);
+        setFormSubmitBusy(false);
         if (sent) {
           const safeEmail = (d.email || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
           showActionFeedback(
@@ -4883,6 +4978,13 @@
           );
           return;
         }
+        showActionFeedback(
+          `<strong>No pudimos completar el envío automático en este momento.</strong> Puedes reintentar en unos segundos o enviar tu solicitud directamente:<br>` +
+          `<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en Gmail</a>` +
+          `<a href="${mailtoUrl}" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en App de Correo</a>` +
+          `<button type="button" id="copy-email-inline-btn" onclick="copyOfficialEmail()" style="background:#0f172a;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">Copiar correo</button>`
+        );
+        return;
       }
 
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -4918,7 +5020,8 @@
       }
       const formEl = document.getElementById('contact-form');
       if (formEl) {
-        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const targetY = Math.max(0, formEl.getBoundingClientRect().top + window.scrollY - 96);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
       }
       const nameEl = document.getElementById('form-name');
       if (nameEl) {

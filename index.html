@@ -4872,7 +4872,7 @@
       }
     }
 
-    const FLOW_STUDIO_WEBHOOK_URL = 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead';
+    const FLOW_STUDIO_WEBHOOK_URL = window.__ALIADO_WEBHOOK_URL__ || 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead';
     let isSubmittingLead = false;
 
     function setFormSubmitBusy(busy) {
@@ -4885,7 +4885,29 @@
       });
     }
 
+    function resetContactForm() {
+      const form = document.getElementById('contact-form');
+      if (form) {
+        form.reset();
+        form.querySelectorAll('input, select, textarea').forEach((el) => {
+          el.removeAttribute('aria-invalid');
+          if (el.type === 'checkbox') {
+            el.checked = false;
+          } else if (el.tagName === 'SELECT') {
+            el.selectedIndex = 0;
+          } else {
+            el.value = '';
+          }
+        });
+      }
+      const consentLegalLabel = document.getElementById('consent-legal-label');
+      if (consentLegalLabel) consentLegalLabel.classList.remove('invalid');
+      document.querySelectorAll('.cta-intent-pill').forEach((p) => p.classList.remove('active'));
+      showFormNotice('', false);
+    }
+
     async function sendLeadToFlowStudio(d, channel, consent) {
+      const idempotencyKey = `web_${consent && consent.consentId ? consent.consentId : Date.now()}_${channel}`;
       const payload = {
         name: d.name || '',
         businessName: d.company || d.name || 'Cliente Web',
@@ -4896,25 +4918,37 @@
         serviceType: d.type || 'Diagnóstico general',
         description: d.desc || 'Quiero recibir diagnóstico inicial para mi negocio.',
         channel,
+        consentLegalAccepted: Boolean(d.consentLegal),
         consentId: consent ? consent.consentId : '',
         consentAtIso: consent ? consent.acceptedAtIso : new Date().toISOString(),
         marketingAccepted: Boolean(d.consentMarketing),
-        source: 'https://aliadosoft.com/'
+        idempotencyKey,
+        source: window.location.origin + window.location.pathname
       };
       try {
         const res = await fetch(FLOW_STUDIO_WEBHOOK_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Idempotency-Key': idempotencyKey
+          },
           body: JSON.stringify(payload),
           keepalive: true
         });
-        return res.ok;
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (_parseErr) {
+          data = null;
+        }
+        return { ok: res.ok, status: res.status, data };
       } catch (_err) {
-        return false;
+        return { ok: false, status: 0, data: null };
       }
     }
 
-    function submitByWhatsApp(allowEmpty = false) {
+    async function submitByWhatsApp(allowEmpty = false) {
+      if (!allowEmpty && isSubmittingLead) return;
       if (!allowEmpty && !validateContactForm()) return;
       const d = readFormData();
       let consent = null;
@@ -4925,7 +4959,6 @@
           marketingAccepted: d.consentMarketing,
           contactSummary: `${d.name} (${d.whatsapp})`,
         });
-        void sendLeadToFlowStudio(d, 'whatsapp', consent);
       }
       let msg;
       if (d.hasDetails) {
@@ -4945,11 +4978,35 @@
       }
 
       const waUrl = `https://wa.me/${BRAND_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+      if (!allowEmpty) {
+        setFormSubmitBusy(true);
+        showActionFeedback(`<strong>Registrando tu solicitud y preparando WhatsApp...</strong> Por favor espera un momento.`);
+        const res = await sendLeadToFlowStudio(d, 'whatsapp', consent);
+        setFormSubmitBusy(false);
+
+        if (!res.ok) {
+          showActionFeedback(
+            `<strong>No pudimos confirmar el registro automático en este momento (tus datos siguen en el formulario).</strong> Puedes reintentar o continuar por WhatsApp directo:<br>` +
+            `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;text-decoration:underline;">Abrir chat de WhatsApp (+57 311 327 5086)</a>`
+          );
+          return;
+        }
+
+        resetContactForm();
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showActionFeedback(
+          `<strong>¡Solicitud registrada con éxito! Abriendo WhatsApp directo (+57 311 327 5086)...</strong> ` +
+          (consent ? `Constancia registrada: <code>${consent.consentId}</code> (${consent.acceptedAtLocal}). ` : '') +
+          `El formulario se limpió para nuevas consultas. Si tu navegador bloquea ventanas emergentes, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;text-decoration:underline;">haz clic aquí para abrir el chat</a>.`
+        );
+        return;
+      }
+
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       showActionFeedback(
         `<strong>Abriendo WhatsApp directo (+57 311 327 5086)...</strong> ` +
-        (consent ? `Constancia registrada: <code>${consent.consentId}</code> (${consent.acceptedAtLocal}). ` : '') +
-        `Si tu navegador bloquea ventanas emergentes, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;text-decoration:underline;">haz clic aqui para abrir el chat</a>.`
+        `Si tu navegador bloquea ventanas emergentes, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;text-decoration:underline;">haz clic aquí para abrir el chat</a>.`
       );
     }
 
@@ -4993,21 +5050,22 @@
         showActionFeedback(
           `<strong>Enviando tu solicitud a ${BRAND_CONFIG.email}...</strong> Por favor espera unos segundos.`
         );
-        const sent = await sendLeadToFlowStudio(d, 'email', consent);
+        const res = await sendLeadToFlowStudio(d, 'email', consent);
         setFormSubmitBusy(false);
-        if (sent) {
+        if (res.ok) {
+          resetContactForm();
           const safeEmail = (d.email || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
           showActionFeedback(
             `<strong>¡Solicitud enviada con éxito!</strong> ` +
             (consent ? `Constancia: <code>${consent.consentId}</code>. ` : '') +
             (safeEmail
-              ? `Te enviamos un diagnóstico inicial automático a <strong>${safeEmail}</strong> y nuestro equipo ya fue notificado en ${BRAND_CONFIG.email}.`
+              ? `Registramos tu caso y nuestro equipo recibió tu solicitud para responder a <strong>${safeEmail}</strong>.`
               : `Nuestro equipo ya recibió tu solicitud en ${BRAND_CONFIG.email} y te contactará pronto.`)
           );
           return;
         }
         showActionFeedback(
-          `<strong>No pudimos completar el envío automático en este momento.</strong> Puedes reintentar en unos segundos o enviar tu solicitud directamente:<br>` +
+          `<strong>No pudimos completar el envío automático en este momento (conservamos tus datos en el formulario para que no los pierdas).</strong> Puedes reintentar en unos segundos o enviar tu solicitud directamente:<br>` +
           `<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en Gmail</a>` +
           `<a href="${mailtoUrl}" style="color:#0f172a;font-weight:700;text-decoration:underline;margin-right:14px;">Abrir en App de Correo</a>` +
           `<button type="button" id="copy-email-inline-btn" onclick="copyOfficialEmail()" style="background:#0f172a;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">Copiar correo</button>`

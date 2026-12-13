@@ -4873,6 +4873,7 @@
     }
 
     const FLOW_STUDIO_WEBHOOK_URL = window.__ALIADO_WEBHOOK_URL__ || 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead';
+    const ALIADO_WORKER_WEBFORM_URL = 'https://worker.aliadosoft.com/api/leads/web-form';
     let isSubmittingLead = false;
 
     function setFormSubmitBusy(busy) {
@@ -4925,6 +4926,35 @@
         idempotencyKey,
         source: window.location.origin + window.location.pathname
       };
+      const workerChannel = channel === 'email' && d.email ? 'email' : (d.whatsapp ? 'whatsapp' : 'email');
+      const workerMsg = [
+        d.type ? `Servicio: ${d.type}.` : '',
+        d.desc || 'Quiero recibir diagnóstico inicial para mi negocio.'
+      ].filter(Boolean).join(' ');
+      const workerPayload = {
+        full_name: d.name || d.company || 'Cliente Web',
+        company_name: d.company || '',
+        contact_channel: workerChannel,
+        contact_value: workerChannel === 'whatsapp' ? (d.whatsapp || '') : (d.email || ''),
+        email: d.email || '',
+        phone: d.whatsapp || '',
+        message: workerMsg.length >= 15 ? workerMsg : `${workerMsg} Solicitud desde aliadosoft.com.`,
+        page_url: window.location.href || 'https://aliadosoft.com/',
+        utm_source: 'web',
+        utm_medium: channel || 'form',
+        consent_accepted: Boolean(d.consentLegal || consent),
+        privacy_policy_version: (consent && consent.policyVersion) ? String(consent.policyVersion) : '2026-v1',
+        website: ''
+      };
+      const workerPromise = fetch(ALIADO_WORKER_WEBFORM_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Idempotency-Key': idempotencyKey
+        },
+        body: JSON.stringify(workerPayload),
+        keepalive: true
+      }).catch(() => null);
       try {
         const res = await fetch(FLOW_STUDIO_WEBHOOK_URL, {
           method: 'POST',
@@ -4941,9 +4971,11 @@
         } catch (_parseErr) {
           data = null;
         }
-        return { ok: res.ok, status: res.status, data };
+        const wRes = await workerPromise;
+        return { ok: res.ok || Boolean(wRes && wRes.ok), status: res.ok ? res.status : (wRes ? wRes.status : res.status), data };
       } catch (_err) {
-        return { ok: false, status: 0, data: null };
+        const wRes = await workerPromise;
+        return { ok: Boolean(wRes && wRes.ok), status: wRes ? wRes.status : 0, data: null };
       }
     }
 

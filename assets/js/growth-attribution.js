@@ -1,0 +1,258 @@
+/**
+ * Aliado Soft — Organic Growth Attribution & Conversion Tracking ($0 COP)
+ * Captures UTM parameters, referrer & landing page (zero PII),
+ * enriches WhatsApp CTAs with campaign tags, fires GA4 conversion events,
+ * and provides lightweight anti-spam guards for lead forms.
+ */
+(function initAliadoGrowthAttribution() {
+  'use strict';
+
+  var SESSION_KEY = 'as_growth_session_v1';
+  var FIRST_TOUCH_KEY = 'as_growth_first_touch_v1';
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref'];
+  var PAGE_LOAD_TS = Date.now();
+
+  function cleanValue(val, maxLen) {
+    if (typeof val !== 'string') return '';
+    return val
+      .trim()
+      .replace(/[^\w\-./:@ ]+/g, '')
+      .slice(0, maxLen || 80);
+  }
+
+  function safeStorageGet(storage, key) {
+    try {
+      var raw = storage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(storage, key, value) {
+    try {
+      storage.setItem(key, JSON.stringify(value));
+    } catch (_err) {
+      // Storage unavailable (private mode or blocked); degrade silently.
+    }
+  }
+
+  function parseReferrerHost() {
+    try {
+      if (!document.referrer) return '';
+      var u = new URL(document.referrer);
+      if (u.hostname === window.location.hostname) return '';
+      return cleanValue(u.hostname.toLowerCase(), 100);
+    } catch (_err) {
+      return '';
+    }
+  }
+
+  function classifyChannel(utmSource, utmMedium, refHost) {
+    var src = (utmSource || '').toLowerCase();
+    var med = (utmMedium || '').toLowerCase();
+    var ref = (refHost || '').toLowerCase();
+
+    if (/cpc|ppc|paid|ads/.test(med)) return 'paid';
+    if (/tiktok|instagram|ig|facebook|fb|linkedin|youtube|youtu\.be|whatsapp|wa|threads|x\.com|twitter/.test(src)) {
+      return 'organic_social';
+    }
+    if (/email|newsletter/.test(med) || /email|mail/.test(src)) return 'email';
+    if (/google|bing|duckduckgo|yahoo/.test(src) || /google\.|bing\.|duckduckgo\.|yahoo\./.test(ref)) {
+      return 'organic_search';
+    }
+    if (/tiktok\.|instagram\.|facebook\.|linkedin\.|youtube\.|youtu\.be|t\.co/.test(ref)) {
+      return 'organic_social';
+    }
+    if (src || ref) return 'referral';
+    return 'direct';
+  }
+
+  function captureAttribution() {
+    var params = new URLSearchParams(window.location.search || '');
+    var incoming = {};
+    var hasIncomingUtm = false;
+
+    UTM_KEYS.forEach(function (k) {
+      var v = cleanValue(params.get(k) || '', 80);
+      if (v) {
+        incoming[k] = v;
+        hasIncomingUtm = true;
+      }
+    });
+
+    var existingSession = safeStorageGet(window.sessionStorage, SESSION_KEY);
+    var refHost = parseReferrerHost();
+    var nowIso = new Date().toISOString();
+
+    var current;
+    if (hasIncomingUtm || !existingSession) {
+      current = {
+        utm_source: incoming.utm_source || (existingSession && existingSession.utm_source) || '',
+        utm_medium: incoming.utm_medium || (existingSession && existingSession.utm_medium) || '',
+        utm_campaign: incoming.utm_campaign || (existingSession && existingSession.utm_campaign) || '',
+        utm_content: incoming.utm_content || (existingSession && existingSession.utm_content) || '',
+        utm_term: incoming.utm_term || (existingSession && existingSession.utm_term) || '',
+        ref: incoming.ref || (existingSession && existingSession.ref) || '',
+        landing_page: (existingSession && existingSession.landing_page) || (window.location.pathname || '/'),
+        current_page: window.location.pathname || '/',
+        referrer: refHost || (existingSession && existingSession.referrer) || '',
+        captured_at: (existingSession && existingSession.captured_at) || nowIso
+      };
+      current.channel_group = classifyChannel(current.utm_source, current.utm_medium, current.referrer);
+      safeStorageSet(window.sessionStorage, SESSION_KEY, current);
+    } else {
+      current = Object.assign({}, existingSession, {
+        current_page: window.location.pathname || '/'
+      });
+    }
+
+    var firstTouch = safeStorageGet(window.localStorage, FIRST_TOUCH_KEY);
+    if (!firstTouch && (hasIncomingUtm || refHost)) {
+      safeStorageSet(window.localStorage, FIRST_TOUCH_KEY, {
+        utm_source: current.utm_source,
+        utm_medium: current.utm_medium,
+        utm_campaign: current.utm_campaign,
+        utm_content: current.utm_content,
+        landing_page: current.landing_page,
+        referrer: current.referrer,
+        channel_group: current.channel_group,
+        first_seen_at: nowIso
+      });
+    }
+
+    return current;
+  }
+
+  var attribution = captureAttribution();
+
+  function buildShortTag(attr) {
+    var a = attr || attribution;
+    var parts = [a.utm_source, a.utm_campaign, a.utm_content].filter(Boolean);
+    if (!parts.length && a.ref) parts.push(a.ref);
+    if (!parts.length) return '';
+    return '[Ref: ' + parts.join('/') + ']';
+  }
+
+  function trackEvent(eventName, extraParams) {
+    if (typeof window.gtag !== 'function') return;
+    try {
+      var payload = Object.assign(
+        {
+          page_path: window.location.pathname || '/',
+          channel_group: attribution.channel_group || 'direct',
+          utm_source: attribution.utm_source || '(none)',
+          utm_medium: attribution.utm_medium || '(none)',
+          utm_campaign: attribution.utm_campaign || '(none)',
+          utm_content: attribution.utm_content || '(none)'
+        },
+        extraParams || {}
+      );
+      window.gtag('event', eventName, payload);
+    } catch (_err) {
+      // Never break UX if analytics fails.
+    }
+  }
+
+  function enrichWhatsAppLink(anchor) {
+    if (!anchor || !anchor.href || anchor.href.indexOf('wa.me/') === -1) return;
+    var tag = buildShortTag(attribution);
+    if (!tag) return;
+    try {
+      var url = new URL(anchor.href);
+      var currentText = url.searchParams.get('text') || 'Hola Aliado Soft, quiero conocer sus soluciones.';
+      if (currentText.indexOf('[Ref:') === -1) {
+        url.searchParams.set('text', currentText + ' ' + tag);
+        anchor.href = url.toString();
+      }
+    } catch (_err) {
+      // Leave original href intact.
+    }
+  }
+
+  function detectCtaLocation(el) {
+    if (!el) return 'unknown';
+    if (el.classList.contains('wa-floating-btn')) return 'floating_whatsapp';
+    if (el.closest('header, nav')) return 'header_nav';
+    if (el.closest('footer')) return 'footer';
+    if (el.closest('#contacto')) return 'contact_section';
+    if (el.closest('#planes-automatizacion')) return 'pricing_plans';
+    if (el.closest('#proyectos')) return 'portfolio_demos';
+    if (el.closest('#hero, .hero, .sp-hero')) return 'hero';
+    return 'body';
+  }
+
+  function bindTracking() {
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(enrichWhatsAppLink);
+
+    document.addEventListener(
+      'click',
+      function (ev) {
+        var target = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!target) return;
+
+        var href = target.getAttribute('href') || '';
+        var loc = detectCtaLocation(target);
+        var label = cleanValue((target.textContent || target.getAttribute('aria-label') || '').replace(/\s+/g, ' '), 60);
+
+        if (href.indexOf('wa.me/') !== -1) {
+          enrichWhatsAppLink(target);
+          trackEvent('click_whatsapp', { cta_location: loc, cta_label: label });
+          return;
+        }
+
+        if (
+          target.classList.contains('btn-primary') ||
+          target.classList.contains('btn-cta') ||
+          target.classList.contains('btn-whatsapp-hero') ||
+          target.classList.contains('sp-btn-primary') ||
+          href === '#contacto' ||
+          href === '#planes-automatizacion'
+        ) {
+          trackEvent('click_cta', { cta_location: loc, cta_label: label, destination: cleanValue(href, 80) });
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  function isLikelyBot(formEl) {
+    if (!formEl) return false;
+    var hp = formEl.querySelector('input[name="website_url"]');
+    if (hp && hp.value && hp.value.trim().length > 0) {
+      return true;
+    }
+    var elapsedMs = Date.now() - PAGE_LOAD_TS;
+    if (elapsedMs < 1500) {
+      return true;
+    }
+    return false;
+  }
+
+  window.AliadoGrowthAttribution = {
+    getAttribution: function () {
+      var firstTouch = safeStorageGet(window.localStorage, FIRST_TOUCH_KEY);
+      return Object.assign({}, attribution, {
+        current_page: window.location.pathname || '/',
+        first_touch: firstTouch || null
+      });
+    },
+    getTag: function () {
+      return buildShortTag(attribution);
+    },
+    trackEvent: trackEvent,
+    trackLead: function (channel, serviceType) {
+      trackEvent('generate_lead', {
+        lead_channel: cleanValue(channel || 'web', 30),
+        service_type: cleanValue(serviceType || 'general', 60)
+      });
+    },
+    isLikelyBot: isLikelyBot
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindTracking);
+  } else {
+    bindTracking();
+  }
+})();

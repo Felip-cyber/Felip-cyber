@@ -9,8 +9,13 @@
 
   var SESSION_KEY = 'as_growth_session_v1';
   var FIRST_TOUCH_KEY = 'as_growth_first_touch_v1';
+  var SENT_EVENTS_KEY = 'as_growth_sent_events_v1';
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref'];
   var PAGE_LOAD_TS = Date.now();
+
+  function generateNonPiiId(prefix) {
+    return (prefix || 'as') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
 
   function cleanValue(val, maxLen) {
     if (typeof val !== 'string') return '';
@@ -88,6 +93,7 @@
     var current;
     if (hasIncomingUtm || !existingSession) {
       current = {
+        attribution_id: (existingSession && existingSession.attribution_id) || generateNonPiiId('attr'),
         utm_source: incoming.utm_source || (existingSession && existingSession.utm_source) || '',
         utm_medium: incoming.utm_medium || (existingSession && existingSession.utm_medium) || '',
         utm_campaign: incoming.utm_campaign || (existingSession && existingSession.utm_campaign) || '',
@@ -134,21 +140,32 @@
     return '[Ref: ' + parts.join('/') + ']';
   }
 
-  function trackEvent(eventName, extraParams) {
+  function trackEvent(eventName, extraParams, dedupKey) {
     if (typeof window.gtag !== 'function') return;
     try {
+      var sentMap = safeStorageGet(window.sessionStorage, SENT_EVENTS_KEY) || {};
+      if (dedupKey && sentMap[dedupKey]) return;
+      var eventId = generateNonPiiId('evt');
       var payload = Object.assign(
         {
+          event_id: eventId,
+          attribution_id: attribution.attribution_id || '',
           page_path: window.location.pathname || '/',
+          landing_page: attribution.landing_page || '/',
           channel_group: attribution.channel_group || 'direct',
           utm_source: attribution.utm_source || '(none)',
           utm_medium: attribution.utm_medium || '(none)',
           utm_campaign: attribution.utm_campaign || '(none)',
-          utm_content: attribution.utm_content || '(none)'
+          utm_content: attribution.utm_content || '(none)',
+          occurred_at: new Date().toISOString()
         },
         extraParams || {}
       );
       window.gtag('event', eventName, payload);
+      if (dedupKey) {
+        sentMap[dedupKey] = eventId;
+        safeStorageSet(window.sessionStorage, SENT_EVENTS_KEY, sentMap);
+      }
     } catch (_err) {
       // Never break UX if analytics fails.
     }
@@ -183,7 +200,35 @@
   }
 
   function bindTracking() {
+    var path = window.location.pathname || '/';
     document.querySelectorAll('a[href*="wa.me/"]').forEach(enrichWhatsAppLink);
+
+    // Idempotent page_view & service_view (once per path per session)
+    trackEvent('page_view', { page_title: cleanValue(document.title || '', 80) }, 'pv:' + path);
+    if (/^\/(software-|sistemas-pos|automatizacion-empresarial|inteligencia-artificial|desarrollo-web|cotizamudanzas)/.test(path)) {
+      trackEvent('service_view', { service_slug: cleanValue(path.replace(/^\/|\/$/g, ''), 60) }, 'sv:' + path);
+    }
+
+    // Track product_demo_view when any demo video starts playing
+    document.querySelectorAll('video').forEach(function (vid) {
+      vid.addEventListener('play', function () {
+        var src = cleanValue(vid.getAttribute('src') || 'demo_video', 80);
+        trackEvent('product_demo_view', { demo_asset: src }, 'demo:' + path + ':' + src);
+      }, { once: true });
+    });
+
+    // Track lead_form_start & lead_form_submit cleanly (zero PII)
+    document.querySelectorAll('form').forEach(function (formEl) {
+      var formId = cleanValue(formEl.id || 'lead_form', 40);
+      formEl.addEventListener('focusin', function () {
+        trackEvent('lead_form_start', { form_id: formId }, 'fstart:' + path + ':' + formId);
+      }, { once: true });
+      formEl.addEventListener('submit', function () {
+        if (!isLikelyBot(formEl)) {
+          trackEvent('lead_form_submit', { form_id: formId });
+        }
+      });
+    });
 
     document.addEventListener(
       'click',
@@ -197,8 +242,13 @@
 
         if (href.indexOf('wa.me/') !== -1) {
           enrichWhatsAppLink(target);
-          trackEvent('click_whatsapp', { cta_location: loc, cta_label: label });
+          trackEvent('whatsapp_click', { cta_location: loc, cta_label: label });
           return;
+        }
+
+        var demoSector = target.getAttribute('data-demo-request');
+        if (demoSector || /demostraci|probar 15/i.test(label)) {
+          trackEvent('demo_request', { cta_location: loc, sector: cleanValue(demoSector || path, 60), cta_label: label });
         }
 
         if (
@@ -242,10 +292,13 @@
     },
     trackEvent: trackEvent,
     trackLead: function (channel, serviceType) {
-      trackEvent('generate_lead', {
+      trackEvent('lead_form_submit', {
         lead_channel: cleanValue(channel || 'web', 30),
         service_type: cleanValue(serviceType || 'general', 60)
       });
+    },
+    trackQualifiedLead: function (sector) {
+      trackEvent('lead_qualified', { sector: cleanValue(sector || 'general', 60) });
     },
     isLikelyBot: isLikelyBot
   };

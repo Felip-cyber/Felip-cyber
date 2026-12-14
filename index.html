@@ -4213,7 +4213,8 @@
               <li><i class="fas fa-check-circle" aria-hidden="true"></i> Atención directa por WhatsApp o correo corporativo</li>
             </ul>
 
-            <a href="https://wa.me/573113275086?text=Hola%20Aliado%20Soft,%20quiero%20contarles%20qu%C3%A9%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="wa-direct-banner">
+            <!-- TEMPORALMENTE OCULTO MIENTRAS SE CONECTA SIM DEDICADA WHATSAPP CLOUD API -->
+            <a href="https://wa.me/573113275086?text=Hola%20Aliado%20Soft,%20quiero%20contarles%20qu%C3%A9%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="wa-direct-banner" style="display:none;" aria-hidden="true">
               <div class="wa-text-left">
                 <span>Atención Directa</span>
                 <strong>WhatsApp: +57 311 327 5086</strong>
@@ -4249,8 +4250,8 @@
 
               <div class="form-group-grid">
                 <div class="form-field">
-                  <label class="form-label" for="form-email">Correo electrónico <span style="font-weight:400;color:#64748b;">(opcional)</span></label>
-                  <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120">
+                  <label class="form-label" for="form-email">Correo electrónico *</label>
+                  <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="form-company">Empresa o tipo de negocio <span style="font-weight:400;color:#64748b;">(opcional)</span></label>
@@ -4296,14 +4297,10 @@
                 </label>
               </div>
 
-              <div class="form-submit-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;">
-                <button type="submit" class="btn-submit-master" style="background: var(--green-whatsapp, #25D366); color: #ffffff; box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);">
-                  <i class="fab fa-whatsapp" style="font-size: 1.2rem;" aria-hidden="true"></i>
-                  <span>Enviar por WhatsApp</span>
-                </button>
-                <button type="button" onclick="submitByEmail()" class="btn-submit-master" style="background: #0f172a; color: #ffffff; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);">
+              <div class="form-submit-grid" style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px;">
+                <button type="submit" class="btn-submit-master" style="background: #0f172a; color: #ffffff; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);">
                   <i class="far fa-envelope" style="font-size: 1.2rem;" aria-hidden="true"></i>
-                  <span>Enviar por Correo</span>
+                  <span>Enviar solicitud por Correo</span>
                 </button>
               </div>
               <p class="form-privacy-note">
@@ -4334,7 +4331,8 @@
           <li><a href="#servicios">Soluciones</a></li>
           <li><a href="#acompanamiento">Acompañamiento</a></li>
           <li><a href="#proceso">Proceso</a></li>
-          <li><a href="https://wa.me/573113275086" target="_blank" rel="noopener noreferrer">WhatsApp Directo</a></li>
+          <!-- TEMPORALMENTE OCULTO MIENTRAS SE CONECTA SIM DEDICADA WHATSAPP CLOUD API -->
+          <li style="display:none;" aria-hidden="true"><a href="https://wa.me/573113275086" target="_blank" rel="noopener noreferrer">WhatsApp Directo</a></li>
           <li><a href="mailto:contacto@aliadosoft.com" onclick="event.preventDefault(); submitByEmail(true);">contacto@aliadosoft.com</a></li>
         </ul>
       </div>
@@ -4362,9 +4360,11 @@
     </div>
   </footer>
 
-  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <!-- BOTÓN FLOTANTE WHATSAPP (TEMPORALMENTE OCULTO MIENTRAS SE CONECTA SIM DEDICADA WHATSAPP CLOUD API) -->
   <a href="https://wa.me/573113275086?text=Hola%20Aliado%20Soft,%20estoy%20en%20el%20portal%20y%20quiero%20conversar%20sobre%20una%20soluci%C3%B3n%20para%20mi%20negocio." 
      class="wa-floating-btn" 
+     style="display:none;"
+     aria-hidden="true"
      target="_blank" 
      rel="noopener noreferrer"
      aria-label="Contactar directamente por WhatsApp">
@@ -5097,9 +5097,9 @@
       }
 
       const emailEl = document.getElementById('form-email');
-      if (emailEl && emailEl.value.trim() && !emailEl.checkValidity()) {
+      if (emailEl && (!emailEl.value.trim() || !emailEl.checkValidity())) {
         emailEl.setAttribute('aria-invalid', 'true');
-        showFormNotice('Por favor ingresa un correo electrónico válido (o déjalo vacío si prefieres no proporcionarlo).', true);
+        showFormNotice('Por favor ingresa un correo electrónico válido para enviarte tu diagnóstico.', true);
         emailEl.focus();
         return false;
       }
@@ -5536,7 +5536,7 @@
 
     function handleFormSubmit(e) {
       e.preventDefault();
-      submitByWhatsApp(false);
+      void submitByEmail(false);
     }
 
     // -------------------------------------------------------------------------

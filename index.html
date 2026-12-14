@@ -5197,6 +5197,9 @@
     }
 
     async function sendLeadToFlowStudio(d, channel, consent) {
+      const attr = (window.AliadoGrowthAttribution && window.AliadoGrowthAttribution.getAttribution)
+        ? window.AliadoGrowthAttribution.getAttribution()
+        : {};
       const idempotencyKey = `web_${consent && consent.consentId ? consent.consentId : Date.now()}_${channel}`;
       const payload = {
         name: d.name || '',
@@ -5213,7 +5216,16 @@
         consentAtIso: consent ? consent.acceptedAtIso : new Date().toISOString(),
         marketingAccepted: Boolean(d.consentMarketing),
         idempotencyKey,
-        source: window.location.origin + window.location.pathname
+        source: window.location.origin + window.location.pathname,
+        attribution: {
+          attributionId: attr.attribution_id || '',
+          utmSource: attr.utm_source || 'direct',
+          utmMedium: attr.utm_medium || channel || 'form',
+          utmCampaign: attr.utm_campaign || '',
+          utmContent: attr.utm_content || '',
+          landingPage: attr.landing_page || window.location.pathname || '/',
+          channelGroup: attr.channel_group || 'direct'
+        }
       };
       const workerChannel = channel === 'email' && d.email ? 'email' : (d.whatsapp ? 'whatsapp' : 'email');
       const workerMsg = [
@@ -5229,12 +5241,18 @@
         phone: d.whatsapp || '',
         message: workerMsg.length >= 15 ? workerMsg : `${workerMsg} Solicitud desde aliadosoft.com.`,
         page_url: window.location.href || 'https://aliadosoft.com/',
-        utm_source: 'web',
-        utm_medium: channel || 'form',
+        landing_page: attr.landing_page || window.location.pathname || '/',
+        attribution_id: attr.attribution_id || '',
+        utm_source: attr.utm_source || attr.channel_group || 'web',
+        utm_medium: attr.utm_medium || channel || 'form',
+        utm_campaign: attr.utm_campaign || '',
         consent_accepted: Boolean(d.consentLegal || consent),
         privacy_policy_version: (consent && consent.policyVersion) ? String(consent.policyVersion) : '2026-v1',
         website: ''
       };
+      if (window.AliadoGrowthAttribution && window.AliadoGrowthAttribution.trackLead) {
+        window.AliadoGrowthAttribution.trackLead(channel, d.type || 'general');
+      }
       const workerPromise = fetch(ALIADO_WORKER_WEBFORM_URL, {
         method: 'POST',
         headers: {
@@ -5574,7 +5592,25 @@
         lazyVideos.forEach(loadAndPlay);
       }
     })();
+    // Pre-seleccionar contexto de sector cuando el cliente llega desde una landing sectorial (?sector=...)
+    (function prefillSectorFromLanding() {
+      try {
+        const sector = (new URLSearchParams(window.location.search).get('sector') || '').trim().toLowerCase();
+        if (!sector) return;
+        const map = {
+          restaurantes: 'Hola, tengo un restaurante y quiero información sobre automatización de WhatsApp, reservas y pedidos (prueba 15 días gratis).',
+          odontologias: 'Hola, tengo una clínica odontológica y quiero información sobre automatización de valoraciones, recordatorios de citas y reseñas en Google.',
+          veterinarias: 'Hola, tengo una veterinaria y quiero información sobre automatización de WhatsApp 24/7, citas y recordatorios.',
+          talleres: 'Hola, tengo un taller (automotriz o de bicicletas) y quiero ver la demostración de inspección 360°, órdenes de trabajo y POS.'
+        };
+        const descEl = document.getElementById('form-desc');
+        if (descEl && map[sector] && !descEl.value.trim()) {
+          descEl.value = map[sector];
+        }
+      } catch (_err) {}
+    })();
   </script>
 
+  <script src="/assets/js/growth-attribution.js" defer></script>
 </body>
 </html>

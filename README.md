@@ -8,7 +8,7 @@
 ### Fundador de [Aliado Soft](https://aliadosoft.com) | Software a Medida, Páginas Web e Inteligencia Artificial
 
 [![Aliado Soft](https://img.shields.io/badge/WEB_OFICIAL-aliadosoft.com-FF5500?style=for-the-badge&logo=cloudflare&logoColor=white)](https://aliadosoft.com)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Asesoría_Directa-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/573113275086?text=Hola%20Aliado%20Soft,%20vengo%20desde%20tu%20perfil%20de%20GitHub)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Asesoría_Directa-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/573203619606?text=Hola%20Aliado%20Soft,%20vengo%20desde%20tu%20perfil%20de%20GitHub)
 [![Email](https://img.shields.io/badge/contacto@aliadosoft.com-0F172A?style=for-the-badge&logo=gmail&logoColor=white)](mailto:contacto@aliadosoft.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/felipe-ramirez-noguera-015513222/)
 
@@ -35,7 +35,7 @@ Tecnólogo en **Análisis y Desarrollo de Software (ADSO - SENA)** y fundador de
 - 🔭 **Actualmente trabajando en:** [Aliado Soft](https://aliadosoft.com), [Nativa Platform](#-ecosistema-de-proyectos-oficiales) y [Felipe Bike SaaS](#-ecosistema-de-proyectos-oficiales).
 - 🧠 **Especialización práctica:** Desarrollo web (React, Node.js, Fastify, Express, Vanilla ES6+), bases de datos (PostgreSQL, PostGIS, SQLite WAL, Prisma), contenedores Docker, Cloudflare Pages y flujos de ingeniería asistidos por IA (Antigravity, Gemini, Ollama, CrewAI).
 - 🌍 **Cobertura:** Proyectos remotos y soluciones digitales a nivel global.
-- 💬 **Contacto directo:** [contacto@aliadosoft.com](mailto:contacto@aliadosoft.com) | WhatsApp: [(+57) 311 327 5086](https://wa.me/573113275086) | Web: [aliadosoft.com](https://aliadosoft.com)
+- 💬 **Contacto directo:** [contacto@aliadosoft.com](mailto:contacto@aliadosoft.com) | WhatsApp: [(+57) 320 361 9606](https://wa.me/573203619606) | Web: [aliadosoft.com](https://aliadosoft.com)
 
 ---
 

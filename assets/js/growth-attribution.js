@@ -21,7 +21,9 @@
     if (typeof val !== 'string') return '';
     return val
       .trim()
-      .replace(/[^\w\-./:@ ]+/g, '')
+      .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[redacted]')
+      .replace(/\+?\d[\d\s\-()]{6,}\d/g, '[redacted]')
+      .replace(/[^\w\-./:@ [\]]+/g, '')
       .slice(0, maxLen || 80);
   }
 
@@ -217,17 +219,12 @@
       }, { once: true });
     });
 
-    // Track lead_form_start & lead_form_submit cleanly (zero PII)
+    // Track lead_form_start cleanly (zero PII). lead_form_submit fires ONLY via trackLead() after HTTP 2xx.
     document.querySelectorAll('form').forEach(function (formEl) {
       var formId = cleanValue(formEl.id || 'lead_form', 40);
       formEl.addEventListener('focusin', function () {
         trackEvent('lead_form_start', { form_id: formId }, 'fstart:' + path + ':' + formId);
       }, { once: true });
-      formEl.addEventListener('submit', function () {
-        if (!isLikelyBot(formEl)) {
-          trackEvent('lead_form_submit', { form_id: formId });
-        }
-      });
     });
 
     document.addEventListener(
@@ -242,13 +239,21 @@
 
         if (href.indexOf('wa.me/') !== -1) {
           enrichWhatsAppLink(target);
-          trackEvent('whatsapp_click', { cta_location: loc, cta_label: label });
+          trackEvent(
+            'whatsapp_click',
+            { event_category: 'INTENT_CLICK', cta_location: loc, cta_label: label },
+            'wa:' + path + ':' + loc
+          );
           return;
         }
 
         var demoSector = target.getAttribute('data-demo-request');
         if (demoSector || /demostraci|probar 15/i.test(label)) {
-          trackEvent('demo_request', { cta_location: loc, sector: cleanValue(demoSector || path, 60), cta_label: label });
+          trackEvent(
+            'demo_request',
+            { event_category: 'CONVERSION_SIGNAL', cta_location: loc, sector: cleanValue(demoSector || path, 60), cta_label: label },
+            'demo_req:' + path + ':' + cleanValue(demoSector || loc, 40)
+          );
         }
 
         if (
@@ -291,11 +296,16 @@
       return buildShortTag(attribution);
     },
     trackEvent: trackEvent,
-    trackLead: function (channel, serviceType) {
-      trackEvent('lead_form_submit', {
-        lead_channel: cleanValue(channel || 'web', 30),
-        service_type: cleanValue(serviceType || 'general', 60)
-      });
+    trackLead: function (channel, serviceType, dedupKey) {
+      trackEvent(
+        'lead_form_submit',
+        {
+          event_category: 'CONVERSION_SIGNAL',
+          lead_channel: cleanValue(channel || 'web', 30),
+          service_type: cleanValue(serviceType || 'general', 60)
+        },
+        dedupKey ? 'lead:' + cleanValue(String(dedupKey), 90) : 'lead:' + (window.location.pathname || '/')
+      );
     },
     trackQualifiedLead: function (sector) {
       trackEvent('lead_qualified', { sector: cleanValue(sector || 'general', 60) });

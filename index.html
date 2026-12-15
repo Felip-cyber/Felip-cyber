@@ -5254,9 +5254,6 @@
         privacy_policy_version: (consent && consent.policyVersion) ? String(consent.policyVersion) : '2026-v1',
         website: ''
       };
-      if (window.AliadoGrowthAttribution && window.AliadoGrowthAttribution.trackLead) {
-        window.AliadoGrowthAttribution.trackLead(channel, d.type || 'general');
-      }
       const workerPromise = fetch(ALIADO_WORKER_WEBFORM_URL, {
         method: 'POST',
         headers: {
@@ -5283,10 +5280,18 @@
           data = null;
         }
         const wRes = await workerPromise;
-        return { ok: res.ok || Boolean(wRes && wRes.ok), status: res.ok ? res.status : (wRes ? wRes.status : res.status), data };
+        const finalOk = res.ok || Boolean(wRes && wRes.ok);
+        if (finalOk && window.AliadoGrowthAttribution && window.AliadoGrowthAttribution.trackLead) {
+          window.AliadoGrowthAttribution.trackLead(channel, d.type || 'general', idempotencyKey);
+        }
+        return { ok: finalOk, status: res.ok ? res.status : (wRes ? wRes.status : res.status), data };
       } catch (_err) {
         const wRes = await workerPromise;
-        return { ok: Boolean(wRes && wRes.ok), status: wRes ? wRes.status : 0, data: null };
+        const finalOk = Boolean(wRes && wRes.ok);
+        if (finalOk && window.AliadoGrowthAttribution && window.AliadoGrowthAttribution.trackLead) {
+          window.AliadoGrowthAttribution.trackLead(channel, d.type || 'general', idempotencyKey);
+        }
+        return { ok: finalOk, status: wRes ? wRes.status : 0, data: null };
       }
     }
 

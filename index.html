@@ -3396,6 +3396,13 @@
     .form-group-grid {
       align-items: end;
     }
+
+    .form-select {
+      height: 46px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   </style>
 </head>
 <body id="top">
@@ -4233,20 +4240,57 @@
                 </div>
               </div>
 
+              <div class="form-group-grid">
+                <div class="form-field">
+                  <label class="form-label" for="form-sector">Sector de tu negocio *</label>
+                  <select id="form-sector" name="sector" class="form-select" required>
+                    <option value="Veterinaria">Veterinaria</option>
+                    <option value="Consultorio / Odontología">Consultorio / Odontología</option>
+                    <option value="Salón de Belleza / Barbería">Salón de Belleza / Barbería</option>
+                    <option value="Taller Automotriz / Bicicletas">Taller Automotriz / Bicicletas</option>
+                    <option value="Restaurante / Gastronomía">Restaurante / Gastronomía</option>
+                    <option value="Comercio / Tienda / POS">Comercio / Tienda / POS</option>
+                    <option value="Centro de Estética">Centro de Estética</option>
+                    <option value="Servicios Profesionales">Servicios Profesionales</option>
+                    <option value="Logística / Mudanzas">Logística / Mudanzas</option>
+                    <option value="Otro sector">Otro sector</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="form-type">Necesidad principal *</label>
+                  <select id="form-type" name="problemType" class="form-select" required>
+                    <option value="Quiero automatizar mi negocio">Automatizar citas o procesos</option>
+                    <option value="Necesito organizar mi operación">Organizar gestión / POS</option>
+                    <option value="Quiero implementar un sistema">Sistema o web a medida</option>
+                    <option value="Necesito una solución con inteligencia artificial">Inteligencia artificial</option>
+                    <option value="Quiero que administren mi tecnología">Soporte administrado</option>
+                  </select>
+                </div>
+              </div>
+
               <div class="form-field">
-                <label class="form-label" for="form-type">Problema que desea resolver *</label>
-                <select id="form-type" name="problemType" class="form-select" required>
-                  <option value="Necesito organizar mi operación">Necesito organizar mi operación (Gestión / POS / Inventario)</option>
-                  <option value="Quiero automatizar mi negocio">Quiero automatizar mi negocio y flujos repetitivos</option>
-                  <option value="Quiero implementar un sistema">Quiero implementar un sistema o presencia digital</option>
-                  <option value="Necesito una solución con inteligencia artificial">Necesito una solución con inteligencia artificial</option>
-                  <option value="Quiero que administren mi tecnología">Quiero que administren mi tecnología (Operación y soporte)</option>
-                </select>
+                <label class="form-label" for="form-demo-specs">Servicios, profesionales y horarios <span style="font-weight:400;color:#64748b;">(para armar tu demo lista)</span></label>
+                <input type="text" id="form-demo-specs" name="demoSpecs" class="form-input" placeholder="Ej: Consulta 30 min, Vacunas 30 min · 2 especialistas · Lun-Sáb 8am-6pm" maxlength="280">
+              </div>
+
+              <div class="form-field">
+                <span class="form-label" style="margin-bottom:6px;">Canales a integrar en tu demo <span style="font-weight:400;color:#64748b;">(opcional)</span></span>
+                <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.86rem; color:#334155;">
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                    <input type="checkbox" name="desiredIntegration" value="Google Calendar"> Google Calendar
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                    <input type="checkbox" name="desiredIntegration" value="WhatsApp Business"> WhatsApp Business
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                    <input type="checkbox" name="desiredIntegration" value="Correo / CRM"> Correo / CRM
+                  </label>
+                </div>
               </div>
 
               <div class="form-field">
                 <label class="form-label" for="form-desc">¿Qué proceso de tu negocio te gustaría mejorar o dejar de hacer manualmente? *</label>
-                <textarea id="form-desc" name="description" class="form-textarea" placeholder="Ej: Queremos automatizar citas, inventario o atención al cliente..." maxlength="2000" required></textarea>
+                <textarea id="form-desc" name="description" class="form-textarea" placeholder="Ej: Queremos automatizar citas desde el celular, inventario o atención al cliente..." maxlength="2000" required></textarea>
               </div>
 
               <!-- DOS CASILLAS SEPARADAS DE CONSENTIMIENTO (LEY 1581/2012 & LEY 2300/2023) -->
@@ -5014,12 +5058,30 @@
       const company = document.getElementById('form-company').value.trim();
       const whatsapp = document.getElementById('form-whatsapp').value.trim();
       const email = document.getElementById('form-email').value.trim();
+      const sector = document.getElementById('form-sector')?.value || '';
       const type = document.getElementById('form-type').value;
+      const demoSpecs = document.getElementById('form-demo-specs')?.value.trim() || '';
+      const desiredIntegrations = Array.from(
+        document.querySelectorAll('input[name="desiredIntegration"]:checked')
+      ).map((el) => el.value);
       const desc = document.getElementById('form-desc').value.trim();
       const consentLegal = Boolean(document.getElementById('form-consent-legal')?.checked);
       const consentMarketing = Boolean(document.getElementById('form-consent-marketing')?.checked);
-      const hasDetails = Boolean(name || company || whatsapp || email || desc);
-      return { name, company, whatsapp, email, type, desc, consentLegal, consentMarketing, hasDetails };
+      const hasDetails = Boolean(name || company || whatsapp || email || desc || demoSpecs);
+      return {
+        name,
+        company,
+        whatsapp,
+        email,
+        sector,
+        type,
+        demoSpecs,
+        desiredIntegrations,
+        desc,
+        consentLegal,
+        consentMarketing,
+        hasDetails
+      };
     }
 
     function validateContactForm() {
@@ -5174,15 +5236,26 @@
         ? window.AliadoGrowthAttribution.getAttribution()
         : {};
       const idempotencyKey = `web_${consent && consent.consentId ? consent.consentId : Date.now()}_${channel}`;
+      const enrichedDesc = [
+        d.desc || 'Quiero recibir demostración funcional para mi negocio.',
+        d.sector ? `Sector: ${d.sector}.` : '',
+        d.demoSpecs ? `Servicios/Horarios para demo: ${d.demoSpecs}.` : '',
+        d.desiredIntegrations && d.desiredIntegrations.length > 0
+          ? `Integraciones deseadas: ${d.desiredIntegrations.join(', ')}.`
+          : ''
+      ].filter(Boolean).join(' ');
       const payload = {
         name: d.name || '',
-        businessName: d.company || d.name || 'Cliente Web',
+        businessName: d.company || (d.sector ? `${d.sector} (${d.name || 'Cliente Web'})` : d.name || 'Cliente Web'),
         company: d.company || '',
+        sector: d.sector || '',
+        demoSpecs: d.demoSpecs || '',
+        desiredIntegrations: d.desiredIntegrations || [],
         whatsapp: d.whatsapp || '',
         phone: d.whatsapp || '',
         email: d.email || '',
         serviceType: d.type || 'Diagnóstico general',
-        description: d.desc || 'Quiero recibir diagnóstico inicial para mi negocio.',
+        description: enrichedDesc,
         channel,
         consentLegalAccepted: Boolean(d.consentLegal),
         consentId: consent ? consent.consentId : '',

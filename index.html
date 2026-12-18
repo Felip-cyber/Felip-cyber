@@ -4245,8 +4245,11 @@
                   <label class="form-label" for="form-sector">Sector de tu negocio *</label>
                   <select id="form-sector" name="sector" class="form-select" required>
                     <option value="Veterinaria">Veterinaria</option>
-                    <option value="Consultorio / Odontología">Consultorio / Odontología</option>
+                    <option value="Ferretería / Suministros">Ferretería / Suministros</option>
+                    <option value="Lavadero / Detailing Automotor">Lavadero / Detailing Automotor</option>
+                    <option value="Concesionario de Vehículos">Concesionario de Vehículos</option>
                     <option value="Salón de Belleza / Barbería">Salón de Belleza / Barbería</option>
+                    <option value="Consultorio / Odontología">Consultorio / Odontología</option>
                     <option value="Taller Automotriz / Bicicletas">Taller Automotriz / Bicicletas</option>
                     <option value="Restaurante / Gastronomía">Restaurante / Gastronomía</option>
                     <option value="Comercio / Tienda / POS">Comercio / Tienda / POS</option>
@@ -4315,10 +4318,14 @@
                 </label>
               </div>
 
-              <div class="form-submit-grid" style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px;">
+              <div class="form-submit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px;">
                 <button type="submit" class="btn-submit-master" style="background: #0f172a; color: #ffffff; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);">
-                  <i class="far fa-envelope" style="font-size: 1.2rem;" aria-hidden="true"></i>
-                  <span>Enviar solicitud por Correo</span>
+                  <i class="far fa-envelope" style="font-size: 1.1rem;" aria-hidden="true"></i>
+                  <span>Solicitar Demo (Correo + WhatsApp)</span>
+                </button>
+                <button type="button" class="btn-submit-master" onclick="submitByWhatsApp(false)" style="background: #15803d; color: #ffffff; box-shadow: 0 4px 16px rgba(21, 128, 61, 0.22);">
+                  <i class="fab fa-whatsapp" style="font-size: 1.15rem;" aria-hidden="true"></i>
+                  <span>Pedir Demo y Abrir WhatsApp</span>
                 </button>
               </div>
               <p class="form-privacy-note">
@@ -5195,7 +5202,56 @@
 
     const FLOW_STUDIO_WEBHOOK_URL = window.__ALIADO_WEBHOOK_URL__ || 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead';
     const ALIADO_WORKER_WEBFORM_URL = 'https://worker.aliadosoft.com/api/leads/web-form';
+    const COMMERCE_FACTORY_BASE_URL = 'https://aliadosoft-commerce-factory.pages.dev';
     let isSubmittingLead = false;
+
+    function detectFactoryArtDirection(sectorText) {
+      const q = String(sectorText || '').toLowerCase();
+      if (/veterinari|mascota|odontolog|consultorio|est[eé]tica/.test(q)) return 'clinical-organic-care';
+      if (/ferreter|comercio|tienda|pos|suministro|repuesto/.test(q)) return 'industrial-precision-grid';
+      if (/lavader|detailing/.test(q)) return 'hydro-dynamic-detail';
+      if (/concesionari|veh[ií]culo|automotor|taller/.test(q)) return 'grand-tourer-showroom';
+      if (/barber|sal[oó]n|belleza|peluquer/.test(q)) return 'atelier-grooming-club';
+      if (/restaurante|gastronom/.test(q)) return 'culinary-warm-table';
+      return 'executive-architectural-trust';
+    }
+
+    function buildInstantDemoPreviewUrl(d, flowData) {
+      const serverDemo = flowData && flowData.data && flowData.data.demoUrl;
+      if (serverDemo && /^https?:\/\//i.test(serverDemo)) return serverDemo;
+      const q = new URLSearchParams();
+      const biz = d.company || (d.sector ? `${d.sector} (${d.name || 'Demo'})` : d.name || 'Tu Negocio');
+      q.set('b', biz.slice(0, 80));
+      if (d.sector) q.set('s', d.sector.slice(0, 60));
+      q.set('art', detectFactoryArtDirection(`${d.sector || ''} ${d.company || ''} ${d.demoSpecs || ''}`));
+      if (d.whatsapp) q.set('wa', d.whatsapp.replace(/[^\d]/g, '').slice(0, 15));
+      if (d.email) q.set('em', d.email.slice(0, 100));
+      if (d.demoSpecs) q.set('items', d.demoSpecs.slice(0, 260));
+      if (d.desiredIntegrations && d.desiredIntegrations.length) q.set('int', d.desiredIntegrations.join(',').slice(0, 120));
+      if (flowData && flowData.data && flowData.data.leadId) q.set('lead', String(flowData.data.leadId));
+      if (flowData && flowData.data && flowData.data.bookingDemoUrl) q.set('book', String(flowData.data.bookingDemoUrl));
+      if (d.name) q.set('cn', d.name.slice(0, 60));
+      return `${COMMERCE_FACTORY_BASE_URL}/demo/?${q.toString()}`;
+    }
+
+    function renderReadyDemoBanner(demoUrl, flowData, waUrl) {
+      const dObj = (flowData && flowData.data) || {};
+      const bookingUrl = dObj.bookingDemoUrl && /^https?:\/\//i.test(dObj.bookingDemoUrl) ? dObj.bookingDemoUrl : null;
+      const safeDemo = demoUrl.replace(/"/g, '&quot;');
+      const emailBadge = dObj.emailDeliveryStatus === 'SENT' ? 'Correo enviado ✓' : 'Correo registrado';
+      const waBadge = dObj.whatsappDeliveryStatus === 'SENT' ? 'WhatsApp enviado ✓' : 'WhatsApp listo para abrir';
+      return (
+        `<div style="margin-top:10px;padding:12px;border-radius:8px;background:#ffffff;border:1px solid #86efac;">` +
+          `<div style="font-weight:700;color:#0f172a;margin-bottom:6px;">🚀 ¡Tu demo interactiva ya está lista para revisar y ajustar!</div>` +
+          `<div style="font-size:0.82rem;color:#475569;margin-bottom:10px;">Canales Flow Studio: <strong>${emailBadge}</strong> · <strong>${waBadge}</strong>. Abre tu demo, ajusta servicios, precios o colores y envíanos los cambios desde la misma página para cerrar tu propuesta.</div>` +
+          `<div style="display:flex;flex-wrap:wrap;gap:8px;">` +
+            `<a href="${safeDemo}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0f172a;color:#ffffff;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none;">Abrir y Ajustar Mi Demo ↗</a>` +
+            (bookingUrl ? `<a href="${bookingUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0369a1;color:#ffffff;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none;">Probar Agenda Móvil ↗</a>` : '') +
+            `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#15803d;color:#ffffff;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none;">Continuar por WhatsApp</a>` +
+          `</div>` +
+        `</div>`
+      );
+    }
 
     function setFormSubmitBusy(busy) {
       isSubmittingLead = busy;
@@ -5380,12 +5436,13 @@
           return;
         }
 
+        const readyDemoUrl = buildInstantDemoPreviewUrl(d, res.data);
         resetContactForm();
         window.open(waUrl, '_blank', 'noopener,noreferrer');
         showActionFeedback(
-          `<strong>¡Solicitud registrada con éxito! Abriendo WhatsApp directo (+57 320 361 9606)...</strong> ` +
-          (consent ? `Constancia registrada: <code>${consent.consentId}</code> (${consent.acceptedAtLocal}). ` : '') +
-          `El formulario se limpió para nuevas consultas. Si tu navegador bloquea ventanas emergentes, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;text-decoration:underline;">haz clic aquí para abrir el chat</a>.`
+          `<strong>¡Solicitud registrada en Flow Studio! Abriendo WhatsApp directo (+57 320 361 9606)...</strong> ` +
+          (consent ? `Constancia: <code>${consent.consentId}</code>. ` : '') +
+          renderReadyDemoBanner(readyDemoUrl, res.data, waUrl)
         );
         return;
       }
@@ -5440,14 +5497,17 @@
         const res = await sendLeadToFlowStudio(d, 'email', consent);
         setFormSubmitBusy(false);
         if (res.ok) {
+          const readyDemoUrl = buildInstantDemoPreviewUrl(d, res.data);
+          const waConfirmUrl = `https://wa.me/${BRAND_CONFIG.whatsapp}?text=${encodeURIComponent(`Hola Aliado Soft, acabo de solicitar mi demo para ${d.company || d.sector || d.name}. Mi enlace de demo: ${readyDemoUrl}`)}`;
           resetContactForm();
           const safeEmail = (d.email || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
           showActionFeedback(
-            `<strong>¡Solicitud enviada con éxito!</strong> ` +
+            `<strong>¡Solicitud enviada con éxito a Flow Studio!</strong> ` +
             (consent ? `Constancia: <code>${consent.consentId}</code>. ` : '') +
             (safeEmail
-              ? `Registramos tu caso y nuestro equipo recibió tu solicitud para responder a <strong>${safeEmail}</strong>.`
-              : `Nuestro equipo ya recibió tu solicitud en ${BRAND_CONFIG.email} y te contactará pronto.`)
+              ? `Enviamos tu enlace también hacia <strong>${safeEmail}</strong>.`
+              : `Nuestro equipo recibió tu solicitud.`) +
+            renderReadyDemoBanner(readyDemoUrl, res.data, waConfirmUrl)
           );
           return;
         }

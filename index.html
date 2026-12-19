@@ -5706,14 +5706,45 @@
         const sector = (new URLSearchParams(window.location.search).get('sector') || '').trim().toLowerCase();
         if (!sector) return;
         const map = {
-          restaurantes: 'Hola, tengo un restaurante y quiero información sobre automatización de WhatsApp, reservas y pedidos (prueba 15 días gratis).',
-          odontologias: 'Hola, tengo una clínica odontológica y quiero información sobre automatización de valoraciones, recordatorios de citas y reseñas en Google.',
-          veterinarias: 'Hola, tengo una veterinaria y quiero información sobre automatización de WhatsApp 24/7, citas y recordatorios.',
-          talleres: 'Hola, tengo un taller (automotriz o de bicicletas) y quiero ver la demostración de inspección 360°, órdenes de trabajo y POS.'
+          restaurantes: {
+            select: 'Restaurante / Gastronomía',
+            need: 'Quiero automatizar mi negocio',
+            desc: 'Hola, tengo un restaurante y quiero información sobre automatización de WhatsApp, reservas y pedidos (prueba 15 días gratis).'
+          },
+          odontologias: {
+            select: 'Consultorio / Odontología',
+            need: 'Quiero automatizar mi negocio',
+            desc: 'Hola, tengo una clínica odontológica y quiero información sobre automatización de valoraciones, recordatorios de citas y reseñas en Google.'
+          },
+          veterinarias: {
+            select: 'Veterinaria',
+            need: 'Quiero automatizar mi negocio',
+            desc: 'Hola, tengo una veterinaria y quiero información sobre automatización de WhatsApp 24/7, citas y recordatorios.'
+          },
+          talleres: {
+            select: 'Taller Automotriz / Bicicletas',
+            need: 'Necesito organizar mi operación',
+            desc: 'Hola, tengo un taller (automotriz o de bicicletas) y quiero ver la demostración de inspección 360°, órdenes de trabajo y POS.'
+          },
+          mudanzas: {
+            select: 'Logística / Mudanzas',
+            need: 'Quiero implementar un sistema',
+            desc: 'Hola, tengo una empresa de mudanzas y quiero conocer la plataforma CotizaMudanzas.'
+          }
         };
+        const cfg = map[sector];
+        if (!cfg) return;
+        const sectorEl = document.getElementById('form-sector');
+        if (sectorEl && cfg.select) {
+          sectorEl.value = cfg.select;
+        }
+        const typeEl = document.getElementById('form-type');
+        if (typeEl && cfg.need) {
+          typeEl.value = cfg.need;
+        }
         const descEl = document.getElementById('form-desc');
-        if (descEl && map[sector] && !descEl.value.trim()) {
-          descEl.value = map[sector];
+        if (descEl && cfg.desc && !descEl.value.trim()) {
+          descEl.value = cfg.desc;
         }
       } catch (_err) {}
     })();

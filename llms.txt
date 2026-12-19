@@ -1,0 +1,37 @@
+# Aliado Soft
+
+> Desarrollo de software a medida, automatización empresarial con inteligencia artificial, sistemas POS y soluciones verticales para negocios en Colombia y Latinoamérica.
+
+Aliado Soft implementa soluciones digitales prácticas orientadas a resultados operativos: atención automática por WhatsApp 24/7, agendamiento y recordatorios de citas, órdenes de trabajo sin papel, puntos de venta (POS) y plataformas SaaS a medida.
+
+- Sitio oficial: https://aliadosoft.com/
+- WhatsApp comercial: https://wa.me/573203619606 (+57 320 361 9606)
+- Correo corporativo: contacto@aliadosoft.com
+- Ubicación y cobertura: Colombia, Latinoamérica, España y Estados Unidos (operación 100% en línea)
+- Redes oficiales: Instagram @aliadosoft.col | TikTok @aliadosoft.col | Facebook Aliado Soft
+- Oferta comercial: Prueba de 15 días gratis en flujos de automatización e IA sin costo de instalación. Planes mensuales personalizados según el volumen y necesidades de cada negocio (cotización tras diagnóstico).
+
+## Soluciones Verticales Prioritarias
+
+- [Software para Veterinarias](https://aliadosoft.com/software-para-veterinarias/): Automatización de WhatsApp 24/7, gestión de citas de consulta, baño y vacunas, confirmaciones y recordatorios automáticos para reducir inasistencias en clínicas veterinarias y pet shops.
+- [Software para Talleres](https://aliadosoft.com/software-para-talleres/): Plataforma operativa basada en Agenda Car Center (talleres automotrices con inspección 360°, órdenes de trabajo OT, repuestos, mano de obra e historial por placa) y Felipe Bike SaaS (talleres de ciclismo MTB, ruta, gravel y e-bikes con ticket térmico POS).
+
+## Otras Soluciones y Verticales
+
+- [Software para Restaurantes](https://aliadosoft.com/software-para-restaurantes/): Automatización de pedidos, reservas y atención por WhatsApp para gastronomía.
+- [Software para Odontologías](https://aliadosoft.com/software-para-odontologias/): Automatización de valoraciones, agendamiento, recordatorios de citas y gestión de reseñas para clínicas odontológicas.
+- [CotizaMudanzas](https://aliadosoft.com/cotizamudanzas/): Plataforma SaaS multi-empresa para cotización de mudanzas en Colombia con cálculo automático de rutas, análisis visual de inventario con IA, PDF con IVA y agenda de reservas.
+
+## Servicios Principales
+
+- [Software a Medida](https://aliadosoft.com/software-a-medida/): Diseño y desarrollo de sistemas web, APIs, paneles administrativos y plataformas SaaS adaptadas al proceso del negocio.
+- [Automatización Empresarial](https://aliadosoft.com/automatizacion-empresarial/): Flujos de captura web, seguimiento comercial automático, integración con Google Calendar, CRM en Google Sheets y WhatsApp Business oficial.
+- [Inteligencia Artificial](https://aliadosoft.com/inteligencia-artificial/): Asistentes conversacionales 24/7, calificación de prospectos, análisis visual y automatización documental.
+- [Sistemas POS](https://aliadosoft.com/sistemas-pos/): Puntos de venta con control de inventario, pagos mixtos, arqueo ciego de caja e impresión térmica.
+- [Desarrollo Web](https://aliadosoft.com/desarrollo-web/): Sitios web corporativos, landing pages de conversión y optimización SEO técnico.
+
+## Cumplimiento y Políticas
+
+- Cumplimiento de Ley 1581 de 2012 (Protección de Datos Personales en Colombia).
+- Integraciones oficiales sin spam ni prácticas que pongan en riesgo la línea telefónica del cliente.
+- Sitemap XML: https://aliadosoft.com/sitemap.xml

@@ -3997,6 +3997,84 @@
     </section>
 
     <!-- ========================================================================
+         SECTION: EXPERIENCE LAB — DEMOS EDITORIALES POR INDUSTRIA
+         ======================================================================== -->
+    <section id="demos-industria" style="background:#090b0f;color:#f8fafc;padding:72px 0;scroll-margin-top:84px;">
+      <style>
+        #demos-industria .exp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:32px;}
+        #demos-industria .exp-eyebrow{font-family:monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#f97316;font-weight:700;}
+        #demos-industria .exp-title{font-size:clamp(2rem,4vw,3.1rem);font-weight:800;letter-spacing:-0.03em;margin:8px 0 0;color:#ffffff;line-height:1.05;}
+        #demos-industria .exp-sub{font-size:0.95rem;color:#94a3b8;max-width:420px;margin:0;line-height:1.5;}
+        #demos-industria .exp-hero-card{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:16/9;max-height:430px;width:100%;background:#000;margin-bottom:24px;text-decoration:none;}
+        #demos-industria .exp-hero-card img,#demos-industria .exp-hero-card video,#demos-industria .exp-card-media img,#demos-industria .exp-card-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);}
+        #demos-industria .exp-hero-card:hover img,#demos-industria .exp-hero-card:hover video,#demos-industria .exp-card:hover img,#demos-industria .exp-card:hover video{transform:scale(1.03);}
+        #demos-industria .exp-scrim-left{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,15,0.9) 0%,rgba(9,11,15,0.48) 48%,rgba(9,11,15,0.06) 100%);}
+        #demos-industria .exp-scrim-bottom{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,15,0.06) 0%,rgba(9,11,15,0.82) 100%);}
+        #demos-industria .exp-hero-content{position:absolute;inset:0;padding:28px 34px;display:flex;flex-direction:column;justify-content:space-between;}
+        #demos-industria .exp-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+        #demos-industria .exp-card{display:block;text-decoration:none;color:inherit;}
+        #demos-industria .exp-card-media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#000;margin-bottom:10px;}
+        #demos-industria .exp-wordmark{position:absolute;left:20px;right:20px;bottom:16px;font-weight:900;font-size:clamp(1.35rem,2.2vw,1.95rem);letter-spacing:-0.03em;color:#ffffff;text-transform:uppercase;}
+        #demos-industria .exp-card strong{display:block;color:#ffffff;font-size:1rem;margin-bottom:2px;}
+        #demos-industria .exp-card span.exp-meta{display:block;color:#94a3b8;font-size:0.84rem;}
+        @media (max-width:900px){#demos-industria .exp-grid-3{grid-template-columns:1fr;}#demos-industria .exp-hero-card{aspect-ratio:4/3;}#demos-industria .exp-hero-content{padding:20px;}}
+      </style>
+      <div class="container">
+        <div class="exp-head">
+          <div>
+            <div class="exp-eyebrow">/// Aliado Soft Experience Lab</div>
+            <h2 class="exp-title">Demos por industria<span style="color:#f97316;">.</span></h2>
+          </div>
+          <p class="exp-sub">Explora cómo se vería tu negocio en vivo. Haz clic en cualquier sector para probar su experiencia interactiva.</p>
+        </div>
+
+        <a href="https://aliadosoft-commerce-factory.pages.dev/demos/veterinaria/" target="_blank" rel="noopener noreferrer" class="exp-hero-card">
+          <video src="assets/videos/demos/plan_veterinaria.mp4" poster="assets/demos-editorial/vet.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Huella Viva — Demo en movimiento para clínicas veterinarias"></video>
+          <div class="exp-scrim-left"></div>
+          <div class="exp-hero-content">
+            <span style="font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);">Prioridad 01 · Clínicas Veterinarias</span>
+            <div>
+              <div style="font-family:Georgia,serif;font-style:italic;font-size:clamp(2rem,4.5vw,3.4rem);color:#ffffff;line-height:1;">Huella Viva</div>
+              <p style="margin:8px 0 0;color:#e2e8f0;font-size:0.98rem;">Agenda 24/7, recordatorios por WhatsApp y servicios clínicos &rarr;</p>
+            </div>
+          </div>
+        </a>
+
+        <div class="exp-grid-3">
+          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/taller-automotriz/" target="_blank" rel="noopener noreferrer" class="exp-card">
+            <div class="exp-card-media">
+              <video src="assets/videos/demos/plan_taller.mp4" poster="assets/demos-editorial/taller.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AutoPro — Demo en movimiento para talleres automotrices"></video>
+              <div class="exp-scrim-bottom"></div>
+              <div class="exp-wordmark">AUTOPRO<span style="color:#f97316;">.</span></div>
+            </div>
+            <strong>AutoPro Taller &amp; Serviteca</strong>
+            <span class="exp-meta">Inspección 360°, órdenes de trabajo e historial por placa</span>
+          </a>
+
+          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/barberia/" target="_blank" rel="noopener noreferrer" class="exp-card">
+            <div class="exp-card-media">
+              <img src="assets/demos-editorial/barberia.jpg" alt="Navaja y Roble — Demo editorial para barberías" style="filter:grayscale(1) contrast(1.2);" loading="lazy">
+              <div class="exp-scrim-bottom"></div>
+              <div class="exp-wordmark">NAVAJA &amp; ROBLE</div>
+            </div>
+            <strong>Navaja &amp; Roble Grooming Club</strong>
+            <span class="exp-meta">Identidad editorial, barberos y reserva de turnos</span>
+          </a>
+
+          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/concesionario/" target="_blank" rel="noopener noreferrer" class="exp-card">
+            <div class="exp-card-media">
+              <img src="assets/demos-editorial/concesionario.jpg" alt="Apex Motors — Demo editorial para concesionarios" loading="lazy">
+              <div class="exp-scrim-bottom"></div>
+              <div class="exp-wordmark">APEX MOTORS</div>
+            </div>
+            <strong>Apex Motors Showroom</strong>
+            <span class="exp-meta">Inventario vehicular, filtros y reserva de Test Drive</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
          SECTION: SOLUCIONES COMPACTAS (ENFOCADAS EN CONVERSIÓN Y SUBPÁGINAS)
          ======================================================================== -->
     <section id="servicios" class="section-wrap" style="background: #ffffff;">

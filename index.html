@@ -4017,6 +4017,11 @@
         #demos-industria .exp-wordmark{position:absolute;left:20px;right:20px;bottom:16px;font-weight:900;font-size:clamp(1.35rem,2.2vw,1.95rem);letter-spacing:-0.03em;color:#ffffff;text-transform:uppercase;}
         #demos-industria .exp-card strong{display:block;color:#ffffff;font-size:1rem;margin-bottom:2px;}
         #demos-industria .exp-card span.exp-meta{display:block;color:#94a3b8;font-size:0.84rem;}
+        @keyframes exp-kenburns-a{0%{transform:scale(1) translate3d(0,0,0);}100%{transform:scale(1.1) translate3d(-1.5%,-1%,0);}}
+        @keyframes exp-kenburns-b{0%{transform:scale(1.02) translate3d(-1%,0,0);}100%{transform:scale(1.12) translate3d(1.5%,-1.2%,0);}}
+        #demos-industria .exp-motion-a{animation:exp-kenburns-a 14s ease-in-out infinite alternate;will-change:transform;}
+        #demos-industria .exp-motion-b{animation:exp-kenburns-b 16s ease-in-out infinite alternate;will-change:transform;}
+        @media (prefers-reduced-motion:reduce){#demos-industria .exp-motion-a,#demos-industria .exp-motion-b{animation:none;}}
         @media (max-width:900px){#demos-industria .exp-grid-3{grid-template-columns:1fr;}#demos-industria .exp-hero-card{aspect-ratio:4/3;}#demos-industria .exp-hero-content{padding:20px;}}
       </style>
       <div class="container">
@@ -4053,7 +4058,7 @@
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/barberia/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <img src="assets/demos-editorial/barberia.jpg" alt="Navaja y Roble — Demo editorial para barberías" style="filter:grayscale(1) contrast(1.2);" loading="lazy">
+              <img src="assets/demos-editorial/barberia.jpg" alt="Navaja y Roble — Demo editorial para barberías" class="exp-motion-a" style="filter:grayscale(1) contrast(1.2);" loading="lazy">
               <div class="exp-scrim-bottom"></div>
               <div class="exp-wordmark">NAVAJA &amp; ROBLE</div>
             </div>
@@ -4063,7 +4068,7 @@
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/concesionario/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <img src="assets/demos-editorial/concesionario.jpg" alt="Apex Motors — Demo editorial para concesionarios" loading="lazy">
+              <img src="assets/demos-editorial/concesionario.jpg" alt="Apex Motors — Demo editorial para concesionarios" class="exp-motion-b" loading="lazy">
               <div class="exp-scrim-bottom"></div>
               <div class="exp-wordmark">APEX MOTORS</div>
             </div>

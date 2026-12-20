@@ -77,7 +77,7 @@
         ],
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+57-311-327-5086",
+          "telephone": "+57-320-361-9606",
           "contactType": "sales",
           "email": "contacto@aliadosoft.com",
           "availableLanguage": "Spanish"
@@ -146,7 +146,7 @@
         "name": "Aliado Soft",
         "url": "https://aliadosoft.com/",
         "image": "https://aliadosoft.com/assets/hero_original_tech.jpg",
-        "telephone": "+57-311-327-5086",
+        "telephone": "+57-320-361-9606",
         "email": "contacto@aliadosoft.com",
         "priceRange": "$$",
         "address": {
@@ -3404,6 +3404,234 @@
       text-overflow: ellipsis;
     }
   </style>
+
+  <style id="dark-editorial-override">
+    :root {
+      --ed-bg: #090b0f;
+      --ed-surface: #11151d;
+      --ed-surface-2: #161b26;
+      --ed-border: rgba(255, 255, 255, 0.10);
+      --ed-border-strong: rgba(255, 255, 255, 0.18);
+      --ed-text: #f8fafc;
+      --ed-muted: #94a3b8;
+      --ed-soft: #cbd5e1;
+      --ed-accent: #f97316;
+      --ed-accent-hover: #ea580c;
+    }
+
+    html { scroll-behavior: smooth; background: var(--ed-bg); }
+    body { background: var(--ed-bg) !important; color: var(--ed-text) !important; }
+    main#main-content { background: var(--ed-bg) !important; }
+
+    /* Top Nav */
+    .site-nav {
+      background: rgba(9, 11, 15, 0.88) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ed-border) !important;
+      box-shadow: none !important;
+    }
+    .nav-brand, #nav-brand-name { color: #ffffff !important; }
+    .nav-status-pill {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid var(--ed-border) !important;
+      color: var(--ed-soft) !important;
+    }
+    .nav-links a { color: #cbd5e1 !important; }
+    .nav-links a:hover { color: #ffffff !important; }
+    .nav-dropdown-menu {
+      background: #11151d !important;
+      border: 1px solid var(--ed-border-strong) !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55) !important;
+    }
+    .nav-dropdown-menu a { color: #e2e8f0 !important; border-bottom-color: rgba(255, 255, 255, 0.06) !important; }
+    .nav-dropdown-menu a:hover { background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; }
+    .nav-btn-call {
+      background: var(--ed-accent) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.25) !important;
+    }
+    .nav-btn-call:hover { background: var(--ed-accent-hover) !important; }
+    .nav-toggle-btn {
+      color: #ffffff !important;
+      border-color: var(--ed-border-strong) !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav-drawer {
+      background: #0b0e14 !important;
+      color: #f8fafc !important;
+      border-left: 1px solid var(--ed-border) !important;
+    }
+    .mobile-nav-header { border-bottom-color: var(--ed-border) !important; }
+    .mobile-nav-brand, .mobile-nav-close { color: #ffffff !important; }
+    .mobile-nav-links a {
+      color: #e2e8f0 !important;
+      border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+    }
+    .mobile-nav-links a:hover { color: #ffffff !important; }
+
+    /* Hero Section — Keep woman with tablet, dark editorial framing */
+    .hero-header {
+      background:
+        radial-gradient(900px 420px at 80% 10%, rgba(249, 115, 22, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 10% 80%, rgba(56, 189, 248, 0.06), transparent 60%),
+        var(--ed-bg) !important;
+      border-bottom: 1px solid var(--ed-border) !important;
+      padding-top: 108px !important;
+      padding-bottom: 56px !important;
+    }
+    .hero-tagline-badge {
+      background: rgba(249, 115, 22, 0.12) !important;
+      border: 1px solid rgba(249, 115, 22, 0.32) !important;
+      color: #fdba74 !important;
+    }
+    .hero-headline { color: #ffffff !important; text-wrap: balance; }
+    .hero-lead { color: #cbd5e1 !important; text-wrap: pretty; }
+    .btn-darx-primary {
+      background: var(--ed-accent) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: 0 10px 28px rgba(249, 115, 22, 0.28) !important;
+    }
+    .btn-darx-primary:hover { background: var(--ed-accent-hover) !important; transform: translateY(-1px); }
+    .btn-darx-ghost {
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: #f8fafc !important;
+      border: 1px solid var(--ed-border-strong) !important;
+    }
+    .btn-darx-ghost:hover {
+      background: rgba(255, 255, 255, 0.11) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      color: #ffffff !important;
+    }
+    .hero-visual-card {
+      background: #11151d !important;
+      border: 1px solid var(--ed-border-strong) !important;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55) !important;
+      padding: 10px !important;
+      border-radius: 20px !important;
+    }
+    .hero-img-stage {
+      border-radius: 14px !important;
+      overflow: hidden !important;
+      background: #0b0d12 !important;
+    }
+
+    /* Contact Section — Dark Editorial */
+    #contacto {
+      background: var(--ed-bg) !important;
+      border-top: 1px solid var(--ed-border) !important;
+      padding: 76px 0 !important;
+      scroll-margin-top: 84px;
+    }
+    #contacto .contact-card-master {
+      background: var(--ed-surface) !important;
+      border: 1px solid var(--ed-border) !important;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5) !important;
+      border-radius: 22px !important;
+    }
+    #contacto .contact-info-col h2 { color: #ffffff !important; text-wrap: balance; }
+    #contacto .contact-info-col p { color: var(--ed-soft) !important; }
+    #contacto .cta-intent-pill {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid var(--ed-border) !important;
+      color: #e2e8f0 !important;
+    }
+    #contacto .cta-intent-pill:hover,
+    #contacto .cta-intent-pill.active {
+      background: rgba(249, 115, 22, 0.16) !important;
+      border-color: rgba(249, 115, 22, 0.55) !important;
+      color: #ffffff !important;
+    }
+    #contacto .contact-perks-list li { color: var(--ed-soft) !important; }
+    #contacto .contact-perks-list i { color: #4ade80 !important; }
+    #contacto .wa-direct-banner {
+      background: rgba(21, 128, 61, 0.14) !important;
+      border: 1px solid rgba(74, 222, 128, 0.35) !important;
+      color: #f0fdf4 !important;
+    }
+    #contacto .wa-direct-banner span { color: #86efac !important; }
+    #contacto .wa-direct-banner strong { color: #ffffff !important; }
+    #contacto .wa-direct-banner.email-banner-dark {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border-color: var(--ed-border-strong) !important;
+    }
+    #contacto .wa-direct-banner.email-banner-dark span { color: #94a3b8 !important; }
+    #contacto .wa-direct-banner.email-banner-dark strong { color: #ffffff !important; }
+    #contacto .contact-form-col {
+      background: #0c1017 !important;
+      border: 1px solid var(--ed-border) !important;
+      border-radius: 16px !important;
+      padding: 26px !important;
+    }
+    #contacto .form-label { color: #e2e8f0 !important; }
+    #contacto .form-label span { color: #94a3b8 !important; }
+    #contacto .form-input,
+    #contacto .form-select,
+    #contacto .form-textarea {
+      background: #141924 !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #f8fafc !important;
+    }
+    #contacto .form-input::placeholder,
+    #contacto .form-textarea::placeholder { color: #64748b !important; }
+    #contacto .form-input:focus,
+    #contacto .form-select:focus,
+    #contacto .form-textarea:focus {
+      border-color: var(--ed-accent) !important;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18) !important;
+      outline: none !important;
+    }
+    #contacto .form-select option { background: #141924; color: #f8fafc; }
+    #contacto .integrations-checks-row { color: #cbd5e1 !important; }
+    #contacto .form-consent-stack {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid var(--ed-border) !important;
+      border-radius: 12px !important;
+      padding: 12px 14px !important;
+    }
+    #contacto .form-consent-item {
+      background: transparent !important;
+      border-color: var(--ed-border) !important;
+      color: #cbd5e1 !important;
+    }
+    #contacto .form-consent-item span { color: #cbd5e1 !important; }
+    #contacto .legal-inline-link { color: #fdba74 !important; }
+    #contacto .form-privacy-note { color: #94a3b8 !important; }
+    #contacto .btn-submit-primary-dark {
+      background: var(--ed-accent) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.28) !important;
+    }
+    #contacto .btn-submit-primary-dark:hover { background: var(--ed-accent-hover) !important; }
+    #contacto .form-notice { background: rgba(239, 68, 68, 0.14) !important; border-color: rgba(248, 113, 113, 0.4) !important; color: #fecaca !important; }
+
+    /* Footer */
+    .site-footer {
+      background: #06080b !important;
+      border-top: 1px solid var(--ed-border) !important;
+      color: #94a3b8 !important;
+    }
+    .site-footer .footer-links a { color: #cbd5e1 !important; }
+    .site-footer .footer-links a:hover { color: #ffffff !important; }
+    .site-footer .footer-legal-btn {
+      color: #cbd5e1 !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      background: rgba(255, 255, 255, 0.03) !important;
+    }
+    .site-footer .footer-legal-btn:hover { color: #ffffff !important; border-color: rgba(255, 255, 255, 0.26) !important; }
+    .site-footer .footer-bottom { border-top-color: var(--ed-border) !important; color: #64748b !important; }
+
+    @media (max-width: 768px) {
+      .hero-header { padding-top: 92px !important; padding-bottom: 40px !important; }
+      #contacto { padding: 52px 0 !important; }
+      #contacto .contact-form-col { padding: 18px !important; }
+    }
+  </style>
+
 </head>
 <body id="top">
 
@@ -3426,9 +3654,9 @@
       </div>
 
       <ul class="nav-links">
-        <li><a href="#planes-automatizacion" style="color: var(--orange-deep); font-weight: 800;">Automatización 24/7</a></li>
+        <li><a href="#demos-industria" style="color: #fdba74 !important; font-weight: 800;">Demos por industria</a></li>
         <li class="nav-dropdown">
-          <a href="#servicios" aria-haspopup="true">Soluciones <i class="fas fa-chevron-down" style="font-size:0.65rem;margin-left:4px;" aria-hidden="true"></i></a>
+          <a href="#demos-industria" aria-haspopup="true">Soluciones <i class="fas fa-chevron-down" style="font-size:0.65rem;margin-left:4px;" aria-hidden="true"></i></a>
           <div class="nav-dropdown-menu" role="menu" aria-label="Módulos de soluciones">
             <a href="/automatizacion-empresarial/" role="menuitem"><span>★ Automatización Empresarial</span> <i class="fas fa-arrow-right" style="font-size:0.72rem;color:var(--orange-primary);" aria-hidden="true"></i></a>
             <a href="/inteligencia-artificial/" role="menuitem"><span>Inteligencia Artificial</span> <i class="fas fa-arrow-right" style="font-size:0.72rem;color:var(--orange-primary);" aria-hidden="true"></i></a>
@@ -3437,8 +3665,7 @@
             <a href="/desarrollo-web/" role="menuitem"><span>Desarrollo Web</span> <i class="fas fa-arrow-right" style="font-size:0.72rem;color:var(--orange-primary);" aria-hidden="true"></i></a>
           </div>
         </li>
-        <li><a href="#proyectos">Casos</a></li>
-        <li><a href="#proceso">Proceso</a></li>
+        
       </ul>
 
       <div style="display: flex; align-items: center; gap: 12px;">
@@ -3462,7 +3689,7 @@
       <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Cerrar menú">&times;</button>
     </div>
     <ul class="mobile-nav-links">
-      <li><a href="#planes-automatizacion" onclick="closeMobileNav()" style="color:var(--orange-deep); font-weight:800;"><span>★ Automatización 24/7 &amp; Planes</span> <i class="fas fa-bolt" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
+      <li><a href="#demos-industria" onclick="closeMobileNav()" style="color:#fdba74 !important; font-weight:800;"><span>★ Demos por industria</span> <i class="fas fa-layer-group" style="font-size:1.1rem; color:#f97316;"></i></a></li>
       <li><a href="/automatizacion-empresarial/" onclick="closeMobileNav()"><span>Automatización Empresarial</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/software-para-talleres/" onclick="closeMobileNav()"><span>Software para Talleres</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/software-para-veterinarias/" onclick="closeMobileNav()"><span>Software para Veterinarias</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
@@ -3472,7 +3699,7 @@
       <li><a href="/software-a-medida/" onclick="closeMobileNav()"><span>Software a Medida</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/sistemas-pos/" onclick="closeMobileNav()"><span>Sistemas POS</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/desarrollo-web/" onclick="closeMobileNav()"><span>Desarrollo Web</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
-      <li><a href="#proyectos" onclick="closeMobileNav()"><span>Casos de Solución</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
+      
       <li><a href="#contacto" onclick="closeMobileNav()"><span>Contacto</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
     </ul>
     <div class="mobile-nav-footer">
@@ -3502,14 +3729,14 @@
               Automatiza tu negocio. Deja de perder tiempo en tareas manuales.
             </h1>
 
-            <p class="hero-lead" id="hero-lead" style="font-size: clamp(1rem, 1.4vw, 1.16rem); color: #334155; font-weight: 500; margin-bottom: 28px; line-height: 1.55;">
+            <p class="hero-lead" id="hero-lead" style="font-size: clamp(1rem, 1.4vw, 1.16rem); font-weight: 500; margin-bottom: 28px; line-height: 1.55;">
               Ponemos tu operación en piloto automático con WhatsApp IA 24/7, agendamiento, automatización de procesos, software a medida y sistemas POS para que escales con orden y sin fricción.
             </p>
 
             <div class="hero-actions" style="gap: 14px;">
-              <a href="#planes-automatizacion" class="btn-darx-primary">
-                <i class="fas fa-bolt"></i>
-                <span>Ver Demo en Vivo y Planes IA</span>
+              <a href="#demos-industria" class="btn-darx-primary">
+                <i class="fas fa-play"></i>
+                <span>Explorar Demos por Industria</span>
               </a>
               <a href="#contacto" class="btn-darx-ghost" onclick="event.preventDefault(); selectIntentAndScroll('Quiero automatizar mi negocio');">
                 <span>Quiero automatizar mi negocio</span>
@@ -3532,497 +3759,42 @@
     </header>
 
     <!-- ========================================================================
-         SECTION: AUTOMATIZACIÓN 24/7 — DEMO EN VIVO Y PLANES COMERCIALES
+         SECTION: EXPERIENCE LAB — DEMOS EDITORIALES POR INDUSTRIA (6 EN VIVO)
          ======================================================================== -->
-    <section id="planes-automatizacion" class="section-wrap auto-section">
-      <div class="container">
-        <div class="section-eyebrow">AUTOMATIZACIÓN E IA EN VIVO</div>
-        <h2 class="section-heading">Mira Cómo Trabaja Tu Negocio en Piloto Automático</h2>
-        <p class="section-subtext">
-          Deja de perder clientes por responder tarde, citas sin confirmar o fugas en caja. Dale <strong>Play con sonido</strong> a cada video de 15 segundos y mira cómo automatizamos negocios reales como el tuyo.
-        </p>
-
-        <!-- REELS EN VIDEO REAL DE AUTOMATIZACIONES (CARRUSEL HORIZONTAL COMPACTO) -->
-        <div class="auto-reels-showcase" id="reels-automatizacion" aria-label="Videos cortos de automatización en acción por tipo de negocio">
-          <div class="auto-reels-toolbar">
-            <span>Desliza para ver los 5 nichos en acción (carga ligera bajo demanda)</span>
-            <div class="auto-reels-nav">
-              <button type="button" aria-label="Ver reel anterior" onclick="document.getElementById('auto-reels-track').scrollBy({left:-300,behavior:'smooth'})"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-              <button type="button" aria-label="Ver siguiente reel" onclick="document.getElementById('auto-reels-track').scrollBy({left:300,behavior:'smooth'})"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-            </div>
-          </div>
-          <div class="auto-reels-grid" id="auto-reels-track">
-            <article class="auto-reel-card">
-              <div class="auto-reel-frame">
-                <video
-                  controls
-                  preload="none"
-                  playsinline
-                  width="360"
-                  height="640"
-                  poster="assets/videos/reels/reel1_poster.png"
-                  aria-label="Reel: WhatsApp IA 24/7 + Agenda automática en Google Calendar y CRM"
-                >
-                  <source src="assets/videos/reels/reel1_whatsapp_ia.mp4" type="video/mp4">
-                  Tu navegador no soporta la reproducción de video HTML5.
-                </video>
-              </div>
-              <div class="auto-reel-meta">
-                <span class="auto-reel-tag">Reel 01 · WhatsApp IA 24/7</span>
-                <h3>Atención fuera de horario + Agenda + CRM</h3>
-                <p>Un cliente escribe a las 8:42 p. m., la IA responde en 3 segundos, agenda en Google Calendar y guarda el contacto en tu CRM.</p>
-                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 01 — Prueba 15 días gratis WhatsApp IA 24/7 + Agenda')">
-                  <span>Activar 15 días gratis</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
-
-            <article class="auto-reel-card">
-              <div class="auto-reel-frame">
-                <video
-                  controls
-                  preload="none"
-                  playsinline
-                  width="360"
-                  height="640"
-                  poster="assets/videos/reels/reel2_poster.png"
-                  aria-label="Reel: Cotizaciones en 30 segundos con Google Gemini IA y PDF con IVA"
-                >
-                  <source src="assets/videos/reels/reel2_cotizaciones_ia.mp4" type="video/mp4">
-                  Tu navegador no soporta la reproducción de video HTML5.
-                </video>
-              </div>
-              <div class="auto-reel-meta">
-                <span class="auto-reel-tag">Reel 02 · Cotizaciones con IA</span>
-                <h3>De 40 minutos manuales a 30 segundos con Gemini</h3>
-                <p>Análisis visual de fotos con IA, cálculo exacto sin errores, generación de PDF con IVA en COP y agenda sin doble reserva.</p>
-                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 02 — Cotizaciones automáticas con IA (Prueba 15 días gratis)')">
-                  <span>Quiero esto en mi negocio</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
-
-            <article class="auto-reel-card">
-              <div class="auto-reel-frame">
-                <video
-                  controls
-                  preload="none"
-                  playsinline
-                  width="360"
-                  height="640"
-                  poster="assets/videos/reels/reel3_poster.png"
-                  aria-label="Reel: Talleres Mecánicos y Servitecas con Agenda Car Center y arqueo de caja ciego"
-                >
-                  <source src="assets/videos/reels/reel3_talleres.mp4" type="video/mp4">
-                  Tu navegador no soporta la reproducción de video HTML5.
-                </video>
-              </div>
-              <div class="auto-reel-meta">
-                <span class="auto-reel-tag">Reel 03 · Talleres y Servitecas</span>
-                <h3>Control de caja ciego e inventario por placa</h3>
-                <p>Órdenes de trabajo, descuento automático de aceites y repuestos al facturar, arqueo antifraude y ticket digital al WhatsApp.</p>
-                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 03 — Demo Agenda Car Center para Talleres y Servitecas')">
-                  <span>Ver para mi taller</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
-
-            <article class="auto-reel-card">
-              <div class="auto-reel-frame">
-                <video
-                  controls
-                  preload="none"
-                  playsinline
-                  width="360"
-                  height="640"
-                  poster="assets/videos/reels/reel4_poster.png"
-                  aria-label="Reel: Clínicas, Veterinarias y Estética con Google Calendar y recordatorios automáticos"
-                >
-                  <source src="assets/videos/reels/reel4_clinicas.mp4" type="video/mp4">
-                  Tu navegador no soporta la reproducción de video HTML5.
-                </video>
-              </div>
-              <div class="auto-reel-meta">
-                <span class="auto-reel-tag">Reel 04 · Clínicas y Veterinarias</span>
-                <h3>Agenda sin cruces + Recordatorios WhatsApp</h3>
-                <p>Tus pacientes reservan 24/7 directo a Google Calendar y reciben recordatorios automáticos para reducir citas perdidas.</p>
-                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 04 — Plan Agenda + Recordatorios para Clínicas (15 días gratis)')">
-                  <span>Probar 15 días gratis</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
-
-            <article class="auto-reel-card">
-              <div class="auto-reel-frame">
-                <video
-                  controls
-                  preload="none"
-                  playsinline
-                  width="360"
-                  height="640"
-                  poster="assets/videos/reels/reel5_poster.png"
-                  aria-label="Reel: Tiendas Deportivas y Retail con KronoSport POS e inventario por tallas"
-                >
-                  <source src="assets/videos/reels/reel5_retail_pos.mp4" type="video/mp4">
-                  Tu navegador no soporta la reproducción de video HTML5.
-                </video>
-              </div>
-              <div class="auto-reel-meta">
-                <span class="auto-reel-tag">Reel 05 · Tiendas y Retail POS</span>
-                <h3>POS táctil + Stock por tallas y caja antifraude</h3>
-                <p>Pagos mixtos (Nequi + efectivo), descuento automático por talla y arqueo ciego por denominaciones en COP en tiempo real.</p>
-                <button type="button" class="plan-cta-btn" style="margin-top:6px;" onclick="selectPlanAndScroll('Reel 05 — Demo KronoSport POS para Tiendas y Retail')">
-                  <span>Solicitar demo POS</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </button>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- PLANES COMERCIALES CON PRUEBA 15 DÍAS GRATIS -->
-        <div style="text-align:center;max-width:740px;margin:0 auto;">
-          <div class="section-eyebrow">PLANES DE AUTOMATIZACIÓN</div>
-          <h3 style="font-size:clamp(1.6rem,3vw,2.2rem);color:#0f172a;margin-bottom:10px;">Prueba 15 Días Gratis y Paga Solo Si Te Funciona</h3>
-          <p style="font-size:0.95rem;color:#475569;">
-            Activa tu automatización sin costo de instalación y comprueba resultados reales en tu negocio durante 15 días. Si decides continuar, eliges una mensualidad accesible según tu volumen.
-          </p>
-        </div>
-
-        <div class="plans-grid">
-          <!-- PLAN 1: CONSULTORIO ODONTOLÓGICO / SERVICIOS -->
-          <article class="plan-card">
-            <div class="plan-media-head">
-              <video class="lazy-demo-video" data-src="assets/videos/demos/plan_odontologia.mp4" poster="assets/projects/automatizacion/plan_odontologia.jpg" muted loop playsinline preload="none" aria-label="Recepción de consultorio odontológico con agenda y CRM automático"></video>
-              <span class="plan-media-badge">A. Consultorios y Servicios</span>
-            </div>
-            <div class="plan-body">
-              <div>
-                <h4 class="plan-title">Captura Web + IA + CRM</h4>
-                <p class="plan-audience">Ideal para consultorios odontológicos, clínicas, inmobiliarias y firmas de servicios.</p>
-                <div class="plan-pricing">
-                  <div class="plan-price-setup">
-                    <small>Sin costo de instalación</small>
-                    Prueba 15 días gratis
-                  </div>
-                  <div class="plan-price-monthly">Plan a medida según tu volumen</div>
-                </div>
-                <ul class="plan-features">
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Formulario web conectado 24/7 sin pérdida de contactos.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Respuesta inicial personalizada con Inteligencia Artificial.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Registro automático en tu CRM de Google Sheets.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Alertas inmediatas a tu correo corporativo y soporte continuo.</span></li>
-                </ul>
-              </div>
-              <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Captura Web + IA + CRM — Prueba 15 días gratis (Sin costo de instalación)')">
-                <span>Probar 15 días gratis</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-
-          <!-- PLAN 2 (DESTACADO): VETERINARIAS / CITAS Y RECORDATORIOS -->
-          <article class="plan-card plan-featured">
-            <div class="plan-media-head">
-              <video class="lazy-demo-video" data-src="assets/videos/demos/plan_veterinaria.mp4" poster="assets/projects/automatizacion/plan_veterinaria.jpg" muted loop playsinline preload="none" aria-label="Recepción de clínica veterinaria con recordatorios automáticos de citas"></video>
-              <span class="plan-media-badge">★ Más Solicitado · Citas</span>
-            </div>
-            <div class="plan-body">
-              <div>
-                <h4 class="plan-title">Agenda + Recordatorios</h4>
-                <p class="plan-audience">Ideal para veterinarias, clínicas, estética, barberías y negocios por cita.</p>
-                <div class="plan-pricing">
-                  <div class="plan-price-setup">
-                    <small>Sin costo de instalación</small>
-                    Prueba 15 días gratis
-                  </div>
-                  <div class="plan-price-monthly">Plan a medida según tu volumen</div>
-                </div>
-                <ul class="plan-features">
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Todo lo incluido en el Plan Captura Web + IA + CRM.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Agendamiento automático sincronizado con Google Calendar.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Recordatorios automáticos para reducir citas perdidas.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Confirmación rápida y control diario de asistencia en CRM.</span></li>
-                </ul>
-              </div>
-              <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan Agenda + Recordatorios — Prueba 15 días gratis (Sin costo de instalación)')">
-                <span>Activar prueba gratis</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-
-          <!-- PLAN 3: TALLERES Y COMERCIOS / WHATSAPP 24/7 -->
-          <article class="plan-card">
-            <div class="plan-media-head">
-              <video class="lazy-demo-video" data-src="assets/videos/demos/plan_taller.mp4" poster="assets/projects/automatizacion/plan_taller.jpg" muted loop playsinline preload="none" aria-label="Asesor de taller automotriz atendiendo cotizaciones y seguimiento automático por WhatsApp"></video>
-              <span class="plan-media-badge">C. Talleres, Mudanzas y WhatsApp</span>
-            </div>
-            <div class="plan-body">
-              <div>
-                <h4 class="plan-title">WhatsApp IA + Seguimiento</h4>
-                <p class="plan-audience">Ideal para talleres, mudanzas y negocios con alto volumen de mensajes y cotizaciones.</p>
-                <div class="plan-pricing">
-                  <div class="plan-price-setup">
-                    <small>Sin costo de instalación</small>
-                    Prueba 15 días gratis
-                  </div>
-                  <div class="plan-price-monthly">Plan a medida según tu volumen</div>
-                </div>
-                <ul class="plan-features">
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Asistente comercial WhatsApp 24/7 con memoria de conversación.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Cotización inicial y calificación automática de prospectos.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Seguimiento automático a las 24–48 horas para recuperar ventas.</span></li>
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Escalado a asesor humano y resumen diario 8:00 a. m.</span></li>
-                </ul>
-              </div>
-              <button type="button" class="plan-cta-btn" onclick="selectPlanAndScroll('Plan WhatsApp IA + Seguimiento — Prueba 15 días gratis (Sin costo de instalación)')">
-                <span>Probar 15 días gratis</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         BENEFICIOS PRINCIPALES (4 PILARES DE OPERACIÓN EMPRESARIAL)
-         ======================================================================== -->
-    <!-- ========================================================================
-         CASOS DE SOLUCIÓN EMPRESARIAL: SPOTLIGHT INTERACTIVO + LISTA BAJO DEMANDA
-         ======================================================================== -->
-    <section id="proyectos" class="container">
-      <div class="darx-master-grid">
-
-        <!-- CASO DE SOLUCIÓN DESTACADO (6 CASOS INTERACTIVOS EN UN SOLO BLOQUE) -->
-        <div class="featured-showcase-panel">
-          <div class="spotlight-top-nav">
-            <span class="spotlight-category-pill" id="spotlight-badge">AUTOMOTIVE SAAS // PRODUCTION</span>
-            <div class="spotlight-project-switch">
-              <button type="button" class="switch-btn active" onclick="switchSpotlight('carcenter')">Car Center</button>
-              <button type="button" class="switch-btn" onclick="switchSpotlight('asados')">Asados IA</button>
-              <button type="button" class="switch-btn" onclick="switchSpotlight('bike')">Felipe Bike</button>
-              <button type="button" class="switch-btn" onclick="switchSpotlight('kronosport')">KronoSport</button>
-              <button type="button" class="switch-btn" onclick="switchSpotlight('nativa')">Nativa</button>
-              <button type="button" class="switch-btn" onclick="switchSpotlight('cotizamudanzas')">CotizaMudanzas</button>
-            </div>
-          </div>
-
-          <h2 class="featured-title" id="spotlight-title">Agenda Car Center</h2>
-          
-          <p class="featured-desc" id="spotlight-desc" style="margin-bottom: 16px;">
-            Sistema integral de gestión automotriz, órdenes de trabajo, historial vehicular, POS y procesos operativos.
-          </p>
-
-          <!-- CASO B2B: PROBLEMA / SOLUCIÓN / VALOR COMUNICADO -->
-          <div class="case-psv-box" aria-label="Resumen del caso de solución">
-            <div class="case-psv-row"><span class="case-psv-label">Problema:</span><span id="spotlight-problem">Gestión fragmentada de citas, vehículos, servicios y operaciones del taller.</span></div>
-            <div class="case-psv-row"><span class="case-psv-label">Solución:</span><span id="spotlight-solution">Sistema integral de gestión automotriz, órdenes de trabajo, historial vehicular, POS y procesos operativos.</span></div>
-            <div class="case-psv-row"><span class="case-psv-label">Valor:</span><span id="spotlight-value">Organización y control de la operación del centro automotriz.</span></div>
-          </div>
-
-          <!-- VIDEO DEMO INMERSIVO EN VIVO -->
-          <div class="featured-mockup-wrapper">
-            <video id="spotlight-video" src="assets/videos/demos/demo_car_center.mp4" poster="assets/projects/car-center/hero.jpg" class="featured-mockup-img" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #09111a;"></video>
-          </div>
-
-          <p class="featured-caption" id="spotlight-caption">
-            Captura de entorno de producción: Tablero de bahías, recepción vehicular 360° y facturación POS térmica.
-          </p>
-
-          <div class="featured-cta-row">
-            <a id="spotlight-demo-btn" href="https://agenda-car-center.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-darx-primary" style="display:inline-flex;">
-              <span>Probar Demo en Vivo</span>
-              <i class="fas fa-external-link-alt"></i>
-            </a>
-            <button type="button" class="btn-darx-ghost" onclick="openProjectModal(currentSpotlightKey)">
-              <i class="fas fa-layer-group"></i> Ver Ficha Técnica
-            </button>
-          </div>
-
-          <!-- DETALLES TÉCNICOS BAJO DEMANDA (MANTIENE IDs PARA switchSpotlight) -->
-          <details class="compact-disclosure">
-            <summary>Ver detalles técnicos del proyecto</summary>
-            <div class="compact-disclosure-body">
-              <table class="specs-table" style="margin:0;">
-                <tbody>
-                  <tr>
-                    <td class="specs-label">SECTOR</td>
-                    <td class="specs-value" id="spotlight-sector">GESTIÓN AUTOMOTRIZ &amp; TALLERES</td>
-                  </tr>
-                  <tr>
-                    <td class="specs-label">ROL</td>
-                    <td class="specs-value" id="spotlight-role">ARQUITECTURA E IMPLEMENTACIÓN</td>
-                  </tr>
-                  <tr>
-                    <td class="specs-label">AÑO</td>
-                    <td class="specs-value" id="spotlight-year">2025 - 2026</td>
-                  </tr>
-                  <tr>
-                    <td class="specs-label">CAPACIDADES</td>
-                    <td class="specs-value" id="spotlight-stack">ÓRDENES DE TRABAJO, HISTORIAL VEHICULAR, POS Y WHATSAPP</td>
-                  </tr>
-                  <tr>
-                    <td class="specs-label">ESTADO</td>
-                    <td class="specs-value" id="spotlight-status" style="color: #059669;">EN PRODUCCIÓN (OPERATIVO EN LA NUBE)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-        </div>
-
-        <!-- CATÁLOGO COMPLETO BAJO DEMANDA PARA NO SATURAR EL SCROLL -->
-        <details class="compact-disclosure">
-          <summary>Explorar los 6 casos en tarjeta detallada (Car Center, Asados IA, Felipe Bike, KronoSport, Nativa, CotizaMudanzas)</summary>
-          <div class="compact-disclosure-body">
-            <div class="index-grid">
-
-            <!-- 1. AGENDA CAR CENTER -->
-            <div class="index-card" tabindex="0" role="button" aria-label="Ver caso Agenda Car Center" onclick="switchSpotlight('carcenter')" onkeydown="handleCardKeydown(event, 'carcenter')">
-              <div class="index-card-thumb-wrap">
-                <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
-                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_car_center.mp4" poster="assets/projects/car-center/hero.jpg" muted loop playsinline preload="none" aria-label="Video demo de Agenda Car Center"></video>
-              </div>
-              <div class="index-card-body">
-                <h3 class="index-card-title">Agenda Car Center</h3>
-                <div class="index-card-psv">
-                  <div><strong>Problema:</strong> Gestión fragmentada de citas, vehículos, servicios y operaciones del taller.</div>
-                  <div><strong>Solución:</strong> Sistema integral automotriz, órdenes de trabajo, historial vehicular y POS.</div>
-                  <div><strong>Valor:</strong> Organización y control de la operación del centro automotriz.</div>
-                </div>
-                <a href="https://agenda-car-center.onrender.com/" target="_blank" rel="noopener noreferrer" class="index-card-link" onclick="event.stopPropagation()">
-                  <span>Demo en Vivo</span> <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- 2. ASADOS IA -->
-            <div class="index-card" tabindex="0" role="button" aria-label="Ver caso Asados IA" onclick="switchSpotlight('asados')" onkeydown="handleCardKeydown(event, 'asados')">
-              <div class="index-card-thumb-wrap">
-                <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
-                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_asados.mp4" poster="assets/projects/asados/hero.jpg" muted loop playsinline preload="none" aria-label="Video demo de Asados IA"></video>
-              </div>
-              <div class="index-card-body">
-                <h3 class="index-card-title">Asados IA</h3>
-                <div class="index-card-psv">
-                  <div><strong>Problema:</strong> Necesidad de facilitar cálculos, recomendaciones y planificación de experiencias gastronómicas.</div>
-                  <div><strong>Solución:</strong> Plataforma inteligente en asesoría de carnes y planificación de asados.</div>
-                  <div><strong>Valor:</strong> Asistencia inteligente para tomar decisiones y facilitar la planificación.</div>
-                </div>
-                <a href="https://asesor-de-carnes.vercel.app/" target="_blank" rel="noopener noreferrer" class="index-card-link" onclick="event.stopPropagation()">
-                  <span>Demo en Vivo</span> <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- 3. FELIPE BIKE -->
-            <div class="index-card" tabindex="0" role="button" aria-label="Ver caso Felipe Bike" onclick="switchSpotlight('bike')" onkeydown="handleCardKeydown(event, 'bike')">
-              <div class="index-card-thumb-wrap">
-                <span class="index-status-tag tag-rc">● RELEASE CANDIDATE</span>
-                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_felipe_bike.mp4" poster="assets/projects/felipe-bike/workshop.jpg" muted loop playsinline preload="none" aria-label="Video demo de Felipe Bike SaaS"></video>
-              </div>
-              <div class="index-card-body">
-                <h3 class="index-card-title">Felipe Bike SaaS</h3>
-                <div class="index-card-psv">
-                  <div><strong>Problema:</strong> Gestión de citas, mantenimientos y servicios de talleres de bicicletas.</div>
-                  <div><strong>Solución:</strong> Sistema de servicios, citas preventivas, registros y automatización de comunicaciones.</div>
-                  <div><strong>Valor:</strong> Mayor organización de la operación y seguimiento de servicios.</div>
-                </div>
-                <a href="https://felipe-bike-saas.onrender.com/" target="_blank" rel="noopener noreferrer" class="index-card-link" onclick="event.stopPropagation()">
-                  <span>Demo en Vivo</span> <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- 4. KRONOSPORT -->
-            <div class="index-card" tabindex="0" role="button" aria-label="Ver caso KronoSport" onclick="switchSpotlight('kronosport')" onkeydown="handleCardKeydown(event, 'kronosport')">
-              <div class="index-card-thumb-wrap">
-                <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
-                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_kronosport.mp4" poster="assets/projects/kronosport/hero.jpg" muted loop playsinline preload="none" aria-label="Video demo de KronoSport"></video>
-              </div>
-              <div class="index-card-body">
-                <h3 class="index-card-title">KronoSport</h3>
-                <div class="index-card-psv">
-                  <div><strong>Problema:</strong> Necesidad de controlar inventario, ventas, caja y procesos comerciales.</div>
-                  <div><strong>Solución:</strong> Plataforma comercial con POS, inventario y control de operaciones.</div>
-                  <div><strong>Valor:</strong> Trazabilidad comercial y mayor control operativo.</div>
-                </div>
-                <a href="https://florez-sport.vercel.app/" target="_blank" rel="noopener noreferrer" class="index-card-link" onclick="event.stopPropagation()">
-                  <span>Demo en Vivo</span> <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- 5. NATIVA -->
-            <div class="index-card" tabindex="0" role="button" aria-label="Ver caso Nativa" onclick="switchSpotlight('nativa')" onkeydown="handleCardKeydown(event, 'nativa')">
-              <div class="index-card-thumb-wrap">
-                <span class="index-status-tag tag-live">● EN PRODUCCIÓN</span>
-                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_nativa.mp4" poster="assets/projects/nativa/preview.jpg" muted loop playsinline preload="none" aria-label="Video demo de NATIVA Platform"></video>
-              </div>
-              <div class="index-card-body">
-                <h3 class="index-card-title">Nativa</h3>
-                <div class="index-card-psv">
-                  <div><strong>Problema:</strong> Necesidad de interpretar información territorial y planificar experiencias outdoor.</div>
-                  <div><strong>Solución:</strong> Plataforma de inteligencia territorial y análisis geoespacial.</div>
-                  <div><strong>Valor:</strong> Información territorial para apoyar decisiones de navegación y planificación.</div>
-                </div>
-                <a href="javascript:void(0)" class="index-card-link" onclick="openProjectModal('nativa'); event.stopPropagation();">
-                  <span>Ver Ficha Técnica</span> <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- 6. COTIZAMUDANZAS -->
-            <div class="index-card" tabindex="0" role="button" aria-label="Ver caso CotizaMudanzas" onclick="switchSpotlight('cotizamudanzas')" onkeydown="handleCardKeydown(event, 'cotizamudanzas')">
-              <div class="index-card-thumb-wrap">
-                <span class="index-status-tag tag-live">● NUEVO SAAS IA</span>
-                <video class="index-card-thumb lazy-demo-video" data-src="assets/videos/demos/demo_cotizamudanzas_v2.mp4" poster="assets/projects/cotizamudanzas/hero_v2.jpg" muted loop playsinline preload="none" aria-label="Video demo de CotizaMudanzas"></video>
-              </div>
-              <div class="index-card-body">
-                <h3 class="index-card-title">CotizaMudanzas</h3>
-                <div class="index-card-psv">
-                  <div><strong>Problema:</strong> Cotizaciones lentas a ojo, manipulación de distancias y doble reserva en empresas de mudanzas.</div>
-                  <div><strong>Solución:</strong> Plataforma multi-empresa con ruta real en servidor, Visión IA, PDF con IVA y reservas sin doble agenda.</div>
-                  <div><strong>Valor:</strong> Cotizaciones exactas en minutos desde PC y celular con control operativo total.</div>
-                </div>
-                <a href="/cotizamudanzas/" class="index-card-link" onclick="event.stopPropagation()">
-                  <span>Ver Planes y Demo</span> <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            </div>
-          </div>
-        </details>
-
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         SECTION: EXPERIENCE LAB — DEMOS EDITORIALES POR INDUSTRIA
-         ======================================================================== -->
-    <section id="demos-industria" style="background:#090b0f;color:#f8fafc;padding:72px 0;scroll-margin-top:84px;">
+    <section id="demos-industria" style="background:#090b0f;color:#f8fafc;padding:72px 0 80px;scroll-margin-top:84px;">
       <style>
-        #demos-industria .exp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:32px;}
+        #demos-industria .exp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:34px;}
         #demos-industria .exp-eyebrow{font-family:monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#f97316;font-weight:700;}
-        #demos-industria .exp-title{font-size:clamp(2rem,4vw,3.1rem);font-weight:800;letter-spacing:-0.03em;margin:8px 0 0;color:#ffffff;line-height:1.05;}
-        #demos-industria .exp-sub{font-size:0.95rem;color:#94a3b8;max-width:420px;margin:0;line-height:1.5;}
-        #demos-industria .exp-hero-card{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:16/9;max-height:430px;width:100%;background:#000;margin-bottom:24px;text-decoration:none;}
-        #demos-industria .exp-hero-card img,#demos-industria .exp-hero-card video,#demos-industria .exp-card-media img,#demos-industria .exp-card-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);}
-        #demos-industria .exp-hero-card:hover img,#demos-industria .exp-hero-card:hover video,#demos-industria .exp-card:hover img,#demos-industria .exp-card:hover video{transform:scale(1.03);}
-        #demos-industria .exp-scrim-left{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,15,0.9) 0%,rgba(9,11,15,0.48) 48%,rgba(9,11,15,0.06) 100%);}
-        #demos-industria .exp-scrim-bottom{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,15,0.06) 0%,rgba(9,11,15,0.82) 100%);}
-        #demos-industria .exp-hero-content{position:absolute;inset:0;padding:28px 34px;display:flex;flex-direction:column;justify-content:space-between;}
-        #demos-industria .exp-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+        #demos-industria .exp-title{font-size:clamp(2.1rem,4.4vw,3.35rem);font-weight:800;letter-spacing:-0.03em;margin:8px 0 0;color:#ffffff;line-height:1.04;text-wrap:balance;}
+        #demos-industria .exp-sub{font-size:0.98rem;color:#94a3b8;max-width:440px;margin:0;line-height:1.55;text-wrap:pretty;}
+        #demos-industria .exp-hero-card{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:16/9;max-height:460px;width:100%;background:#000;margin-bottom:26px;text-decoration:none;border:1px solid rgba(255,255,255,0.08);}
+        #demos-industria .exp-hero-card img,#demos-industria .exp-hero-card video,#demos-industria .exp-card-media img,#demos-industria .exp-card-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s cubic-bezier(0.22,1,0.36,1);}
+        #demos-industria .exp-hero-card:hover img,#demos-industria .exp-hero-card:hover video,#demos-industria .exp-card:hover img,#demos-industria .exp-card:hover video{transform:scale(1.04);}
+        #demos-industria .exp-scrim-left{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,15,0.92) 0%,rgba(9,11,15,0.52) 48%,rgba(9,11,15,0.08) 100%);}
+        #demos-industria .exp-scrim-bottom{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,15,0.06) 0%,rgba(9,11,15,0.84) 100%);}
+        #demos-industria .exp-hero-content{position:absolute;inset:0;padding:30px 36px;display:flex;flex-direction:column;justify-content:space-between;}
+        #demos-industria .exp-badge-live{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:6px 12px;border-radius:999px;background:rgba(9,11,15,0.65);border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(8px);font-family:monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#f8fafc;}
+        #demos-industria .exp-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;}
+        #demos-industria .exp-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:26px;}
+        #demos-industria .exp-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:34px;}
         #demos-industria .exp-card{display:block;text-decoration:none;color:inherit;}
-        #demos-industria .exp-card-media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#000;margin-bottom:10px;}
-        #demos-industria .exp-wordmark{position:absolute;left:20px;right:20px;bottom:16px;font-weight:900;font-size:clamp(1.35rem,2.2vw,1.95rem);letter-spacing:-0.03em;color:#ffffff;text-transform:uppercase;}
-        #demos-industria .exp-card strong{display:block;color:#ffffff;font-size:1rem;margin-bottom:2px;}
-        #demos-industria .exp-card span.exp-meta{display:block;color:#94a3b8;font-size:0.84rem;}
-        @keyframes exp-kenburns-a{0%{transform:scale(1) translate3d(0,0,0);}100%{transform:scale(1.1) translate3d(-1.5%,-1%,0);}}
-        @keyframes exp-kenburns-b{0%{transform:scale(1.02) translate3d(-1%,0,0);}100%{transform:scale(1.12) translate3d(1.5%,-1.2%,0);}}
+        #demos-industria .exp-card-media{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#000;margin-bottom:12px;border:1px solid rgba(255,255,255,0.08);}
+        #demos-industria .exp-wordmark{position:absolute;left:22px;right:22px;bottom:18px;font-weight:900;font-size:clamp(1.35rem,2.2vw,2rem);letter-spacing:-0.03em;color:#ffffff;text-transform:uppercase;line-height:1;}
+        #demos-industria .exp-tag-sector{position:absolute;top:14px;left:16px;font-family:monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.85);background:rgba(9,11,15,0.6);border:1px solid rgba(255,255,255,0.14);backdrop-filter:blur(6px);padding:4px 9px;border-radius:999px;}
+        #demos-industria .exp-card strong{display:block;color:#ffffff;font-size:1.03rem;margin-bottom:3px;}
+        #demos-industria .exp-card span.exp-meta{display:block;color:#94a3b8;font-size:0.86rem;line-height:1.45;}
+        #demos-industria .exp-cta-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;border-radius:18px;background:linear-gradient(135deg,rgba(249,115,22,0.12) 0%,rgba(17,21,29,0.95) 60%);border:1px solid rgba(249,115,22,0.28);}
+        #demos-industria .exp-cta-strip p{margin:0;color:#e2e8f0;font-size:0.98rem;max-width:600px;line-height:1.5;}
+        #demos-industria .exp-cta-strip strong{color:#ffffff;}
+        #demos-industria .exp-cta-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;background:#f97316;color:#ffffff;font-weight:700;font-size:0.94rem;text-decoration:none;white-space:nowrap;transition:background 0.2s,transform 0.2s;}
+        #demos-industria .exp-cta-btn:hover{background:#ea580c;transform:translateY(-1px);}
+        @keyframes exp-kenburns-a{0%{transform:scale(1) translate3d(0,0,0);}100%{transform:scale(1.09) translate3d(-1.4%,-1%,0);}}
+        @keyframes exp-kenburns-b{0%{transform:scale(1.02) translate3d(-1%,0,0);}100%{transform:scale(1.11) translate3d(1.4%,-1.1%,0);}}
         #demos-industria .exp-motion-a{animation:exp-kenburns-a 14s ease-in-out infinite alternate;will-change:transform;}
         #demos-industria .exp-motion-b{animation:exp-kenburns-b 16s ease-in-out infinite alternate;will-change:transform;}
         @media (prefers-reduced-motion:reduce){#demos-industria .exp-motion-a,#demos-industria .exp-motion-b{animation:none;}}
-        @media (max-width:900px){#demos-industria .exp-grid-3{grid-template-columns:1fr;}#demos-industria .exp-hero-card{aspect-ratio:4/3;}#demos-industria .exp-hero-content{padding:20px;}}
+        @media (max-width:960px){#demos-industria .exp-grid-3{grid-template-columns:repeat(2,minmax(0,1fr));}}
+        @media (max-width:680px){#demos-industria .exp-grid-3,#demos-industria .exp-grid-2{grid-template-columns:1fr;}#demos-industria .exp-hero-card{aspect-ratio:4/3;}#demos-industria .exp-hero-content{padding:20px;}#demos-industria .exp-cta-strip{padding:20px;}}
       </style>
       <div class="container">
         <div class="exp-head">
@@ -4030,212 +3802,87 @@
             <div class="exp-eyebrow">/// Aliado Soft Experience Lab</div>
             <h2 class="exp-title">Demos por industria<span style="color:#f97316;">.</span></h2>
           </div>
-          <p class="exp-sub">Explora cómo se vería tu negocio en vivo. Haz clic en cualquier sector para probar su experiencia interactiva.</p>
+          <p class="exp-sub">Explora cómo se vería y funcionaría tu negocio hoy con automatización, agenda, catálogo y WhatsApp IA. Haz clic en cualquier sector.</p>
         </div>
 
+        <!-- Prioridad 01: Clínicas Veterinarias -->
         <a href="https://aliadosoft-commerce-factory.pages.dev/demos/veterinaria/" target="_blank" rel="noopener noreferrer" class="exp-hero-card">
-          <img src="assets/demos-editorial/vet.jpg" alt="Huella Viva — Demo editorial para clínicas veterinarias" class="exp-motion-a" loading="lazy">
+          <video src="assets/videos/demos/plan_veterinaria.mp4" poster="assets/demos-editorial/vet.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Huella Viva — Video demo real para clínicas veterinarias"></video>
           <div class="exp-scrim-left"></div>
           <div class="exp-hero-content">
-            <span style="font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);">Prioridad 01 · Clínicas Veterinarias</span>
+            <span class="exp-badge-live"><span class="exp-dot"></span> Prioridad 01 · Clínicas Veterinarias</span>
             <div>
-              <div style="font-family:Georgia,serif;font-style:italic;font-size:clamp(2rem,4.5vw,3.4rem);color:#ffffff;line-height:1;">Huella Viva</div>
-              <p style="margin:8px 0 0;color:#e2e8f0;font-size:0.98rem;">Agenda 24/7, recordatorios por WhatsApp y servicios clínicos &rarr;</p>
+              <div style="font-family:Georgia,serif;font-style:italic;font-size:clamp(2.2rem,5vw,3.8rem);color:#ffffff;line-height:1;">Huella Viva</div>
+              <p style="margin:10px 0 0;color:#e2e8f0;font-size:1.02rem;max-width:520px;">Agenda 24/7, recordatorios automáticos por WhatsApp, historial de mascotas y servicios clínicos &rarr;</p>
             </div>
           </div>
         </a>
 
+        <!-- Fila 1: 3 industrias -->
         <div class="exp-grid-3">
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/taller-automotriz/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <img src="assets/demos-editorial/taller.jpg" alt="AutoPro — Demo editorial para talleres automotrices" class="exp-motion-b" loading="lazy">
+              <video src="assets/videos/demos/plan_taller.mp4" poster="assets/demos-editorial/taller.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AutoPro — Video demo real para talleres automotrices"></video>
               <div class="exp-scrim-bottom"></div>
+              <span class="exp-tag-sector">Automotriz</span>
               <div class="exp-wordmark">AUTOPRO<span style="color:#f97316;">.</span></div>
             </div>
             <strong>AutoPro Taller &amp; Serviteca</strong>
-            <span class="exp-meta">Inspección 360°, órdenes de trabajo e historial por placa</span>
+            <span class="exp-meta">Inspección 360°, órdenes de trabajo, historial por placa y notificaciones por WhatsApp</span>
           </a>
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/barberia/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
               <img src="assets/demos-editorial/barberia.jpg" alt="Navaja y Roble — Demo editorial para barberías" class="exp-motion-a" style="filter:grayscale(1) contrast(1.2);" loading="lazy">
               <div class="exp-scrim-bottom"></div>
+              <span class="exp-tag-sector">Barbería &amp; Estética</span>
               <div class="exp-wordmark">NAVAJA &amp; ROBLE</div>
             </div>
             <strong>Navaja &amp; Roble Grooming Club</strong>
-            <span class="exp-meta">Identidad editorial, barberos y reserva de turnos</span>
+            <span class="exp-meta">Identidad editorial, selección de barbero, turnos en línea y recordatorios</span>
           </a>
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/concesionario/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
               <img src="assets/demos-editorial/concesionario.jpg" alt="Apex Motors — Demo editorial para concesionarios" class="exp-motion-b" loading="lazy">
               <div class="exp-scrim-bottom"></div>
+              <span class="exp-tag-sector">Concesionario</span>
               <div class="exp-wordmark">APEX MOTORS</div>
             </div>
             <strong>Apex Motors Showroom</strong>
-            <span class="exp-meta">Inventario vehicular, filtros y reserva de Test Drive</span>
+            <span class="exp-meta">Inventario vehicular filtrable, cotización inmediata y reserva de Test Drive</span>
           </a>
         </div>
-      </div>
-    </section>
 
-    <!-- ========================================================================
-         SECTION: SOLUCIONES COMPACTAS (ENFOCADAS EN CONVERSIÓN Y SUBPÁGINAS)
-         ======================================================================== -->
-    <section id="servicios" class="section-wrap" style="background: #ffffff;">
-      <div class="container">
-        <div class="section-eyebrow" style="color: var(--orange-primary); font-weight: 800;">SOLUCIONES A MEDIDA</div>
-        <h2 class="section-heading" style="color: #0f172a;">¿Necesitas Algo Más Específico para tu Negocio?</h2>
-        <p class="section-subtext" style="color: #64748b;">
-          Además de nuestros planes de automatización, implementamos plataformas completas con acompañamiento continuo.
-        </p>
+        <!-- Fila 2: 2 industrias amplias -->
+        <div class="exp-grid-2">
+          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/ferreteria/" target="_blank" rel="noopener noreferrer" class="exp-card">
+            <div class="exp-card-media">
+              <img src="assets/demos-editorial/ferreteria.jpg" alt="Ferretería El Yunque Pro — Demo editorial para ferreterías y suministros" class="exp-motion-a" loading="lazy">
+              <div class="exp-scrim-bottom"></div>
+              <span class="exp-tag-sector">Ferretería &amp; Suministros</span>
+              <div class="exp-wordmark">EL YUNQUE<span style="color:#f97316;">.</span></div>
+            </div>
+            <strong>Ferretería El Yunque Pro</strong>
+            <span class="exp-meta">Catálogo por SKU y marca, cotizaciones rápidas y pedidos conectados a WhatsApp</span>
+          </a>
 
-        <div class="compact-solutions-grid">
-          <article class="compact-solution-card is-featured">
-            <div class="compact-solution-head">
-              <span class="compact-solution-icon" aria-hidden="true"><i class="fas fa-robot"></i></span>
-              <h3>Automatización e Inteligencia Artificial</h3>
+          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/lavadero/" target="_blank" rel="noopener noreferrer" class="exp-card">
+            <div class="exp-card-media">
+              <img src="assets/demos-editorial/lavadero.jpg" alt="HydroDetail Studio — Demo editorial para lavaderos y detailing" class="exp-motion-b" loading="lazy">
+              <div class="exp-scrim-bottom"></div>
+              <span class="exp-tag-sector">Lavadero &amp; Detailing</span>
+              <div class="exp-wordmark">HYDRODETAIL</div>
             </div>
-            <p>Agentes WhatsApp 24/7, agendamiento automático, CRM conectado y eliminación de tareas repetitivas.</p>
-            <div class="compact-solution-links">
-              <a href="/automatizacion-empresarial/">Ver Automatización →</a>
-              <a href="/inteligencia-artificial/">Ver Inteligencia Artificial →</a>
-            </div>
-          </article>
-
-          <article class="compact-solution-card">
-            <div class="compact-solution-head">
-              <span class="compact-solution-icon" aria-hidden="true"><i class="fas fa-cash-register"></i></span>
-              <h3>Software a Medida y Sistemas POS</h3>
-            </div>
-            <p>Control de inventario, caja antifraude, órdenes de trabajo para talleres, clínicas, restaurantes y comercio.</p>
-            <div class="compact-solution-links">
-              <a href="/software-a-medida/">Ver Software a Medida →</a>
-              <a href="/sistemas-pos/">Ver Sistemas POS →</a>
-            </div>
-          </article>
-
-          <article class="compact-solution-card">
-            <div class="compact-solution-head">
-              <span class="compact-solution-icon" aria-hidden="true"><i class="fas fa-globe"></i></span>
-              <h3>Desarrollo Web Orientado a Ventas</h3>
-            </div>
-            <p>Sitios rápidos, claros y optimizados para buscadores con captura automática de clientes potenciales.</p>
-            <div class="compact-solution-links">
-              <a href="/desarrollo-web/">Ver Desarrollo Web →</a>
-            </div>
-          </article>
-
-          <article class="compact-solution-card">
-            <div class="compact-solution-head">
-              <span class="compact-solution-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
-              <h3>Operación y Soporte Administrado</h3>
-            </div>
-            <p>Infraestructura en la nube, monitoreo, backups y evolución continua para que no administres tecnología solo.</p>
-            <div class="compact-solution-links">
-              <a href="#contacto" onclick="event.preventDefault(); selectIntentAndScroll('Quiero que administren mi tecnología');">Solicitar diagnóstico →</a>
-            </div>
-          </article>
+            <strong>HydroDetail Studio</strong>
+            <span class="exp-meta">Servicios por tipo de vehículo, tiempos de atención y reserva de turno sin filas</span>
+          </a>
         </div>
-      </div>
-    </section>
 
-    <!-- ========================================================================
-         SECTION: PROCESO EN 3 PASOS CLAROS
-         ======================================================================== -->
-    <section id="proceso" class="section-wrap" style="background: #f8fafc;">
-      <div class="container">
-        <div class="section-eyebrow">CÓMO TRABAJAMOS</div>
-        <h2 class="section-heading">En Marcha en 3 Pasos Simples</h2>
-        <p class="section-subtext">
-          Sin tecnicismos innecesarios: entiendes qué resolvemos, lo pruebas en tu operación real y te acompañamos.
-        </p>
-
-        <div class="workflow-timeline">
-          <div class="workflow-step">
-            <span class="step-number">01</span>
-            <h3 class="step-title">DIAGNÓSTICO</h3>
-            <p class="step-desc">
-              Revisamos tu proceso actual y definimos la solución más práctica para tu negocio.
-            </p>
-          </div>
-
-          <div class="workflow-step">
-            <span class="step-number">02</span>
-            <h3 class="step-title">IMPLEMENTACIÓN REAL</h3>
-            <p class="step-desc">
-              Configuramos, probamos en vivo (15 días gratis en planes de automatización) y capacitamos a tu equipo.
-            </p>
-          </div>
-
-          <div class="workflow-step">
-            <span class="step-number">03</span>
-            <h3 class="step-title">OPERACIÓN Y SOPORTE</h3>
-            <p class="step-desc">
-              Mantenemos, monitoreamos y evolucionamos tu sistema conforme crece tu empresa.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         SECTION: CONTACTO Y CONVERSIÓN COMERCIAL
-         ======================================================================== -->
-    <!-- ========================================================================
-         SECTION: MOTOR DE RESEÑAS VERIFICADAS EN GOOGLE
-         ======================================================================== -->
-    <section id="resenas-google" class="google-reviews-band" aria-labelledby="reviews-heading">
-      <div class="container">
-        <div class="google-reviews-card">
-          <div>
-            <div class="google-reviews-badge">
-              <i class="fab fa-google" aria-hidden="true"></i>
-              <span>★★★★★ Perfil Verificado en Google</span>
-            </div>
-            <h2 id="reviews-heading">Reseñas Reales de Clientes en Google</h2>
-            <p>Tu opinión ayuda a más empresas en Colombia y Latinoamérica a conocernos. Si ya probaste nuestras soluciones o trabajaste con Aliado Soft, déjanos tu calificación oficial en Google.</p>
-          </div>
-          <div class="google-reviews-actions">
-            <a href="https://g.page/r/CZbL5as0yTQFEBM/review" target="_blank" rel="noopener noreferrer" class="btn-google-review">
-              <i class="fas fa-star" aria-hidden="true"></i>
-              <span>Dejar reseña en Google</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         SECTION: PREGUNTAS FRECUENTES (SEO FAQPage + CONVERSIÓN)
-         ======================================================================== -->
-    <section id="preguntas-frecuentes" class="section-wrap faq-section" aria-labelledby="faq-heading">
-      <div class="container">
-        <div style="text-align:center;max-width:700px;margin:0 auto;">
-          <div class="section-eyebrow">PREGUNTAS FRECUENTES</div>
-          <h2 id="faq-heading" class="section-heading">Respuestas Claras Antes de Empezar</h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>¿Cómo funciona la prueba gratis de 15 días en automatización e IA?</summary>
-            <p>Configuramos tu automatización (captura web, WhatsApp IA 24/7 o agenda con recordatorios) sin costo de instalación para que pruebes resultados reales durante 15 días. Si te funciona, definimos un plan mensual ajustado a tu volumen.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Cuánto tiempo toma implementar una automatización o software a medida?</summary>
-            <p>Los flujos de automatización comercial, agenda y WhatsApp IA se activan en pocos días. Los sistemas POS y software a medida se entregan por fases operativas con avances visibles desde la primera semana.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿La automatización de WhatsApp cumple políticas oficiales y Ley 1581?</summary>
-            <p>Sí. Trabajamos con integraciones oficiales, consentimiento explícito de datos (Ley 1581 de 2012 en Colombia) y trazabilidad completa sin spam ni prácticas que pongan en riesgo tu línea.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Trabajan solo en una ciudad o en toda Colombia y Latinoamérica?</summary>
-            <p>Operamos 100% en línea con empresas en toda Colombia, Latinoamérica, España y Estados Unidos, brindando implementación, capacitación y soporte continuo remoto.</p>
-          </details>
-          <details class="faq-item">
-            <summary>¿Qué sectores pueden automatizar su operación con Aliado Soft?</summary>
-            <p>Atendemos clínicas veterinarias, consultorios odontológicos, restaurantes, talleres automotrices, tiendas retail con POS por tallas, inmobiliarias, empresas de mudanzas y firmas de servicios.</p>
-          </details>
+        <!-- Cierre comercial directo -->
+        <div class="exp-cta-strip">
+          <p><strong>¿Tu sector necesita algo distinto?</strong> Conectamos cada demo con <strong>WhatsApp IA 24/7, CRM, Google Calendar y POS</strong> a la medida de tu operación.</p>
+          <a href="#contacto" class="exp-cta-btn">Solicitar demo para mi negocio &rarr;</a>
         </div>
       </div>
     </section>
@@ -4286,10 +3933,10 @@
               <i class="fab fa-whatsapp" aria-hidden="true"></i>
             </a>
 
-            <a href="mailto:contacto@aliadosoft.com?subject=Consulta%20desde%20el%20portal%20Aliado%20Soft" onclick="event.preventDefault(); submitByEmail(true);" class="wa-direct-banner" style="margin-top: 12px; border-color: #cbd5e1; background: #ffffff;">
+            <a href="mailto:contacto@aliadosoft.com?subject=Consulta%20desde%20el%20portal%20Aliado%20Soft" onclick="event.preventDefault(); submitByEmail(true);" class="wa-direct-banner email-banner-dark" style="margin-top: 12px;">
               <div class="wa-text-left">
-                <span style="color: #64748b;">Correo Corporativo Oficial</span>
-                <strong style="color: #0f172a;">contacto@aliadosoft.com</strong>
+                <span>Correo Corporativo Oficial</span>
+                <strong>contacto@aliadosoft.com</strong>
               </div>
               <i class="far fa-envelope" style="color: var(--orange-primary, #ff5500);" aria-hidden="true"></i>
             </a>
@@ -4361,7 +4008,7 @@
 
               <div class="form-field">
                 <span class="form-label" style="margin-bottom:6px;">Canales a integrar en tu demo <span style="font-weight:400;color:#64748b;">(opcional)</span></span>
-                <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.86rem; color:#334155;">
+                <div class="integrations-checks-row" style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.86rem;">
                   <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
                     <input type="checkbox" name="desiredIntegration" value="Google Calendar"> Google Calendar
                   </label>
@@ -4402,7 +4049,7 @@
               </div>
 
               <div class="form-submit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px;">
-                <button type="submit" class="btn-submit-master" style="background: #0f172a; color: #ffffff; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);">
+                <button type="submit" class="btn-submit-master btn-submit-primary-dark">
                   <i class="far fa-envelope" style="font-size: 1.1rem;" aria-hidden="true"></i>
                   <span>Solicitar Demo (Correo + WhatsApp)</span>
                 </button>
@@ -4435,9 +4082,8 @@
           <span id="footer-brand-name">Aliado Soft</span>
         </div>
         <ul class="footer-links">
-          <li><a href="#proyectos">Casos</a></li>
-          <li><a href="#servicios">Soluciones</a></li>
-          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#demos-industria">Demos por industria</a></li>
+          <li><a href="#contacto">Contacto</a></li>
           <li><a href="https://wa.me/573203619606" target="_blank" rel="noopener noreferrer">WhatsApp Directo</a></li>
           <li><a href="mailto:contacto@aliadosoft.com" onclick="event.preventDefault(); submitByEmail(true);">contacto@aliadosoft.com</a></li>
         </ul>

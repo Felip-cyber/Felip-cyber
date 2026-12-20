@@ -16,7 +16,8 @@ const COMMERCIAL_PAGES = [
   { file: 'inteligencia-artificial/index.html', canonical: 'https://aliadosoft.com/inteligencia-artificial/' },
   { file: 'sistemas-pos/index.html', canonical: 'https://aliadosoft.com/sistemas-pos/' },
   { file: 'software-a-medida/index.html', canonical: 'https://aliadosoft.com/software-a-medida/' },
-  { file: 'cotizamudanzas/index.html', canonical: 'https://aliadosoft.com/cotizamudanzas/' }
+  { file: 'cotizamudanzas/index.html', canonical: 'https://aliadosoft.com/cotizamudanzas/' },
+  { file: 'aliados-agencias/index.html', canonical: 'https://aliadosoft.com/aliados-agencias/' }
 ];
 
 const TWELVE_DEMO_LINKS = [
@@ -128,6 +129,14 @@ test('Homepage showcases all 12 industry demos with 12 unique real MP4 files on 
     assert.ok(existsSync(join(ROOT, vid)), `Missing MP4 file on disk: ${vid}`);
   }
 
+  // Verify Core Web Vitals Lazy Video Hydration: hero eager, all 12 demo videos lazy (preload="none" data-lazy-video)
+  const lazyVideos = home.match(/<video\s+[^>]*data-lazy-video[^>]*>/gi) || [];
+  assert.equal(lazyVideos.length, 12, `Expected 12 lazy-hydrated demo videos, found ${lazyVideos.length}`);
+  for (const lv of lazyVideos) {
+    assert.ok(lv.includes('preload="none"'), `Lazy demo video must use preload="none": ${lv}`);
+    assert.ok(!/\bautoplay\b/i.test(lv), `Lazy demo video must not eager-autoplay before IntersectionObserver: ${lv}`);
+  }
+
   // Ensure zero duplicate <video src="..."> attributes across the entire homepage
   const videoSrcs = [...home.matchAll(/<video\s+[^>]*src="([^"]+)"/gi)].map((m) => m[1]);
   assert.equal(videoSrcs.length, 13, `Expected 13 <video> tags (1 hero + 12 demos), found ${videoSrcs.length}`);
@@ -144,6 +153,7 @@ test('Homepage showcases all 12 industry demos with 12 unique real MP4 files on 
     'odontologias:',
     'inmobiliarias:',
     'profesionales:',
+    'agencias:',
     'alquiler:',
     'mudanzas:',
     'comercio:'

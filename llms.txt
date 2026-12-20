@@ -1,37 +1,42 @@
 # Aliado Soft
 
-> Desarrollo de software a medida, automatización empresarial con inteligencia artificial, sistemas POS y soluciones verticales para negocios en Colombia y Latinoamérica.
+> Ingeniería de software, desarrollo web editorial, comercio electrónico, automatización empresarial, inteligencia artificial y socio tecnológico marca blanca para empresas y agencias en Colombia y Latinoamérica.
 
-Aliado Soft implementa soluciones digitales prácticas orientadas a resultados operativos: atención automática por WhatsApp 24/7, agendamiento y recordatorios de citas, órdenes de trabajo sin papel, puntos de venta (POS) y plataformas SaaS a medida.
+Aliado Soft diseña, construye e integra soluciones tecnológicas orientadas a resultados comerciales y operativos medibles: atención y calificación por WhatsApp 24/7, agendamiento y recordatorios automáticos, catálogos interactivos, órdenes de trabajo sin papel, sistemas POS, integraciones CRM/API, plataformas SaaS a medida y producción bajo marca blanca para agencias de publicidad y marketing.
 
 - Sitio oficial: https://aliadosoft.com/
-- WhatsApp comercial: https://wa.me/573203619606 (+57 320 361 9606)
+- WhatsApp comercial único: https://wa.me/573203619606 (+57 320 361 9606)
 - Correo corporativo: contacto@aliadosoft.com
-- Ubicación y cobertura: Colombia, Latinoamérica, España y Estados Unidos (operación 100% en línea)
+- Cobertura: Colombia, Latinoamérica, España y Estados Unidos (operación 100% digital)
 - Redes oficiales: Instagram @aliadosoft.col | TikTok @aliadosoft.col | Facebook Aliado Soft
-- Oferta comercial: Prueba de 15 días gratis en flujos de automatización e IA sin costo de instalación. Planes mensuales personalizados según el volumen y necesidades de cada negocio (cotización tras diagnóstico).
+- Modelo comercial: Diagnóstico inicial sin costo, demostraciones funcionales tempranas y prueba de 15 días gratis en flujos aplicables de automatización e IA sin costo de instalación. Cotización a medida según alcance y volumen.
 
-## Soluciones Verticales Prioritarias
+## Líneas del Catálogo Comercial
 
-- [Software para Veterinarias](https://aliadosoft.com/software-para-veterinarias/): Automatización de WhatsApp 24/7, gestión de citas de consulta, baño y vacunas, confirmaciones y recordatorios automáticos para reducir inasistencias en clínicas veterinarias y pet shops.
-- [Software para Talleres](https://aliadosoft.com/software-para-talleres/): Plataforma operativa basada en Agenda Car Center (talleres automotrices con inspección 360°, órdenes de trabajo OT, repuestos, mano de obra e historial por placa) y Felipe Bike SaaS (talleres de ciclismo MTB, ruta, gravel y e-bikes con ticket térmico POS).
+1. [Desarrollo Web y Presencia Digital](https://aliadosoft.com/desarrollo-web/): Sitios corporativos editoriales, landing pages para campañas, tiendas virtuales, catálogos interactivos y sistemas de reservas.
+2. [Ingeniería de Software a Medida](https://aliadosoft.com/software-a-medida/): Aplicaciones web, plataformas empresariales multi-sede, SaaS, APIs, integraciones y modernización de sistemas.
+3. [Automatización Empresarial](https://aliadosoft.com/automatizacion-empresarial/): Automatización comercial y operativa, WhatsApp 24/7, captura y seguimiento de prospectos, recordatorios y sincronización con Google Calendar y CRM.
+4. [Inteligencia Artificial](https://aliadosoft.com/inteligencia-artificial/): Asistentes empresariales, agentes de clasificación, procesamiento documental y análisis visual aplicado a operaciones reales.
+5. [Sistemas Empresariales y POS](https://aliadosoft.com/sistemas-pos/): Puntos de venta, control de inventarios por SKU/tallas, pagos mixtos, arqueo de caja y reportes operativos.
+6. [Servicios Tecnológicos B2B y Marca Blanca para Agencias](https://aliadosoft.com/aliados-agencias/): Equipo externo de ingeniería, producción web/e-commerce marca blanca, integraciones CRM/WhatsApp para campañas y mantenimiento mensual para agencias de publicidad, branding, SEO y marketing digital.
 
-## Otras Soluciones y Verticales
+## Catálogo de 12 Demos Comerciales Interactivas en Vivo
 
-- [Software para Restaurantes](https://aliadosoft.com/software-para-restaurantes/): Automatización de pedidos, reservas y atención por WhatsApp para gastronomía.
-- [Software para Odontologías](https://aliadosoft.com/software-para-odontologias/): Automatización de valoraciones, agendamiento, recordatorios de citas y gestión de reseñas para clínicas odontológicas.
-- [CotizaMudanzas](https://aliadosoft.com/cotizamudanzas/): Plataforma SaaS multi-empresa para cotización de mudanzas en Colombia con cálculo automático de rutas, análisis visual de inventario con IA, PDF con IVA y agenda de reservas.
-
-## Servicios Principales
-
-- [Software a Medida](https://aliadosoft.com/software-a-medida/): Diseño y desarrollo de sistemas web, APIs, paneles administrativos y plataformas SaaS adaptadas al proceso del negocio.
-- [Automatización Empresarial](https://aliadosoft.com/automatizacion-empresarial/): Flujos de captura web, seguimiento comercial automático, integración con Google Calendar, CRM en Google Sheets y WhatsApp Business oficial.
-- [Inteligencia Artificial](https://aliadosoft.com/inteligencia-artificial/): Asistentes conversacionales 24/7, calificación de prospectos, análisis visual y automatización documental.
-- [Sistemas POS](https://aliadosoft.com/sistemas-pos/): Puntos de venta con control de inventario, pagos mixtos, arqueo ciego de caja e impresión térmica.
-- [Desarrollo Web](https://aliadosoft.com/desarrollo-web/): Sitios web corporativos, landing pages de conversión y optimización SEO técnico.
+1. [Clínicas Veterinarias — Huella Viva](https://aliadosoft-commerce-factory.pages.dev/demos/veterinaria/) (+ landing [Software para Veterinarias](https://aliadosoft.com/software-para-veterinarias/))
+2. [Talleres Automotrices — AutoPro](https://aliadosoft-commerce-factory.pages.dev/demos/taller-automotriz/) (+ landing [Software para Talleres](https://aliadosoft.com/software-para-talleres/))
+3. [Odontología y Clínicas — Aura Dental](https://aliadosoft-commerce-factory.pages.dev/demos/odontologia/) (+ landing [Software para Odontologías](https://aliadosoft.com/software-para-odontologias/))
+4. [Restaurantes y Gastronomía — Brasa & Origen](https://aliadosoft-commerce-factory.pages.dev/demos/restaurante/) (+ landing [Software para Restaurantes](https://aliadosoft.com/software-para-restaurantes/))
+5. [Inmobiliarias y Constructoras — Altura Living](https://aliadosoft-commerce-factory.pages.dev/demos/inmobiliaria/)
+6. [Abogados y Consultores — Vértice Legal](https://aliadosoft-commerce-factory.pages.dev/demos/firma-profesional/)
+7. [Barberías y Estética — Navaja & Roble](https://aliadosoft-commerce-factory.pages.dev/demos/barberia/)
+8. [Concesionarios de Vehículos — Apex Motors](https://aliadosoft-commerce-factory.pages.dev/demos/concesionario/)
+9. [Ferreterías y Suministros B2B — El Yunque Pro](https://aliadosoft-commerce-factory.pages.dev/demos/ferreteria/)
+10. [Lavaderos y Detailing — HydroDetail Studio](https://aliadosoft-commerce-factory.pages.dev/demos/lavadero/)
+11. [Alquiler de Maquinaria y Obras — Titán Rental](https://aliadosoft-commerce-factory.pages.dev/demos/alquiler-maquinaria/)
+12. [Mudanzas y Logística con IA — CotizaMudanzas SaaS](https://aliadosoft.com/cotizamudanzas/)
 
 ## Cumplimiento y Políticas
 
-- Cumplimiento de Ley 1581 de 2012 (Protección de Datos Personales en Colombia).
-- Integraciones oficiales sin spam ni prácticas que pongan en riesgo la línea telefónica del cliente.
-- Sitemap XML: https://aliadosoft.com/sitemap.xml
+- Cumplimiento de Ley 1581 de 2012 y Ley 2300 de 2023 en Colombia.
+- Sitemap XML principal: https://aliadosoft.com/sitemap.xml
+- Sitemap XML de demos: https://aliadosoft-commerce-factory.pages.dev/sitemap.xml

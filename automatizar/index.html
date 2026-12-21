@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatizar mi negocio | Aliado Soft</title>
+  <meta name="description" content="Automatiza la atención al cliente, agenda de citas, recordatorios y seguimiento comercial de tu negocio con Aliado Soft.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --ok-border: #a7f3d0;
+      --info-bg: #f1f5f9;
+      --info-ink: #1e293b;
+      --err-bg: #fef2f2;
+      --err-ink: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+    .topbar .back-link { font-size: 0.9rem; font-weight: 500; color: #cbd5e1; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 28px 18px 64px; }
+    .hero { margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-block;
+      background: #ffedd5;
+      color: #9a3412;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 8px; line-height: 1.15; }
+    .subtitle { color: var(--muted); max-width: 720px; margin: 0; font-size: 1.02rem; }
+    .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { font-size: 1.12rem; margin: 0 0 12px; }
+    .step-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .choice-grid { grid-template-columns: 1fr; } }
+    .choice-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      background: #fff;
+    }
+    .choice-card input { width: auto; margin-top: 3px; }
+    .choice-card.selected { border-color: var(--accent); background: #fff7ed; }
+    .solution-title { font-weight: 700; font-size: 0.95rem; color: var(--ink); margin-bottom: 2px; }
+    .meta-note { font-size: 0.82rem; color: var(--muted); }
+    .feature-list { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); }
+    .feature-list li::before { content: "✓ "; color: var(--accent-dark); font-weight: 800; }
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .banner.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+    .banner.info { background: var(--info-bg); color: var(--info-ink); border-color: #cbd5e1; }
+    .banner.err { background: var(--err-bg); color: var(--err-ink); border-color: #fecaca; }
+    .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+    .check-list li { display: flex; gap: 8px; align-items: flex-start; border-bottom: 1px dashed var(--border); padding-bottom: 8px; }
+    .check-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .check-list strong { color: var(--ink); display: block; font-size: 0.9rem; }
+    .link-box {
+      display: block;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+      margin-top: 6px;
+      word-break: break-all;
+    }
+    .link-box:hover { background: #e2e8f0; }
+    .consent-row { display: flex; gap: 9px; align-items: flex-start; margin: 14px 0; font-size: 0.84rem; color: var(--muted); }
+    .consent-row input { width: auto; margin-top: 3px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/">Aliado Soft<span style="color:#f97316;">.</span></a>
+    <a class="back-link" href="/">← Volver al inicio</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Nosotros lo configuramos todo por ti</span>
+      <h1>Automatiza tu negocio</h1>
+      <p class="subtitle">
+        Cuéntanos qué quieres dejar en piloto automático y nosotros nos encargamos de instalarlo, probarlo y dejarlo funcionando para que atiendas más clientes sin perder tiempo en tareas manuales.
+      </p>
+    </section>
+
+    <div id="api-status" class="banner" role="status">Cargando soluciones disponibles…</div>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading">1. Cuéntanos sobre tu negocio</h2>
+        <form id="order-form">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="verticalSlug">¿Qué tipo de negocio tienes?</label>
+              <select id="verticalSlug" name="verticalSlug" required></select>
+            </div>
+            <div class="field">
+              <label for="businessName">Nombre de tu negocio</label>
+              <input id="businessName" name="businessName" type="text" required placeholder="Ej. Barbería Navaja y Roble">
+            </div>
+            <div class="field">
+              <label for="city">Ciudad</label>
+              <input id="city" name="city" type="text" value="Bogotá" placeholder="Bogotá">
+            </div>
+            <div class="field full">
+              <label for="address">Dirección (opcional)</label>
+              <input id="address" name="address" type="text" placeholder="Ej. Cra 15 # 85-20">
+            </div>
+            <div class="field">
+              <label for="ownerName">Tu nombre completo</label>
+              <input id="ownerName" name="ownerName" type="text" required placeholder="Ej. Carlos Gómez">
+            </div>
+            <div class="field">
+              <label for="ownerPhone">Tu número de WhatsApp</label>
+              <input id="ownerPhone" name="ownerPhone" type="tel" required placeholder="+57 300 123 4567">
+            </div>
+            <div class="field full">
+              <label for="ownerEmail">Tu correo electrónico</label>
+              <input id="ownerEmail" name="ownerEmail" type="email" required placeholder="carlos@tunegocio.com">
+            </div>
+            <div class="field">
+              <label for="weeklyStartTime">Hora de apertura (L-S)</label>
+              <input id="weeklyStartTime" name="weeklyStartTime" type="time" value="09:00">
+            </div>
+            <div class="field">
+              <label for="weeklyEndTime">Hora de cierre (L-S)</label>
+              <input id="weeklyEndTime" name="weeklyEndTime" type="time" value="20:00">
+            </div>
+          </div>
+
+          <span class="step-label">2. ¿Qué alcance necesitas hoy?</span>
+          <div id="plans-container" class="choice-grid"></div>
+
+          <span class="step-label">3. ¿Qué quieres automatizar primero?</span>
+          <div id="goals-container" class="choice-grid">
+            <label class="choice-card selected" data-goal="whatsapp">
+              <input type="checkbox" name="goal" value="whatsapp" checked>
+              <div>
+                <div class="solution-title">Responder clientes por WhatsApp 24/7</div>
+                <div class="meta-note">Atención inmediata sin dejar mensajes sin respuesta.</div>
+              </div>
+            </label>
+            <label class="choice-card selected" data-goal="agenda">
+              <input type="checkbox" name="goal" value="agenda" checked>
+              <div>
+                <div class="solution-title">Agendar citas sin cruces</div>
+                <div class="meta-note">El cliente elige horario real disponible y queda confirmado.</div>
+              </div>
+            </label>
+            <label class="choice-card" data-goal="recordatorios">
+              <input type="checkbox" name="goal" value="recordatorios">
+              <div>
+                <div class="solution-title">Recordatorios y confirmaciones</div>
+                <div class="meta-note">Avisos automáticos antes de la cita para evitar inasistencias.</div>
+              </div>
+            </label>
+            <label class="choice-card" data-goal="seguimiento">
+              <input type="checkbox" name="goal" value="seguimiento">
+              <div>
+                <div class="solution-title">Seguimiento comercial</div>
+                <div class="meta-note">Registrar interesados, cotizaciones y avisar a tu equipo.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="field" style="margin-bottom:14px;">
+            <label for="whatsappNumberMode">¿Qué número de WhatsApp vas a usar?</label>
+            <select id="whatsappNumberMode" name="whatsappNumberMode">
+              <option value="BYOA" selected>El número de WhatsApp que ya uso en mi negocio</option>
+              <option value="MANAGED">Necesito orientación para activar un número nuevo</option>
+            </select>
+          </div>
+
+          <div class="consent-row">
+            <input id="consentAccepted" name="consentAccepted" type="checkbox" required>
+            <label for="consentAccepted">
+              Autorizo el tratamiento de mis datos conforme a la Ley 1581 de 2012 para preparar mi solución de prueba y recibir una propuesta personalizada. <strong>No se realiza ningún cobro al enviar esta solicitud.</strong>
+            </label>
+          </div>
+
+          <button id="submit-btn" type="submit" class="btn-primary">
+            Solicitar mi automatización
+          </button>
+        </form>
+      </section>
+
+      <aside style="display:flex;flex-direction:column;gap:16px;">
+        <div id="result-card" class="card hidden" role="region" aria-live="polite">
+          <span class="step-label">Solicitud registrada</span>
+          <h2 id="result-title">Tu espacio de solución está listo</h2>
+          <div id="result-body"></div>
+        </div>
+
+        <div class="card">
+          <span class="step-label">Inversión a la medida</span>
+          <h2>Cotizamos según lo que tu negocio necesita</h2>
+          <p class="meta-note" style="margin-top:0;">
+            Cada negocio opera distinto. Preparamos una propuesta clara según tu operación real:
+          </p>
+          <ul class="check-list">
+            <li>
+              <div>
+                <strong>Número de sedes y especialistas</strong>
+                Desde un profesional independiente hasta equipos multi-sede.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Automatizaciones que necesitas</strong>
+                Agenda, respuestas por WhatsApp, recordatorios, cobros o seguimiento.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Conservas tu número de siempre</strong>
+                No pierdes tus contactos ni tu línea comercial actual.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Nosotros lo instalamos todo</strong>
+                Sin configuraciones complicadas: te lo entregamos probado y funcionando.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="step-label">Cómo trabajamos contigo</span>
+          <h2>De tu solicitud a tu negocio automatizado</h2>
+          <ol style="padding-left:18px;margin:0;font-size:0.88rem;color:var(--muted);display:grid;gap:6px;">
+            <li>Preparamos tu agenda y tu portal privado con tus servicios y horarios.</li>
+            <li>Te mostramos cómo funciona en vivo y definimos la propuesta ideal para ti.</li>
+            <li>Conectamos tu WhatsApp de forma segura sin que tengas que configurar nada técnico.</li>
+            <li>Probamos juntos citas y mensajes reales y activamos tu operación 24/7.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const API_BASE =
+        window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
+          ? 'http://127.0.0.1:4100'
+          : 'https://flow.aliadosoft.com';
+
+      const statusEl = document.getElementById('api-status');
+      const verticalSelect = document.getElementById('verticalSlug');
+      const plansContainer = document.getElementById('plans-container');
+      const goalsContainer = document.getElementById('goals-container');
+      const form = document.getElementById('order-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const resultCard = document.getElementById('result-card');
+      const resultTitle = document.getElementById('result-title');
+      const resultBody = document.getElementById('result-body');
+
+      let selectedPlan = 'STARTER';
+
+      const SCOPE_COPY = {
+        STARTER: {
+          title: 'Atención y Agenda Esencial',
+          desc: 'Ideal para negocios de 1 sede que quieren dejar de perder citas y responder rápido.',
+          items: [
+            'Reservas 24/7 sin turnos cruzados',
+            'Portal privado sencillo para ver tus citas',
+            'Confirmaciones y recordatorios automáticos'
+          ]
+        },
+        PROFESSIONAL: {
+          title: 'Operación Multisede / Crecimiento',
+          desc: 'Para equipos con varios especialistas, mayor volumen o seguimiento comercial.',
+          items: [
+            'Múltiples especialistas y horarios',
+            'Atención automatizada e historial de clientes',
+            'Acompañamiento e integraciones a medida'
+          ]
+        }
+      };
+
+      goalsContainer.querySelectorAll('input[name="goal"]').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const card = e.target.closest('.choice-card');
+          if (card) card.classList.toggle('selected', e.target.checked);
+        });
+      });
+
+      async function loadCatalog() {
+        try {
+          const res = await fetch(API_BASE + '/api/v1/public/commercial/catalog');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          const catalog = json.data;
+
+          verticalSelect.innerHTML = catalog.verticals
+            .map((v) => `<option value="${v.slug}" ${v.slug === 'barberia' ? 'selected' : ''}>${v.name}</option>`)
+            .join('');
+
+          plansContainer.innerHTML = catalog.plans
+            .map((p) => {
+              const copy = SCOPE_COPY[p.code] || { title: p.name, desc: p.tagline, items: [] };
+              return `
+              <label class="choice-card ${p.code === selectedPlan ? 'selected' : ''}" data-plan="${p.code}">
+                <input type="radio" name="planCode" value="${p.code}" ${p.code === selectedPlan ? 'checked' : ''}>
+                <div>
+                  <div class="solution-title">${copy.title}</div>
+                  <div class="meta-note">${copy.desc}</div>
+                  <ul class="feature-list">
+                    ${copy.items.map((item) => `<li>${item}</li>`).join('')}
+                  </ul>
+                </div>
+              </label>`;
+            })
+            .join('');
+
+          plansContainer.querySelectorAll('input[name="planCode"]').forEach((el) => {
+            el.addEventListener('change', (e) => {
+              selectedPlan = e.target.value;
+              plansContainer.querySelectorAll('.choice-card').forEach((c) => {
+                c.classList.toggle('selected', c.dataset.plan === selectedPlan);
+              });
+            });
+          });
+
+          statusEl.className = 'banner ok';
+          statusEl.textContent = 'Listo para recibir tu solicitud · Sin compromiso y sin cobro al enviar.';
+        } catch (err) {
+          statusEl.className = 'banner err';
+          statusEl.textContent = 'No se pudo conectar con el servicio en este momento (' + err.message + ').';
+        }
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Preparando tu solución…';
+        try {
+          const billingMode = document.getElementById('whatsappNumberMode').value === 'MANAGED' ? 'MANAGED' : 'BYOA';
+          const payload = {
+            verticalSlug: verticalSelect.value,
+            planCode: selectedPlan,
+            billingMode,
+            businessName: document.getElementById('businessName').value.trim(),
+            city: document.getElementById('city').value.trim() || 'Bogotá',
+            address: document.getElementById('address').value.trim() || undefined,
+            ownerName: document.getElementById('ownerName').value.trim(),
+            ownerPhone: document.getElementById('ownerPhone').value.trim(),
+            ownerEmail: document.getElementById('ownerEmail').value.trim(),
+            weeklyStartTime: document.getElementById('weeklyStartTime').value,
+            weeklyEndTime: document.getElementById('weeklyEndTime').value,
+            consentAccepted: document.getElementById('consentAccepted').checked,
+            sourceChannel: 'aliadosoft.com/automatizar'
+          };
+          const res = await fetch(API_BASE + '/api/v1/public/commercial/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (!res.ok) throw new Error(json?.error?.message || 'Error HTTP ' + res.status);
+          const { order, services, providers } = json.data;
+          const scopeLabel = (SCOPE_COPY[order.planCode] && SCOPE_COPY[order.planCode].title) || 'Solución a medida';
+
+          resultCard.classList.remove('hidden');
+          resultTitle.textContent = `Solicitud ${order.orderCode} recibida`;
+          resultBody.innerHTML = `
+            <div class="banner ok">
+              <strong>${order.businessName}</strong> (${order.verticalName}) quedó preparado con <strong>${services.length} servicios</strong> y <strong>${providers.length} especialista(s)</strong> para que pruebes cómo operará tu negocio.
+              ${json.data.deduplicated ? ' (Reutilizamos tu solicitud anterior sin duplicar registros).' : ''}
+            </div>
+            <p class="meta-note" style="margin:6px 0;">
+              <strong>Alcance elegido:</strong> ${scopeLabel}<br>
+              <strong>Propuesta comercial:</strong> Nuestro equipo revisará tu negocio y te enviará la cotización personalizada por WhatsApp o correo sin compromiso.
+            </p>
+            <div style="margin-top:10px;">
+              <strong style="font-size:0.84rem;">Vista previa de tu agenda para clientes:</strong>
+              <a class="link-box" href="${order.onboarding.publicBookingUrl}" target="_blank" rel="noopener noreferrer">${order.onboarding.publicBookingUrl}</a>
+            </div>
+            <div style="margin-top:10px;">
+              <strong style="font-size:0.84rem;">Tu portal privado de administración:</strong>
+              <a class="link-box" href="${order.onboarding.accountSetupUrl || order.onboarding.privateAdminUrl}" target="_blank" rel="noopener noreferrer">${order.onboarding.accountSetupUrl || order.onboarding.privateAdminUrl}</a>
+            </div>
+            <div class="banner info" style="margin-top:12px;margin-bottom:0;">
+              <strong>Siguiente paso — Activación de tu WhatsApp:</strong> Nuestro equipo coordinará contigo la vinculación segura de tu número de WhatsApp (sin que tengas que configurar nada técnico) y realizará pruebas reales antes de activar tu servicio.
+            </div>
+          `;
+          resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (err) {
+          resultCard.classList.remove('hidden');
+          resultTitle.textContent = 'Revisa los datos';
+          resultBody.innerHTML = `<div class="banner err">${err.message}</div>`;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Solicitar mi automatización';
+        }
+      });
+
+      loadCatalog();
+    })();
+  </script>
+</body>
+</html>

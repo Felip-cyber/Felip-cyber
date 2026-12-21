@@ -3,13 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Z00YXQ9EJ"></script>
+  <!-- Google tag (gtag.js) — Consent-gated (loads only after explicit 'all' acceptance) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-9Z00YXQ9EJ');
+    window.__aliadoGaLoaded = false;
+    window.__aliadoLoadAnalytics = function () {
+      if (window.__aliadoGaLoaded) return;
+      window.__aliadoGaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-9Z00YXQ9EJ';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-9Z00YXQ9EJ');
+    };
+    try {
+      var savedCookiePref = localStorage.getItem('aliadosoft_cookie_consent_v1');
+      if (savedCookiePref) {
+        document.documentElement.classList.add('cookie-consent-saved');
+      }
+      if (savedCookiePref === 'all') {
+        window.__aliadoLoadAnalytics();
+      }
+    } catch (_e) {}
   </script>
   <title id="page-title">Aliado Soft | Automatización Empresarial, IA y Software</title>
   
@@ -212,10 +229,12 @@
   }
   </script>
   
-  <!-- TIPOGRAFÍAS CORPORATIVAS LIMPIAS: POPPINS + PLUS JAKARTA SANS -->
+  <!-- TIPOGRAFÍAS CORPORATIVAS LIMPIAS: POPPINS + PLUS JAKARTA SANS (NO BLOQUEANTE) -->
+  <link rel="preload" as="image" href="assets/hero_original_tech.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   
   <!-- FONT AWESOME ICONS (CARGA NO BLOQUEANTE PARA SAFARI / IPHONE) -->
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -2327,18 +2346,45 @@
       padding: 18px;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
       z-index: 1500;
-      display: none;
-    }
-
-    .cookie-banner.active {
       display: block;
     }
 
-    @media (max-width: 640px) {
+    html.cookie-consent-saved .cookie-banner,
+    .cookie-banner.dismissed {
+      display: none !important;
+    }
+
+    body.has-cookie-banner {
+      padding-bottom: 132px;
+    }
+
+    @media (max-width: 1080px) {
       .cookie-banner {
-        bottom: 92px;
-        left: 16px;
-        width: calc(100vw - 32px);
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        width: min(720px, calc(100% - 24px));
+        margin: 76px auto 0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        z-index: 20;
+      }
+      .cookie-banner:not(.dismissed) + .hero-header {
+        padding-top: 20px !important;
+      }
+      .cookie-banner > div:first-child {
+        font-size: 0.78rem !important;
+        line-height: 1.4 !important;
+      }
+      .cookie-banner-actions {
+        margin-top: 8px;
+        gap: 8px;
+      }
+      .cookie-btn-primary, .cookie-btn-secondary {
+        padding: 7px 12px;
+        font-size: 0.78rem;
       }
     }
 
@@ -3716,6 +3762,19 @@
   <!-- ELEMENTO SEMÁNTICO PRINCIPAL (WCAG 2.2 AA) -->
   <main id="main-content" tabindex="-1">
 
+    <!-- BANNER DE PREFERENCIAS DE COOKIES (IN-FLOW EN MÓVIL/TABLET PARA CERO SOLAPAMIENTO) -->
+    <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Preferencias de cookies y almacenamiento">
+      <div style="font-size: 0.84rem; line-height: 1.5; color: #e2e8f0;">
+        <strong style="color: #ffffff; display: block; margin-bottom: 4px;">Cookies y Transparencia</strong>
+        Usamos almacenamiento técnico esencial y analítica agregada sin cookies invasivas (Cloudflare Web Analytics). No usamos cookies publicitarias ni vendemos tus datos.
+        <button type="button" onclick="openLegalModal('cookies')" style="background:none;border:none;color:#fb923c;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit;font-weight:600;">Ver Política de Cookies</button>.
+      </div>
+      <div class="cookie-banner-actions">
+        <button type="button" class="cookie-btn-primary" onclick="saveCookiePreference('all')">Aceptar todas</button>
+        <button type="button" class="cookie-btn-secondary" onclick="saveCookiePreference('essential')">Solo esenciales</button>
+      </div>
+    </aside>
+
     <!-- ========================================================================
          HERO SECTION (POSICIONAMIENTO ORIENTADO A RESULTADOS EMPRESARIALES)
          ======================================================================== -->
@@ -3753,7 +3812,7 @@
           <div class="hero-visual-col">
             <div class="hero-visual-card">
               <div class="hero-img-stage">
-                <video src="assets/videos/hero_aliadosoft_live.mp4" poster="assets/hero_original_tech.jpg" class="hero-main-img" autoplay muted loop playsinline preload="auto" aria-label="Aliado Soft: Soluciones digitales, automatización e inteligencia artificial para empresas"></video>
+                <video id="hero-live-video" src="assets/videos/hero_aliadosoft_live.mp4" poster="assets/hero_original_tech.jpg" class="hero-main-img" muted loop playsinline preload="none" aria-label="Aliado Soft: Soluciones digitales, automatización e inteligencia artificial para empresas"></video>
               </div>
             </div>
           </div>
@@ -3811,7 +3870,7 @@
 
         <!-- Prioridad 01: Clínicas Veterinarias -->
         <a href="https://aliadosoft-commerce-factory.pages.dev/demos/veterinaria/" target="_blank" rel="noopener noreferrer" class="exp-hero-card">
-          <video src="assets/videos/demos/demo_veterinaria.mp4" poster="assets/demos-editorial/vet.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Huella Viva — Video demo real para clínicas veterinarias"></video>
+          <video src="assets/videos/demos/demo_veterinaria.mp4" data-poster="assets/demos-editorial/vet.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Huella Viva — Video demo real para clínicas veterinarias"></video>
           <div class="exp-scrim-left"></div>
           <div class="exp-hero-content">
             <span class="exp-badge-live"><span class="exp-dot"></span> Prioridad 01 · Clínicas Veterinarias</span>
@@ -3826,7 +3885,7 @@
         <div class="exp-grid-3">
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/taller-automotriz/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_taller.mp4" poster="assets/demos-editorial/taller.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="AutoPro — Video demo real para talleres automotrices"></video>
+              <video src="assets/videos/demos/demo_taller.mp4" data-poster="assets/demos-editorial/taller.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="AutoPro — Video demo real para talleres automotrices"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Automotriz</span>
               <div class="exp-wordmark">AUTOPRO<span style="color:#f97316;">.</span></div>
@@ -3837,7 +3896,7 @@
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/odontologia/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_odontologia.mp4" poster="assets/demos-editorial/odontologia.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Aura Dental — Video demo real para clínicas odontológicas"></video>
+              <video src="assets/videos/demos/demo_odontologia.mp4" data-poster="assets/demos-editorial/odontologia.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Aura Dental — Video demo real para clínicas odontológicas"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Odontología &amp; Clínicas</span>
               <div class="exp-wordmark">AURA DENTAL</div>
@@ -3848,7 +3907,7 @@
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/barberia/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_barberia.mp4" poster="assets/demos-editorial/barberia.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Navaja y Roble — Video demo real para barberías"></video>
+              <video src="assets/videos/demos/demo_barberia.mp4" data-poster="assets/demos-editorial/barberia.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Navaja y Roble — Video demo real para barberías"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Barbería &amp; Estética</span>
               <div class="exp-wordmark">NAVAJA &amp; ROBLE</div>
@@ -3862,7 +3921,7 @@
         <div class="exp-grid-3">
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/restaurante/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_restaurante.mp4" poster="assets/demos-editorial/restaurante.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Brasa y Origen — Video demo real para restaurantes"></video>
+              <video src="assets/videos/demos/demo_restaurante.mp4" data-poster="assets/demos-editorial/restaurante.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Brasa y Origen — Video demo real para restaurantes"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Restaurantes &amp; Gastronomía</span>
               <div class="exp-wordmark">BRASA &amp; ORIGEN</div>
@@ -3873,7 +3932,7 @@
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/inmobiliaria/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_inmobiliaria.mp4" poster="assets/demos-editorial/inmobiliaria.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Altura Living — Video demo real para inmobiliarias y constructoras"></video>
+              <video src="assets/videos/demos/demo_inmobiliaria.mp4" data-poster="assets/demos-editorial/inmobiliaria.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Altura Living — Video demo real para inmobiliarias y constructoras"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Inmobiliaria &amp; Proyectos</span>
               <div class="exp-wordmark">ALTURA LIVING</div>
@@ -3884,7 +3943,7 @@
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/concesionario/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_concesionario.mp4" poster="assets/demos-editorial/concesionario.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Apex Motors — Video demo real para concesionarios"></video>
+              <video src="assets/videos/demos/demo_concesionario.mp4" data-poster="assets/demos-editorial/concesionario.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Apex Motors — Video demo real para concesionarios"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Concesionario</span>
               <div class="exp-wordmark">APEX MOTORS</div>
@@ -3898,7 +3957,7 @@
         <div class="exp-grid-3">
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/firma-profesional/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_firma_profesional.mp4" poster="assets/demos-editorial/firma_profesional.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Vértice Legal — Video demo real para firmas de abogados y consultores"></video>
+              <video src="assets/videos/demos/demo_firma_profesional.mp4" data-poster="assets/demos-editorial/firma_profesional.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Vértice Legal — Video demo real para firmas de abogados y consultores"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Abogados &amp; Consultores</span>
               <div class="exp-wordmark">VÉRTICE LEGAL</div>
@@ -3909,7 +3968,7 @@
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/ferreteria/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_ferreteria.mp4" poster="assets/demos-editorial/ferreteria.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Ferretería El Yunque Pro — Video demo real para ferreterías y suministros"></video>
+              <video src="assets/videos/demos/demo_ferreteria.mp4" data-poster="assets/demos-editorial/ferreteria.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Ferretería El Yunque Pro — Video demo real para ferreterías y suministros"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Ferretería &amp; Suministros</span>
               <div class="exp-wordmark">EL YUNQUE<span style="color:#f97316;">.</span></div>
@@ -3920,7 +3979,7 @@
 
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/lavadero/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_lavadero.mp4" poster="assets/demos-editorial/lavadero.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="HydroDetail Studio — Video demo real para lavaderos y detailing"></video>
+              <video src="assets/videos/demos/demo_lavadero.mp4" data-poster="assets/demos-editorial/lavadero.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="HydroDetail Studio — Video demo real para lavaderos y detailing"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Lavadero &amp; Detailing</span>
               <div class="exp-wordmark">HYDRODETAIL</div>
@@ -3934,7 +3993,7 @@
         <div class="exp-grid-2">
           <a href="https://aliadosoft-commerce-factory.pages.dev/demos/alquiler-maquinaria/" target="_blank" rel="noopener noreferrer" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_alquiler_maquinaria.mp4" poster="assets/demos-editorial/alquiler_maquinaria.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Titán Rental — Video demo real para alquiler de maquinaria y obras"></video>
+              <video src="assets/videos/demos/demo_alquiler_maquinaria.mp4" data-poster="assets/demos-editorial/alquiler_maquinaria.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Titán Rental — Video demo real para alquiler de maquinaria y obras"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Alquiler de Maquinaria &amp; Obras</span>
               <div class="exp-wordmark">TITÁN RENTAL<span style="color:#f97316;">.</span></div>
@@ -3945,7 +4004,7 @@
 
           <a href="/cotizamudanzas/" class="exp-card">
             <div class="exp-card-media">
-              <video src="assets/videos/demos/demo_mudanzas.mp4" poster="assets/demos-editorial/mudanzas.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="CotizaMudanzas — Video demo real para empresas de mudanzas y logística"></video>
+              <video src="assets/videos/demos/demo_mudanzas.mp4" data-poster="assets/demos-editorial/mudanzas.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="CotizaMudanzas — Video demo real para empresas de mudanzas y logística"></video>
               <div class="exp-scrim-bottom"></div>
               <span class="exp-tag-sector">Mudanzas &amp; Logística IA</span>
               <div class="exp-wordmark">COTIZAMUDANZAS</div>
@@ -4045,8 +4104,8 @@
 
               <div class="form-group-grid">
                 <div class="form-field">
-                  <label class="form-label" for="form-email">Correo electrónico *</label>
-                  <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
+                  <label class="form-label" for="form-email">Correo electrónico <span style="font-weight:400;color:#64748b;">(opcional)</span></label>
+                  <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120">
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="form-company">Empresa <span style="font-weight:400;color:#64748b;">(opcional)</span></label>
@@ -4265,19 +4324,6 @@
       <div id="legal-modal-body" class="legal-doc-body"></div>
     </div>
   </div>
-
-  <!-- BANNER DE PREFERENCIAS DE COOKIES -->
-  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Preferencias de cookies y almacenamiento">
-    <div style="font-size: 0.84rem; line-height: 1.5; color: #e2e8f0;">
-      <strong style="color: #ffffff; display: block; margin-bottom: 4px;">Cookies y Transparencia</strong>
-      Usamos almacenamiento técnico esencial y analítica agregada sin cookies invasivas (Cloudflare Web Analytics). No usamos cookies publicitarias ni vendemos tus datos.
-      <button type="button" onclick="openLegalModal('cookies')" style="background:none;border:none;color:#fb923c;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit;font-weight:600;">Ver Política de Cookies</button>.
-    </div>
-    <div class="cookie-banner-actions">
-      <button type="button" class="cookie-btn-primary" onclick="saveCookiePreference('all')">Aceptar todas</button>
-      <button type="button" class="cookie-btn-secondary" onclick="saveCookiePreference('essential')">Solo esenciales</button>
-    </div>
-  </aside>
 
   <!-- ========================================================================
        CENTRALIZED BRAND CONFIGURATION & INTERACTIVE CONTROLLERS
@@ -4824,23 +4870,43 @@
       if (e.target.id === 'legal-modal') closeLegalModalDirect();
     }
 
+    let lastModalFocusEl = null;
     function closeLegalModalDirect() {
       const modal = document.getElementById('legal-modal');
       if (modal) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
+        if (lastModalFocusEl && typeof lastModalFocusEl.focus === 'function') {
+          lastModalFocusEl.focus();
+          lastModalFocusEl = null;
+        }
       }
     }
 
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('legal-modal');
+        if (modal && modal.classList.contains('active')) closeLegalModalDirect();
+      }
+    });
+
     function showCookieBanner() {
+      document.documentElement.classList.remove('cookie-consent-saved');
       const banner = document.getElementById('cookie-banner');
-      if (banner) banner.classList.add('active');
+      if (banner) {
+        banner.classList.remove('dismissed');
+        banner.classList.add('active');
+      }
     }
 
     function saveCookiePreference(level) {
       try {
         localStorage.setItem(COOKIE_PREF_STORAGE_KEY, level);
       } catch (_e) {}
+      document.documentElement.classList.add('cookie-consent-saved');
+      if (level === 'all' && typeof window.__aliadoLoadAnalytics === 'function') {
+        window.__aliadoLoadAnalytics();
+      }
       recordConsentAcceptance({
         channel: 'banner_cookies',
         termsAccepted: true,
@@ -4848,8 +4914,26 @@
         cookiePreference: level,
       });
       const banner = document.getElementById('cookie-banner');
-      if (banner) banner.classList.remove('active');
+      if (banner) {
+        banner.classList.remove('active');
+        banner.classList.add('dismissed');
+      }
     }
+
+    window.addEventListener('load', function () {
+      const hv = document.getElementById('hero-live-video');
+      if (!hv) return;
+      let started = false;
+      function startHeroVideo() {
+        if (started) return;
+        started = true;
+        hv.play().catch(function () {});
+      }
+      ['pointerdown', 'scroll', 'keydown'].forEach(function (evt) {
+        window.addEventListener(evt, startHeroVideo, { once: true, passive: true });
+      });
+      setTimeout(startHeroVideo, 3500);
+    });
 
     (function initCookieBanner() {
       try {
@@ -4957,7 +5041,7 @@
       }
 
       const emailEl = document.getElementById('form-email');
-      if (emailEl && (!emailEl.value.trim() || !emailEl.checkValidity())) {
+      if (emailEl && emailEl.value.trim() !== '' && !emailEl.checkValidity()) {
         emailEl.setAttribute('aria-invalid', 'true');
         showFormNotice('Por favor ingresa un correo electrónico válido para enviarte tu diagnóstico.', true);
         emailEl.focus();
@@ -5017,7 +5101,8 @@
       }
     }
 
-    const FLOW_STUDIO_WEBHOOK_URL = window.__ALIADO_WEBHOOK_URL__ || 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead';
+    const IS_LOCAL_DEV = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+    const FLOW_STUDIO_WEBHOOK_URL = window.__ALIADO_WEBHOOK_URL__ || (IS_LOCAL_DEV ? 'http://127.0.0.1:4106/hooks/aliado-soft/web_lead' : 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead');
     const COMMERCE_FACTORY_BASE_URL = 'https://aliadosoft-commerce-factory.pages.dev';
     let isSubmittingLead = false;
 
@@ -5607,6 +5692,7 @@
           entries.forEach(function (entry) {
             var v = entry.target;
             if (entry.isIntersecting) {
+              if (v.dataset && v.dataset.poster && !v.poster) v.poster = v.dataset.poster;
               if (v.preload === 'none') v.preload = 'metadata';
               var p = v.play();
               if (p && typeof p.catch === 'function') p.catch(function () {});

@@ -197,7 +197,9 @@
     if (el.closest('#contacto')) return 'contact_section';
     if (el.closest('#planes-automatizacion')) return 'pricing_plans';
     if (el.closest('#proyectos')) return 'portfolio_demos';
-    if (el.closest('#hero, .hero, .sp-hero')) return 'hero';
+    if (el.closest('#automatizaciones-n8n')) return 'n8n_showcase';
+    if (el.closest('#demos-industria')) return 'demos_industria';
+    if (el.closest('#hero, .hero, .hero-header, .sp-hero')) return 'hero';
     return 'body';
   }
 
@@ -256,11 +258,27 @@
           );
         }
 
+        var videoAsset = target.getAttribute('data-video');
+        if (videoAsset) {
+          trackEvent(
+            'n8n_reel_open',
+            { event_category: 'INTENT_CLICK', cta_location: loc, demo_asset: cleanValue(videoAsset, 80), cta_label: label },
+            'reel:' + cleanValue(videoAsset, 60)
+          );
+        }
+
+        var tabFilter = target.getAttribute('data-filter');
+        if (tabFilter) {
+          trackEvent('n8n_tab_select', { cta_location: loc, filter_tab: cleanValue(tabFilter, 30) });
+        }
+
         if (
           target.classList.contains('btn-primary') ||
           target.classList.contains('btn-cta') ||
           target.classList.contains('btn-whatsapp-hero') ||
           target.classList.contains('sp-btn-primary') ||
+          target.classList.contains('btn-darx-primary') ||
+          target.classList.contains('auto-cta-primary') ||
           href === '#contacto' ||
           href === '#planes-automatizacion'
         ) {

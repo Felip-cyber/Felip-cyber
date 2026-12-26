@@ -331,10 +331,10 @@
 
   <script>
     (function () {
-      const API_BASE =
-        window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
-          ? 'http://127.0.0.1:4100'
-          : 'https://flow.aliadosoft.com';
+      const N8N_WEBHOOK_URL =
+        window.__ALIADO_WEBHOOK_URL__ || 'https://n8n.aliadosoft.com/webhook/aliadosoft-web-lead';
+      const WHATSAPP_NUMBER = '573203619606';
+      const OFFICIAL_EMAIL = 'contacto@aliadosoft.com';
 
       const statusEl = document.getElementById('api-status');
       const verticalSelect = document.getElementById('verticalSlug');
@@ -347,6 +347,30 @@
       const resultBody = document.getElementById('result-body');
 
       let selectedPlan = 'STARTER';
+
+      const CATALOG = {
+        verticals: [
+          { slug: 'barberia', name: 'Salón de Belleza / Barbería' },
+          { slug: 'veterinaria', name: 'Veterinaria' },
+          { slug: 'odontologia', name: 'Consultorio / Odontología' },
+          { slug: 'estetica', name: 'Centro de Estética' },
+          { slug: 'taller-automotriz', name: 'Taller Automotriz / Bicicletas' },
+          { slug: 'lavadero', name: 'Lavadero / Detailing Automotor' },
+          { slug: 'concesionario', name: 'Concesionario de Vehículos' },
+          { slug: 'restaurante', name: 'Restaurante / Gastronomía' },
+          { slug: 'ferreteria', name: 'Ferretería / Suministros' },
+          { slug: 'comercio', name: 'Comercio / Tienda / POS' },
+          { slug: 'inmobiliaria', name: 'Inmobiliaria / Constructora' },
+          { slug: 'firma-profesional', name: 'Servicios Profesionales / Abogados' },
+          { slug: 'agencia-marketing', name: 'Agencia de Marketing / Marca Blanca' },
+          { slug: 'alquiler-maquinaria', name: 'Alquiler de Equipos / Construcción' },
+          { slug: 'mudanzas', name: 'Logística / Mudanzas' }
+        ],
+        plans: [
+          { code: 'STARTER', name: 'Atención y Agenda Esencial' },
+          { code: 'PROFESSIONAL', name: 'Operación Multisede / Crecimiento' }
+        ]
+      };
 
       const SCOPE_COPY = {
         STARTER: {
@@ -369,6 +393,22 @@
         }
       };
 
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (ch) => (
+          { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+        ));
+      }
+
+      async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       goalsContainer.querySelectorAll('input[name="goal"]').forEach((cb) => {
         cb.addEventListener('change', (e) => {
           const card = e.target.closest('.choice-card');
@@ -376,117 +416,153 @@
         });
       });
 
-      async function loadCatalog() {
-        try {
-          const res = await fetch(API_BASE + '/api/v1/public/commercial/catalog');
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const json = await res.json();
-          const catalog = json.data;
+      function renderCatalog(catalog) {
+        verticalSelect.innerHTML = catalog.verticals
+          .map((v) => `<option value="${escapeHtml(v.slug)}" ${v.slug === 'barberia' ? 'selected' : ''}>${escapeHtml(v.name)}</option>`)
+          .join('');
 
-          verticalSelect.innerHTML = catalog.verticals
-            .map((v) => `<option value="${v.slug}" ${v.slug === 'barberia' ? 'selected' : ''}>${v.name}</option>`)
-            .join('');
+        plansContainer.innerHTML = catalog.plans
+          .map((p) => {
+            const copy = SCOPE_COPY[p.code] || { title: p.name, desc: p.tagline || '', items: [] };
+            return `
+            <label class="choice-card ${p.code === selectedPlan ? 'selected' : ''}" data-plan="${escapeHtml(p.code)}">
+              <input type="radio" name="planCode" value="${escapeHtml(p.code)}" ${p.code === selectedPlan ? 'checked' : ''}>
+              <div>
+                <div class="solution-title">${escapeHtml(copy.title)}</div>
+                <div class="meta-note">${escapeHtml(copy.desc)}</div>
+                <ul class="feature-list">
+                  ${copy.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+                </ul>
+              </div>
+            </label>`;
+          })
+          .join('');
 
-          plansContainer.innerHTML = catalog.plans
-            .map((p) => {
-              const copy = SCOPE_COPY[p.code] || { title: p.name, desc: p.tagline, items: [] };
-              return `
-              <label class="choice-card ${p.code === selectedPlan ? 'selected' : ''}" data-plan="${p.code}">
-                <input type="radio" name="planCode" value="${p.code}" ${p.code === selectedPlan ? 'checked' : ''}>
-                <div>
-                  <div class="solution-title">${copy.title}</div>
-                  <div class="meta-note">${copy.desc}</div>
-                  <ul class="feature-list">
-                    ${copy.items.map((item) => `<li>${item}</li>`).join('')}
-                  </ul>
-                </div>
-              </label>`;
-            })
-            .join('');
-
-          plansContainer.querySelectorAll('input[name="planCode"]').forEach((el) => {
-            el.addEventListener('change', (e) => {
-              selectedPlan = e.target.value;
-              plansContainer.querySelectorAll('.choice-card').forEach((c) => {
-                c.classList.toggle('selected', c.dataset.plan === selectedPlan);
-              });
+        plansContainer.querySelectorAll('input[name="planCode"]').forEach((el) => {
+          el.addEventListener('change', (e) => {
+            selectedPlan = e.target.value;
+            plansContainer.querySelectorAll('.choice-card').forEach((c) => {
+              c.classList.toggle('selected', c.dataset.plan === selectedPlan);
             });
           });
+        });
 
-          statusEl.className = 'banner ok';
-          statusEl.textContent = 'Listo para recibir tu solicitud · Sin compromiso y sin cobro al enviar.';
-        } catch (err) {
-          statusEl.className = 'banner err';
-          statusEl.textContent = 'No se pudo conectar con el servicio en este momento (' + err.message + ').';
-        }
+        statusEl.className = 'banner ok';
+        statusEl.textContent = 'Listo para recibir tu solicitud · Sin compromiso y sin cobro al enviar.';
       }
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Preparando tu solución…';
+        submitBtn.textContent = 'Enviando tu solicitud…';
+
+        const verticalOpt = verticalSelect.options[verticalSelect.selectedIndex];
+        const sectorLabel = verticalOpt ? verticalOpt.textContent.trim() : verticalSelect.value;
+        const selectedGoals = Array.from(goalsContainer.querySelectorAll('input[name="goal"]:checked'))
+          .map((cb) => cb.value);
+        const billingMode = document.getElementById('whatsappNumberMode').value === 'MANAGED'
+          ? 'Necesita línea nueva'
+          : 'Conserva su WhatsApp actual';
+        const scopeLabel = (SCOPE_COPY[selectedPlan] && SCOPE_COPY[selectedPlan].title) || selectedPlan;
+
+        const businessName = document.getElementById('businessName').value.trim();
+        const city = document.getElementById('city').value.trim() || 'Bogotá';
+        const address = document.getElementById('address').value.trim();
+        const ownerName = document.getElementById('ownerName').value.trim();
+        const ownerPhone = document.getElementById('ownerPhone').value.trim();
+        const ownerEmail = document.getElementById('ownerEmail').value.trim();
+        const weeklyStartTime = document.getElementById('weeklyStartTime').value;
+        const weeklyEndTime = document.getElementById('weeklyEndTime').value;
+        const consentAccepted = document.getElementById('consentAccepted').checked;
+
+        const summaryLines = [
+          `Alcance: ${scopeLabel}`,
+          `Ciudad: ${city}${address ? ' · ' + address : ''}`,
+          `Horario L-S: ${weeklyStartTime} - ${weeklyEndTime}`,
+          `WhatsApp: ${billingMode}`,
+          selectedGoals.length ? `Prioridades: ${selectedGoals.join(', ')}` : '',
+          `Ley 1581: ${consentAccepted ? 'Aceptado' : 'Pendiente'}`
+        ].filter(Boolean);
+
+        const waText =
+          `*SOLICITUD DE AUTOMATIZACIÓN - ALIADO SOFT*\n\n` +
+          `- Nombre: ${ownerName}\n` +
+          `- Negocio: ${businessName} (${sectorLabel})\n` +
+          `- WhatsApp: ${ownerPhone}\n` +
+          `- Correo: ${ownerEmail}\n` +
+          summaryLines.map((l) => `- ${l}`).join('\n') +
+          `\n\nEnviado desde aliadosoft.com/automatizar/`;
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+        const mailSubject = `Automatización para ${businessName} (${sectorLabel})`;
+        const mailtoUrl = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(waText.replace(/\*/g, ''))}`;
+
+        const payload = {
+          nombre: ownerName,
+          email: ownerEmail,
+          telefono: ownerPhone,
+          empresa: businessName,
+          sector: sectorLabel,
+          mensaje: summaryLines.join(' | '),
+          origen: 'aliadosoft.com/automatizar',
+          verticalSlug: verticalSelect.value,
+          planCode: selectedPlan,
+          billingMode: document.getElementById('whatsappNumberMode').value,
+          city,
+          address: address || undefined,
+          weeklyStartTime,
+          weeklyEndTime,
+          goals: selectedGoals,
+          consentAccepted
+        };
+
         try {
-          const billingMode = document.getElementById('whatsappNumberMode').value === 'MANAGED' ? 'MANAGED' : 'BYOA';
-          const payload = {
-            verticalSlug: verticalSelect.value,
-            planCode: selectedPlan,
-            billingMode,
-            businessName: document.getElementById('businessName').value.trim(),
-            city: document.getElementById('city').value.trim() || 'Bogotá',
-            address: document.getElementById('address').value.trim() || undefined,
-            ownerName: document.getElementById('ownerName').value.trim(),
-            ownerPhone: document.getElementById('ownerPhone').value.trim(),
-            ownerEmail: document.getElementById('ownerEmail').value.trim(),
-            weeklyStartTime: document.getElementById('weeklyStartTime').value,
-            weeklyEndTime: document.getElementById('weeklyEndTime').value,
-            consentAccepted: document.getElementById('consentAccepted').checked,
-            sourceChannel: 'aliadosoft.com/automatizar'
-          };
-          const res = await fetch(API_BASE + '/api/v1/public/commercial/orders', {
+          const res = await fetchWithTimeout(N8N_WEBHOOK_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
-          });
-          const json = await res.json();
-          if (!res.ok) throw new Error(json?.error?.message || 'Error HTTP ' + res.status);
-          const { order, services, providers } = json.data;
-          const scopeLabel = (SCOPE_COPY[order.planCode] && SCOPE_COPY[order.planCode].title) || 'Solución a medida';
+          }, 6000);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
 
           resultCard.classList.remove('hidden');
-          resultTitle.textContent = `Solicitud ${order.orderCode} recibida`;
+          resultTitle.textContent = '¡Solicitud registrada con éxito!';
           resultBody.innerHTML = `
             <div class="banner ok">
-              <strong>${order.businessName}</strong> (${order.verticalName}) quedó preparado con <strong>${services.length} servicios</strong> y <strong>${providers.length} especialista(s)</strong> para que pruebes cómo operará tu negocio.
-              ${json.data.deduplicated ? ' (Reutilizamos tu solicitud anterior sin duplicar registros).' : ''}
+              Recibimos los datos de <strong>${escapeHtml(businessName)}</strong> (${escapeHtml(sectorLabel)}). Nuestro equipo revisará tu solicitud y te contactará pronto sin compromiso.
             </div>
             <p class="meta-note" style="margin:6px 0;">
-              <strong>Alcance elegido:</strong> ${scopeLabel}<br>
-              <strong>Propuesta comercial:</strong> Nuestro equipo revisará tu negocio y te enviará la cotización personalizada por WhatsApp o correo sin compromiso.
+              <strong>Alcance elegido:</strong> ${escapeHtml(scopeLabel)}<br>
+              <strong>Contacto:</strong> ${escapeHtml(ownerPhone)} · ${escapeHtml(ownerEmail)}
             </p>
-            <div style="margin-top:10px;">
-              <strong style="font-size:0.84rem;">Vista previa de tu agenda para clientes:</strong>
-              <a class="link-box" href="${order.onboarding.publicBookingUrl}" target="_blank" rel="noopener noreferrer">${order.onboarding.publicBookingUrl}</a>
-            </div>
-            <div style="margin-top:10px;">
-              <strong style="font-size:0.84rem;">Tu portal privado de administración:</strong>
-              <a class="link-box" href="${order.onboarding.accountSetupUrl || order.onboarding.privateAdminUrl}" target="_blank" rel="noopener noreferrer">${order.onboarding.accountSetupUrl || order.onboarding.privateAdminUrl}</a>
-            </div>
-            <div class="banner info" style="margin-top:12px;margin-bottom:0;">
-              <strong>Siguiente paso — Activación de tu WhatsApp:</strong> Nuestro equipo coordinará contigo la vinculación segura de tu número de WhatsApp (sin que tengas que configurar nada técnico) y realizará pruebas reales antes de activar tu servicio.
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+              <a class="link-box" href="${waUrl}" target="_blank" rel="noopener noreferrer" style="background:#15803d;color:#fff;text-align:center;">Continuar por WhatsApp (+57 320 361 9606) ↗</a>
+              <a class="link-box" href="${mailtoUrl}" style="text-align:center;">Enviar copia por correo</a>
             </div>
           `;
-          resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } catch (err) {
+          form.reset();
+        } catch (_err) {
           resultCard.classList.remove('hidden');
-          resultTitle.textContent = 'Revisa los datos';
-          resultBody.innerHTML = `<div class="banner err">${err.message}</div>`;
+          resultTitle.textContent = 'Tu resumen está listo para enviar';
+          resultBody.innerHTML = `
+            <div class="banner info">
+              No te preocupes: preparamos tu solicitud completa para que la envíes al instante por WhatsApp o correo y te atendamos de inmediato.
+            </div>
+            <p class="meta-note" style="margin:6px 0;">
+              <strong>${escapeHtml(businessName)}</strong> (${escapeHtml(sectorLabel)}) · ${escapeHtml(scopeLabel)}
+            </p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+              <a class="link-box" href="${waUrl}" target="_blank" rel="noopener noreferrer" style="background:#15803d;color:#fff;text-align:center;">Enviar solicitud por WhatsApp ↗</a>
+              <a class="link-box" href="${mailtoUrl}" style="text-align:center;">Enviar por correo (${OFFICIAL_EMAIL})</a>
+            </div>
+          `;
         } finally {
+          resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
           submitBtn.disabled = false;
           submitBtn.textContent = 'Solicitar mi automatización';
         }
       });
 
-      loadCatalog();
+      renderCatalog(CATALOG);
     })();
   </script>
 </body>

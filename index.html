@@ -5243,17 +5243,6 @@
 
               <div class="form-group-grid">
                 <div class="form-field">
-                  <label class="form-label" for="form-email">Correo electrónico <span style="font-weight:400;color:#64748b;">(opcional)</span></label>
-                  <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120">
-                </div>
-                <div class="form-field">
-                  <label class="form-label" for="form-company">Empresa <span style="font-weight:400;color:#64748b;">(opcional)</span></label>
-                  <input type="text" id="form-company" name="company" class="form-input" placeholder="Ej: Taller, comercio, servicios..." autocomplete="organization" maxlength="120">
-                </div>
-              </div>
-
-              <div class="form-group-grid">
-                <div class="form-field">
                   <label class="form-label" for="form-sector">Sector de tu negocio *</label>
                   <select id="form-sector" name="sector" class="form-select" required>
                     <option value="Veterinaria">Veterinaria</option>
@@ -5286,25 +5275,41 @@
                 </div>
               </div>
 
-              <div class="form-field">
-                <label class="form-label" for="form-demo-specs">Servicios, profesionales y horarios <span style="font-weight:400;color:#64748b;">(para armar tu demo lista)</span></label>
-                <input type="text" id="form-demo-specs" name="demoSpecs" class="form-input" placeholder="Ej: Consulta 30 min, Vacunas 30 min · 2 especialistas · Lun-Sáb 8am-6pm" maxlength="280">
-              </div>
+              <details class="form-optional-details" style="margin: 10px 0 14px; border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 10px; padding: 12px 14px; background: rgba(15, 23, 42, 0.45);">
+                <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: #e2e8f0;">Personalizar mi demo (opcional)</summary>
+                <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+                  <div class="form-group-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="form-email">Correo electrónico <span style="font-weight:400;color:#94a3b8;">(opcional)</span></label>
+                      <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120">
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="form-company">Empresa <span style="font-weight:400;color:#94a3b8;">(opcional)</span></label>
+                      <input type="text" id="form-company" name="company" class="form-input" placeholder="Ej: Taller, comercio, servicios..." autocomplete="organization" maxlength="120">
+                    </div>
+                  </div>
 
-              <div class="form-field">
-                <span class="form-label" style="margin-bottom:6px;">Canales a integrar en tu demo <span style="font-weight:400;color:#64748b;">(opcional)</span></span>
-                <div class="integrations-checks-row" style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.86rem;">
-                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                    <input type="checkbox" name="desiredIntegration" value="Google Calendar"> Google Calendar
-                  </label>
-                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                    <input type="checkbox" name="desiredIntegration" value="WhatsApp Business"> WhatsApp Business
-                  </label>
-                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-                    <input type="checkbox" name="desiredIntegration" value="Correo / CRM"> Correo / CRM
-                  </label>
+                  <div class="form-field">
+                    <label class="form-label" for="form-demo-specs">Servicios, profesionales y horarios <span style="font-weight:400;color:#94a3b8;">(para armar tu demo lista)</span></label>
+                    <input type="text" id="form-demo-specs" name="demoSpecs" class="form-input" placeholder="Ej: Consulta 30 min, Vacunas 30 min · 2 especialistas · Lun-Sáb 8am-6pm" maxlength="280">
+                  </div>
+
+                  <div class="form-field">
+                    <span class="form-label" style="margin-bottom:6px;">Canales a integrar en tu demo <span style="font-weight:400;color:#94a3b8;">(opcional)</span></span>
+                    <div class="integrations-checks-row" style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.86rem; color:#e2e8f0;">
+                      <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="checkbox" name="desiredIntegration" value="Google Calendar"> Google Calendar
+                      </label>
+                      <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="checkbox" name="desiredIntegration" value="WhatsApp Business"> WhatsApp Business
+                      </label>
+                      <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="checkbox" name="desiredIntegration" value="Correo / CRM"> Correo / CRM
+                      </label>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </details>
 
               <div class="form-field">
                 <label class="form-label" for="form-desc">¿Qué proceso de tu negocio te gustaría mejorar o dejar de hacer manualmente? *</label>
@@ -5385,6 +5390,8 @@
         <a href="/software-para-restaurantes/" class="footer-legal-btn">Software para Restaurantes</a>
         <a href="/software-para-odontologias/" class="footer-legal-btn">Software para Odontologías</a>
         <a href="/aliados-agencias/" class="footer-legal-btn">Alianzas para Agencias B2B</a>
+        <a href="/es/" class="footer-legal-btn">España &amp; Europa (ES-ES)</a>
+        <a href="/en/" class="footer-legal-btn">Europe &amp; US (EN)</a>
       </div>
 
       <div class="footer-legal-links" aria-label="Información legal y privacidad">
@@ -6241,7 +6248,7 @@
     }
 
     const IS_LOCAL_DEV = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
-    const FLOW_STUDIO_WEBHOOK_URL = window.__ALIADO_WEBHOOK_URL__ || (IS_LOCAL_DEV ? 'http://127.0.0.1:4106/hooks/aliado-soft/web_lead' : 'https://flow.aliadosoft.com/hooks/aliado-soft/web_lead');
+    const FLOW_STUDIO_WEBHOOK_URL = window.__ALIADO_WEBHOOK_URL__ || 'https://n8n.aliadosoft.com/webhook/aliadosoft-web-lead';
     const COMMERCE_FACTORY_BASE_URL = 'https://aliadosoft-commerce-factory.pages.dev';
     let isSubmittingLead = false;
 
@@ -6283,7 +6290,7 @@
       return (
         `<div style="margin-top:10px;padding:12px;border-radius:8px;background:#ffffff;border:1px solid #86efac;">` +
           `<div style="font-weight:700;color:#0f172a;margin-bottom:6px;">🚀 ¡Tu demo interactiva ya está lista para revisar y ajustar!</div>` +
-          `<div style="font-size:0.82rem;color:#475569;margin-bottom:10px;">Canales Flow Studio: <strong>${emailBadge}</strong> · <strong>${waBadge}</strong>. Abre tu demo, ajusta servicios, precios o colores y envíanos los cambios desde la misma página para cerrar tu propuesta.</div>` +
+          `<div style="font-size:0.82rem;color:#475569;margin-bottom:10px;">Canales Aliado Soft: <strong>${emailBadge}</strong> · <strong>${waBadge}</strong>. Abre tu demo, ajusta servicios, precios o colores y envíanos los cambios desde la misma página para cerrar tu propuesta.</div>` +
           `<div style="display:flex;flex-wrap:wrap;gap:8px;">` +
             `<a href="${safeDemo}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0f172a;color:#ffffff;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none;">Abrir y Ajustar Mi Demo ↗</a>` +
             (bookingUrl ? `<a href="${bookingUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0369a1;color:#ffffff;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none;">Probar Agenda Móvil ↗</a>` : '') +
@@ -6338,6 +6345,13 @@
           : ''
       ].filter(Boolean).join(' ');
       const payload = {
+        nombre: d.name || '',
+        email: d.email || '',
+        telefono: d.whatsapp || '',
+        empresa: d.company || (d.sector ? `${d.sector} (${d.name || 'Cliente Web'})` : d.name || 'Cliente Web'),
+        sector: d.sector || '',
+        mensaje: enrichedDesc,
+        origen: channel === 'whatsapp' ? 'web_lead_whatsapp' : 'web_lead_email',
         name: d.name || '',
         businessName: d.company || (d.sector ? `${d.sector} (${d.name || 'Cliente Web'})` : d.name || 'Cliente Web'),
         company: d.company || '',
@@ -6366,6 +6380,8 @@
           channelGroup: attr.channel_group || 'direct'
         }
       };
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
       try {
         const res = await fetch(FLOW_STUDIO_WEBHOOK_URL, {
           method: 'POST',
@@ -6374,8 +6390,10 @@
             'X-Idempotency-Key': idempotencyKey
           },
           body: JSON.stringify(payload),
+          signal: controller.signal,
           keepalive: true
         });
+        clearTimeout(timeoutId);
         let data = null;
         try {
           data = await res.json();
@@ -6388,6 +6406,7 @@
         }
         return { ok: finalOk, status: res.status, data };
       } catch (_err) {
+        clearTimeout(timeoutId);
         return { ok: false, status: 0, data: null };
       }
     }
@@ -6442,7 +6461,7 @@
         resetContactForm();
         window.open(waUrl, '_blank', 'noopener,noreferrer');
         showActionFeedback(
-          `<strong>¡Solicitud registrada en Flow Studio! Abriendo WhatsApp directo (+57 320 361 9606)...</strong> ` +
+          `<strong>¡Solicitud registrada en Aliado Soft! Abriendo WhatsApp directo (+57 320 361 9606)...</strong> ` +
           (consent ? `Constancia: <code>${consent.consentId}</code>. ` : '') +
           renderReadyDemoBanner(readyDemoUrl, res.data, waUrl)
         );
@@ -6504,7 +6523,7 @@
           resetContactForm();
           const safeEmail = (d.email || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
           showActionFeedback(
-            `<strong>¡Solicitud enviada con éxito a Flow Studio!</strong> ` +
+            `<strong>¡Solicitud enviada con éxito a Aliado Soft!</strong> ` +
             (consent ? `Constancia: <code>${consent.consentId}</code>. ` : '') +
             (safeEmail
               ? `Enviamos tu enlace también hacia <strong>${safeEmail}</strong>.`

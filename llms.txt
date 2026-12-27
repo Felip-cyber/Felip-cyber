@@ -17,6 +17,7 @@ Aliado Soft diseña, construye e integra soluciones tecnológicas orientadas a r
 ## Líneas del Catálogo Comercial
 
 1. [Desarrollo Web y Presencia Digital](https://aliadosoft.com/desarrollo-web/): Sitios corporativos editoriales, landing pages para campañas, tiendas virtuales, catálogos interactivos y sistemas de reservas.
+2. [Tarjetas Digitales Inteligentes con QR y vCard](https://aliadosoft.com/tarjetas-digitales/): Presentaciones digitales empresariales con código QR descargable (PNG/SVG), contacto vCard y conexión directa a WhatsApp para cualquier negocio.
 2. [Ingeniería de Software a Medida](https://aliadosoft.com/software-a-medida/): Aplicaciones web, plataformas empresariales multi-sede, SaaS, APIs, integraciones y modernización de sistemas.
 3. [Automatización Empresarial](https://aliadosoft.com/automatizacion-empresarial/): Automatización comercial y operativa, WhatsApp 24/7, captura y seguimiento de prospectos, recordatorios y sincronización con Google Calendar y CRM.
 4. [Inteligencia Artificial](https://aliadosoft.com/inteligencia-artificial/): Asistentes empresariales, agentes de clasificación, procesamiento documental y análisis visual aplicado a operaciones reales.

@@ -18,7 +18,8 @@ const COMMERCIAL_PAGES = [
   { file: 'software-a-medida/index.html', canonical: 'https://aliadosoft.com/software-a-medida/' },
   { file: 'cotizamudanzas/index.html', canonical: 'https://aliadosoft.com/cotizamudanzas/' },
   { file: 'aliados-agencias/index.html', canonical: 'https://aliadosoft.com/aliados-agencias/' },
-  { file: 'tarjeta/index.html', canonical: 'https://aliadosoft.com/tarjeta/' }
+  { file: 'tarjeta/index.html', canonical: 'https://aliadosoft.com/tarjeta/' },
+  { file: 'tarjetas-digitales/index.html', canonical: 'https://aliadosoft.com/tarjetas-digitales/' }
 ];
 
 const TWELVE_DEMO_LINKS = [

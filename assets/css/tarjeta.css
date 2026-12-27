@@ -537,3 +537,215 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   MULTI-BUSINESS BUILDER & CTA (/tarjetas-digitales/ & /tarjeta/)
+   ========================================================================== */
+.tj-offer-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tj-offer-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.tj-offer-banner p {
+  color: #cbd5e1;
+  font-size: 0.94rem;
+  max-width: 58ch;
+}
+
+.td-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.td-preset-btn {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: #ffffff;
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.td-preset-btn:hover {
+  border-color: var(--orange-primary);
+  color: var(--orange-deep);
+}
+
+.td-preset-btn.active {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.td-builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.td-form-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.td-field label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 5px;
+}
+
+.td-field input[type="text"],
+.td-field input[type="tel"],
+.td-field input[type="url"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.td-field input[type="color"] {
+  width: 56px;
+  height: 38px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border-medium);
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.td-preview-phone {
+  --td-accent: #ea580c;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.1);
+}
+
+.td-preview-banner {
+  padding: 20px 22px;
+  color: #ffffff;
+  background: var(--td-accent);
+}
+
+.td-preview-sector {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.td-preview-banner h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.td-preview-banner p {
+  font-size: 0.86rem;
+  opacity: 0.94;
+  margin-top: 4px;
+}
+
+.td-preview-body {
+  padding: 20px 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.td-preview-services {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.td-preview-services li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  color: var(--text-body);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.td-preview-qr-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.td-preview-qr-box {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 6px;
+  border: 1px solid var(--border-soft);
+}
+
+.td-preview-qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.td-preview-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .td-builder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .td-preview-actions {
+    grid-template-columns: 1fr;
+  }
+}

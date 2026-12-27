@@ -17,7 +17,8 @@ const COMMERCIAL_PAGES = [
   { file: 'sistemas-pos/index.html', canonical: 'https://aliadosoft.com/sistemas-pos/' },
   { file: 'software-a-medida/index.html', canonical: 'https://aliadosoft.com/software-a-medida/' },
   { file: 'cotizamudanzas/index.html', canonical: 'https://aliadosoft.com/cotizamudanzas/' },
-  { file: 'aliados-agencias/index.html', canonical: 'https://aliadosoft.com/aliados-agencias/' }
+  { file: 'aliados-agencias/index.html', canonical: 'https://aliadosoft.com/aliados-agencias/' },
+  { file: 'tarjeta/index.html', canonical: 'https://aliadosoft.com/tarjeta/' }
 ];
 
 const TWELVE_DEMO_LINKS = [
@@ -160,4 +161,22 @@ test('Homepage showcases all 12 industry demos with 12 unique real MP4 files on 
   ]) {
     assert.ok(home.includes(sectorKey), `prefillSectorFromLanding missing sector key ${sectorKey}`);
   }
+});
+
+test('Digital Business Card (/tarjeta/) has QR generator, vCard export, and verified commercial links', async () => {
+  const tarjetaHtml = readFileSync(join(ROOT, 'tarjeta/index.html'), 'utf-8');
+  const tarjetaJs = readFileSync(join(ROOT, 'assets/js/tarjeta.js'), 'utf-8');
+  const qrJs = readFileSync(join(ROOT, 'assets/js/qr-generator.js'), 'utf-8');
+
+  assert.ok(tarjetaHtml.includes('id="tj-qr-container"'), 'Missing QR container in /tarjeta/');
+  assert.ok(tarjetaHtml.includes('id="btn-download-vcard"'), 'Missing vCard button in /tarjeta/');
+  assert.ok(tarjetaHtml.includes('id="btn-qr-png"'), 'Missing PNG download button in /tarjeta/');
+  assert.ok(tarjetaHtml.includes('id="btn-qr-svg"'), 'Missing SVG download button in /tarjeta/');
+  assert.ok(tarjetaJs.includes('BEGIN:VCARD'), 'Missing vCard 3.0 payload');
+  assert.ok(qrJs.includes('AliadoQR'), 'Missing AliadoQR module');
+
+  await import('../assets/js/qr-generator.js');
+  const svg = globalThis.AliadoQR.toSvg('https://aliadosoft.com/tarjeta/', { centerBadge: true });
+  assert.match(svg, /^<svg[^>]+viewBox="/, 'Generated QR must be valid SVG');
+  assert.ok(svg.includes('</svg>'), 'Generated QR SVG must close properly');
 });

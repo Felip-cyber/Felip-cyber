@@ -1,0 +1,539 @@
+/* ==========================================================================
+   ALIADO SOFT — TARJETA DIGITAL INTELIGENTE (/tarjeta/)
+   Editorial White + Deep Slate (#0f172a) + Brand Orange (#ff5500)
+   ========================================================================== */
+
+.tj-hero {
+  padding: 40px 0 36px;
+  background: radial-gradient(circle at 85% 10%, rgba(255, 85, 0, 0.08), transparent 45%),
+              linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tj-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.tj-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--orange-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
+.tj-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange-primary);
+}
+
+.tj-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.tj-brand-emblem {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  background: #ffffff;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
+}
+
+.tj-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.tj-tagline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--orange-deep);
+  margin-top: 4px;
+}
+
+.tj-lead {
+  font-size: 1rem;
+  color: var(--text-body);
+  line-height: 1.65;
+  max-width: 60ch;
+  margin-bottom: 22px;
+}
+
+.tj-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.tj-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tj-btn:focus-visible {
+  outline: 3px solid rgba(255, 85, 0, 0.4);
+  outline-offset: 2px;
+}
+
+.tj-btn-primary {
+  background: var(--orange-primary);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(255, 85, 0, 0.22);
+}
+
+.tj-btn-primary:hover {
+  background: var(--orange-deep);
+}
+
+.tj-btn-wa {
+  background: var(--green-wa);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.2);
+}
+
+.tj-btn-wa:hover {
+  background: var(--green-wa-hover);
+}
+
+.tj-btn-dark {
+  background: var(--bg-dark);
+  color: #ffffff;
+}
+
+.tj-btn-dark:hover {
+  background: #1e293b;
+}
+
+.tj-btn-outline {
+  background: #ffffff;
+  color: var(--text-main);
+  border-color: var(--border-medium);
+}
+
+.tj-btn-outline:hover {
+  border-color: var(--orange-primary);
+  color: var(--orange-deep);
+  background: #fffaf7;
+}
+
+.tj-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.tj-meta-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* QR STUDIO CARD */
+.tj-qr-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.tj-qr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.tj-qr-card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.tj-qr-ec-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: var(--text-body);
+}
+
+.tj-qr-frame {
+  width: min(250px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 14px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tj-qr-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tj-url-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  color: var(--text-body);
+}
+
+.tj-url-pill code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tj-copy-mini {
+  border: 1px solid var(--border-medium);
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tj-copy-mini:hover {
+  border-color: var(--orange-primary);
+  color: var(--orange-deep);
+}
+
+.tj-qr-downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tj-qr-downloads .tj-btn {
+  padding: 10px 12px;
+  font-size: 0.83rem;
+}
+
+.tj-feedback {
+  margin-top: 10px;
+  min-height: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--green-wa-hover);
+}
+
+/* SECTIONS */
+.tj-section {
+  padding: 48px 0;
+}
+
+.tj-section-alt {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tj-section-head {
+  margin-bottom: 26px;
+}
+
+.tj-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--orange-deep);
+  margin-bottom: 6px;
+}
+
+.tj-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.tj-sub {
+  color: var(--text-body);
+  font-size: 0.96rem;
+  margin-top: 6px;
+  max-width: 66ch;
+}
+
+/* SERVICES GRID */
+.tj-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tj-service-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tj-service-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--orange-primary);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+}
+
+.tj-service-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--orange-soft);
+  color: var(--orange-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.tj-service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.tj-service-card p {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.tj-service-link {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--orange-deep);
+}
+
+/* DEMOS & PORTFOLIO */
+.tj-demos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tj-demo-pill {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tj-demo-pill:hover {
+  border-color: var(--orange-primary);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.tj-demo-pill strong {
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.tj-demo-pill span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* CHANNELS & COMPLIANCE */
+.tj-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tj-panel {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.tj-panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text-main);
+}
+
+.tj-channel-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.tj-channel-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: border-color 0.18s ease;
+}
+
+.tj-channel-list a:hover {
+  border-color: var(--orange-primary);
+}
+
+.tj-channel-list span.tj-ch-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.tj-compliance-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-body);
+}
+
+.tj-compliance-list li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.tj-compliance-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--green-wa);
+  font-weight: 800;
+}
+
+/* FOOTER */
+.tj-footer {
+  background: var(--bg-dark);
+  color: #cbd5e1;
+  padding: 32px 0;
+  font-size: 0.84rem;
+}
+
+.tj-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tj-footer a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .tj-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .tj-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tj-demos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tj-channels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .tj-hero {
+    padding: 26px 0 28px;
+  }
+  .tj-actions-grid {
+    grid-template-columns: 1fr;
+  }
+  .tj-services-grid,
+  .tj-demos-grid {
+    grid-template-columns: 1fr;
+  }
+  .tj-qr-downloads {
+    grid-template-columns: 1fr;
+  }
+}

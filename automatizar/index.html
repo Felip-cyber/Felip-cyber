@@ -484,6 +484,22 @@
           `Ley 1581: ${consentAccepted ? 'Aceptado' : 'Pendiente'}`
         ].filter(Boolean);
 
+        const refTag = (() => {
+          try {
+            const sp = new URLSearchParams(window.location.search);
+            const stored = JSON.parse(localStorage.getItem('aliado_growth_attr_v1') || localStorage.getItem('aliadosoft_attribution') || '{}');
+            const src = sp.get('utm_source') || stored.utm_source || '';
+            const med = sp.get('utm_medium') || stored.utm_medium || '';
+            const cam = sp.get('utm_campaign') || stored.utm_campaign || '';
+            const cnt = sp.get('utm_content') || stored.utm_content || '';
+            return { src, med, cam, cnt };
+          } catch (_e) {
+            return { src: '', med: '', cam: '', cnt: '' };
+          }
+        })();
+
+        const waRefSuffix = refTag.src ? `\n[Ref: ${refTag.src}/${refTag.cam || 'directo'}/${refTag.cnt || 'control'}]` : '';
+
         const waText =
           `*SOLICITUD DE AUTOMATIZACIÓN - ALIADO SOFT*\n\n` +
           `- Nombre: ${ownerName}\n` +
@@ -491,7 +507,7 @@
           `- WhatsApp: ${ownerPhone}\n` +
           `- Correo: ${ownerEmail}\n` +
           summaryLines.map((l) => `- ${l}`).join('\n') +
-          `\n\nEnviado desde aliadosoft.com/automatizar/`;
+          `\n\nEnviado desde aliadosoft.com/automatizar/${waRefSuffix}`;
 
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
         const mailSubject = `Automatización para ${businessName} (${sectorLabel})`;
@@ -513,7 +529,14 @@
           weeklyStartTime,
           weeklyEndTime,
           goals: selectedGoals,
-          consentAccepted
+          consentAccepted,
+          attribution: {
+            utmSource: refTag.src || 'direct',
+            utmMedium: refTag.med || 'web_form',
+            utmCampaign: refTag.cam || verticalSelect.value,
+            utmContent: refTag.cnt || '',
+            landingPage: '/automatizar/'
+          }
         };
 
         try {

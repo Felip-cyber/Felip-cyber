@@ -195,11 +195,14 @@
     if (el.closest('header, nav')) return 'header_nav';
     if (el.closest('footer')) return 'footer';
     if (el.closest('#contacto')) return 'contact_section';
+    if (el.closest('#td-preview-card')) return 'simulator_preview';
+    if (el.closest('#simulador-tarjeta')) return 'simulator_section';
+    if (el.closest('.tj-offer-banner')) return 'offer_banner';
     if (el.closest('#planes-automatizacion')) return 'pricing_plans';
     if (el.closest('#proyectos')) return 'portfolio_demos';
     if (el.closest('#automatizaciones-n8n')) return 'n8n_showcase';
     if (el.closest('#demos-industria')) return 'demos_industria';
-    if (el.closest('#hero, .hero, .hero-header, .sp-hero')) return 'hero';
+    if (el.closest('#hero, .hero, .hero-header, .sp-hero, .tj-hero')) return 'hero';
     return 'body';
   }
 
@@ -209,7 +212,7 @@
 
     // Idempotent page_view & service_view (once per path per session)
     trackEvent('page_view', { page_title: cleanValue(document.title || '', 80) }, 'pv:' + path);
-    if (/^\/(software-|sistemas-pos|automatizacion-empresarial|inteligencia-artificial|desarrollo-web|cotizamudanzas)/.test(path)) {
+    if (/^\/(software-|sistemas-pos|automatizacion-empresarial|inteligencia-artificial|desarrollo-web|cotizamudanzas|tarjetas-digitales|tarjeta)/.test(path)) {
       trackEvent('service_view', { service_slug: cleanValue(path.replace(/^\/|\/$/g, ''), 60) }, 'sv:' + path);
     }
 
@@ -223,6 +226,7 @@
 
     // Track lead_form_start cleanly (zero PII). lead_form_submit fires ONLY via trackLead() after HTTP 2xx.
     document.querySelectorAll('form').forEach(function (formEl) {
+      if (formEl.id === 'td-builder-form') return;
       var formId = cleanValue(formEl.id || 'lead_form', 40);
       formEl.addEventListener('focusin', function () {
         trackEvent('lead_form_start', { form_id: formId }, 'fstart:' + path + ':' + formId);

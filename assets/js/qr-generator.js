@@ -244,14 +244,16 @@
     grid.modules[size - 8][8] = 1;
     grid.reserved[size - 8][8] = true;
 
-    // Alignment patterns
+    // Alignment patterns (skip only the 3 finder corners; overlap timing patterns)
     var centers = VERSION_SPECS_H[version][6];
     for (var r = 0; r < centers.length; r++) {
       for (var c = 0; c < centers.length; c++) {
-        var cr = centers[r];
-        var cc = centers[c];
-        if (grid.reserved[cr][cc]) continue;
-        placeAlignment(grid, cr, cc);
+        if ((r === 0 && c === 0) ||
+            (r === 0 && c === centers.length - 1) ||
+            (r === centers.length - 1 && c === 0)) {
+          continue;
+        }
+        placeAlignment(grid, centers[r], centers[c]);
       }
     }
 
@@ -450,14 +452,29 @@
     };
   }
 
+  function sanitizeColor(val, fallback) {
+    var s = String(val || '').trim();
+    return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : fallback;
+  }
+
+  function sanitizeAttrText(val, fallback) {
+    var s = String(val || fallback || '')
+      .replace(/[\r\n"<>]/g, ' ')
+      .trim()
+      .slice(0, 90)
+      .replace(/&/g, '&amp;');
+    return s || fallback;
+  }
+
   function toSvg(text, options) {
     var opts = options || {};
     var qr = generateMatrix(text);
     var quiet = opts.quietZone != null ? opts.quietZone : 4;
     var total = qr.size + quiet * 2;
-    var fg = opts.fg || '#0f172a';
-    var accent = opts.accent || '#ff5500';
-    var bg = opts.bg || '#ffffff';
+    var fg = sanitizeColor(opts.fg, '#0f172a');
+    var accent = sanitizeColor(opts.accent, '#ff5500');
+    var bg = sanitizeColor(opts.bg, '#ffffff');
+    var ariaLabel = sanitizeAttrText(opts.ariaLabel, 'Código QR de Aliado Soft');
 
     var paths = [];
     for (var r = 0; r < qr.size; r++) {
@@ -490,7 +507,7 @@
     }
 
     return (
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-label="Código QR de Aliado Soft">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-label="' + ariaLabel + '">' +
       '<rect width="' + total + '" height="' + total + '" fill="' + bg + '" rx="2"/>' +
       '<path d="' + paths.join('') + '" fill="' + fg + '"/>' +
       badgeSvg +

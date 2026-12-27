@@ -101,3 +101,18 @@
 - **Rollback inmediato:**
   - `git revert <commit_hash> && git push origin main` (revierte `/tarjeta/` y los enlaces sin afectar el historial previo ni el resto del portal).
 
+---
+
+## 4. Producto Comercial `/tarjetas-digitales/`, Integración n8n y Auditoría Integral (2026-12-27)
+
+### 4.1 Conexión con n8n (`n8n.aliadosoft.com`)
+- **Estado actual:** El formulario principal `#contacto` en `index.html` (`/?sector=tarjeta_digital#contacto`) ya está conectado a `https://n8n.aliadosoft.com/webhook/aliadosoft-web-lead` con consentimiento explícito Ley 1581 de 2012 e idempotencia (`X-Idempotency-Key`).
+- **Decisión arquitectónica:** El simulador interactivo en `/tarjetas-digitales/` **no** dispara webhooks a n8n en cada cambio de campo o descarga de muestra para evitar ruido sin consentimiento y mantener costo `$0 COP`. Convierte por WhatsApp con briefing completo y por el formulario `#contacto?sector=tarjeta_digital` conectado a n8n.
+
+### 4.2 Hardening y Mejoras Implementadas
+- **Seguridad y vCard RFC 2426:** `escapeVCardText()` (limpia `\r`/`\n` y escapa `\`, `;`, `,`), `safeSlug()`, validación de URL `http`/`https` y límite `119 bytes UTF-8` para QR Versión 10 EC-H, y sanitización de colores/atributos `ariaLabel` en `AliadoQR.toSvg()`.
+- **Simulador completo:** Personalización en vivo de nombre, eslogan, servicios, WhatsApp, correo, ciudad, enlace principal y color de marca; descargas en **PNG (`800×940 px`)**, **SVG** y **vCard (`.vcf`)**; botón **Compartir Simulador** (Web Share API + fallback clipboard); briefing automático por WhatsApp.
+- **Accesibilidad WCAG 2.2 AA:** Contraste ≥ 4.5:1 en CTAs y texto dinámico del banner según luminancia del color elegido, `:focus-visible` completo, `scroll-padding-top: 86px`, mensajes de error por campo (`aria-invalid` + `role="alert"`).
+- **Analítica sin PII:** Eventos `tarjetas_page_view`, `simulator_started`, `simulator_completed`, `qr_generated`, `qr_downloaded`, `vcard_downloaded`, `whatsapp_cta_clicked` y `growth_service_clicked`.
+- **QA verificado:** `4/4` pruebas unitarias (`tests/seo-conversion-check.test.mjs`), `5/5` viewports sin desbordamiento en Playwright, pruebas negativas (XSS, CRLF, URL `javascript:`, >119 bytes, color claro `#fef08a`), y doble decodificación QR (`OpenCV` + `jsQR`).
+

@@ -180,4 +180,21 @@ test('Digital Business Card (/tarjeta/) has QR generator, vCard export, and veri
   const svg = globalThis.AliadoQR.toSvg('https://aliadosoft.com/tarjeta/', { centerBadge: true });
   assert.match(svg, /^<svg[^>]+viewBox="/, 'Generated QR must be valid SVG');
   assert.ok(svg.includes('</svg>'), 'Generated QR SVG must close properly');
+
+  const safeSvg = globalThis.AliadoQR.toSvg('https://aliadosoft.com/tarjetas-digitales/', {
+    fg: 'red" onload="alert(1)',
+    bg: '#ffffff',
+    accent: 'javascript:alert(1)',
+    ariaLabel: 'Brasa & Origen <script>'
+  });
+  assert.doesNotMatch(safeSvg, /onload=|javascript:|<script>/i, 'QR SVG must sanitize color and ariaLabel attributes');
+  assert.ok(safeSvg.includes('Brasa &amp; Origen'), 'QR SVG must XML-escape ampersand in ariaLabel');
+});
+
+test('Tarjetas Digitales (/tarjetas-digitales/) FAQPage JSON-LD matches visible FAQ items', () => {
+  const html = readFileSync(join(ROOT, 'tarjetas-digitales/index.html'), 'utf-8');
+  assert.ok(html.includes('id="td-btn-qr-svg"'), 'Missing SVG download button in simulator');
+  assert.ok(html.includes('id="td-btn-share"'), 'Missing share button in simulator');
+  assert.ok(html.includes('¿Cumple con las normas de protección de datos en Colombia?'), 'Missing visible FAQ item 3');
+  assert.doesNotMatch(html, /"name":\s*"¿Puedo escalar después/, 'Stale JSON-LD FAQ question must not exist');
 });

@@ -17,7 +17,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="alternate" hreflang="es" href="https://aliadosoft.com/desarrollo-web/">
   <link rel="alternate" hreflang="x-default" href="https://aliadosoft.com/desarrollo-web/">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0b0f17">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff5500'/%3E%3Cpath d='M8 22L16 10L24 22' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
@@ -38,6 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/service-pages.css?v=20261204b">
+  <link rel="stylesheet" href="/assets/css/desarrollo-web-editorial.css?v=20261228a">
 
   <script type="application/ld+json">
   {
@@ -145,7 +146,7 @@
 }
   </script>
 </head>
-<body>
+<body class="editorial-web">
   <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
   <header class="site-header">
@@ -189,21 +190,87 @@
   </nav>
 
   <main id="contenido-principal">
-    <section class="service-hero">
-      <div class="container hero-grid">
+    <section class="ed-hero">
+      <div class="container ed-hero-grid">
         <div>
-          <span class="eyebrow">Ingeniería Web &amp; Conversión &bull; Colombia</span>
-          <h1>Desarrollo Web Empresarial Rápido, Seguro y Orientado a Conversión</h1>
-          <p class="hero-lead">
-            Construimos sitios corporativos, catálogos comerciales y plataformas web con código limpio, arquitectura lista para Google, seguridad de cabeceras HTTP y experiencia fluida en dispositivos móviles.
+          <span class="ed-eyebrow">Ingeniería Web &amp; Conversión &bull; Colombia</span>
+          <h1 class="ed-display-title">Webs de Alto Impacto que <span class="ed-accent-word">Venden</span></h1>
+          <p class="ed-hero-lead">
+            Diseñamos sitios corporativos, landing pages editoriales y catálogos comerciales con estética premium, carga inmediata en celular y conexión directa a tu WhatsApp para convertir visitas en clientes.
           </p>
           <div class="cta-row">
             <a href="/#contacto" class="btn-primary">Cotizar proyecto web</a>
             <a href="https://wa.me/573203619606?text=Hola%20Aliado%20Soft,%20quiero%20cotizar%20un%20desarrollo%20web%20empresarial." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">Hablar por WhatsApp</a>
           </div>
+          <div class="ed-hero-benefits">
+            <div class="ed-benefit">
+              <strong>Imagen de marca real</strong>
+              <span>Diseño a medida con identidad propia</span>
+            </div>
+            <div class="ed-benefit">
+              <strong>Rápida en cualquier celular</strong>
+              <span>Sin esperas ni plantillas pesadas</span>
+            </div>
+            <div class="ed-benefit">
+              <strong>Lista para vender 24/7</strong>
+              <span>Conectada a WhatsApp y Google</span>
+            </div>
+          </div>
         </div>
-        <div class="hero-media">
+        <div class="ed-hero-stage">
           <video src="/assets/videos/servicios/srv_2.mp4" poster="/assets/videos/servicios/srv_2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video demostrativo de desarrollo web empresarial orientado a conversión"></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-section-dark" aria-labelledby="demos-relacionadas-title">
+      <div class="container">
+        <div class="ed-section-head">
+          <div>
+            <span class="ed-section-kicker">Demos en vivo por sector</span>
+            <h2 id="demos-relacionadas-title">Así se ven las webs que construimos</h2>
+          </div>
+          <p>Cada negocio tiene su propia identidad visual, fotografía en movimiento y captura directa de clientes.</p>
+        </div>
+        <div class="ed-showcase-grid">
+          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/inmobiliaria/" target="_blank" rel="noopener noreferrer" class="ed-showcase-card" data-demo-request="inmobiliaria">
+            <div class="ed-showcase-media">
+              <img src="/assets/demos-editorial/inmobiliaria.jpg" alt="Demo editorial web para inmobiliaria y arquitectura" loading="lazy">
+              <span class="ed-showcase-pill">Inmobiliaria &amp; Proyectos</span>
+              <span class="ed-showcase-overlay-title">HABITAT</span>
+            </div>
+            <div class="ed-showcase-body">
+              <h3>Inmobiliaria Editorial</h3>
+              <p>Catálogo por operación, zona y presupuesto conectado a seguimiento comercial.</p>
+              <span class="ed-showcase-link">Abrir demo interactiva ↗</span>
+            </div>
+          </a>
+
+          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/concesionario/" target="_blank" rel="noopener noreferrer" class="ed-showcase-card" data-demo-request="concesionario">
+            <div class="ed-showcase-media">
+              <img src="/assets/demos-editorial/concesionario.jpg" alt="Demo editorial web para concesionario automotriz" loading="lazy">
+              <span class="ed-showcase-pill">Concesionario</span>
+              <span class="ed-showcase-overlay-title">APEX MOTORS</span>
+            </div>
+            <div class="ed-showcase-body">
+              <h3>Concesionario Premium</h3>
+              <p>Showroom automotriz con solicitud comercial y reserva de prueba de manejo.</p>
+              <span class="ed-showcase-link">Abrir demo interactiva ↗</span>
+            </div>
+          </a>
+
+          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/firma-profesional/" target="_blank" rel="noopener noreferrer" class="ed-showcase-card" data-demo-request="firma-profesional">
+            <div class="ed-showcase-media">
+              <img src="/assets/demos-editorial/firma_profesional.jpg" alt="Demo editorial web para firma profesional B2B" loading="lazy">
+              <span class="ed-showcase-pill">Firma Profesional</span>
+              <span class="ed-showcase-overlay-title">VÉRTICE LEGAL</span>
+            </div>
+            <div class="ed-showcase-body">
+              <h3>Firma Profesional</h3>
+              <p>Presencia corporativa B2B con captura confidencial de consultas por área.</p>
+              <span class="ed-showcase-link">Abrir demo interactiva ↗</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -360,32 +427,6 @@
             <h3>Sistemas POS</h3>
             <p>Control de caja, inventario y ventas conectado a tu catálogo digital.</p>
             <span class="related-arrow">Explorar Sistemas POS →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="demos-relacionadas-title">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="demos-relacionadas-title">Demos comerciales en vivo por sector</h2>
-          <p>Conoce experiencias web rápidas con identidad propia, formularios conectados y conversión real.</p>
-        </div>
-        <div class="grid-3">
-          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/inmobiliaria/" target="_blank" rel="noopener noreferrer" class="card related-card" data-demo-request="inmobiliaria">
-            <h3>Demo: Inmobiliaria</h3>
-            <p>Catálogo por operación, zona y presupuesto conectado a seguimiento comercial.</p>
-            <span class="related-arrow">Abrir demo interactiva ↗</span>
-          </a>
-          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/concesionario/" target="_blank" rel="noopener noreferrer" class="card related-card" data-demo-request="concesionario">
-            <h3>Demo: Concesionario</h3>
-            <p>Showroom automotriz con solicitud comercial y reserva de prueba de manejo.</p>
-            <span class="related-arrow">Abrir demo interactiva ↗</span>
-          </a>
-          <a href="https://aliadosoft-commerce-factory.pages.dev/demos/firma-profesional/" target="_blank" rel="noopener noreferrer" class="card related-card" data-demo-request="firma-profesional">
-            <h3>Demo: Firma Profesional</h3>
-            <p>Presencia corporativa B2B con captura confidencial de consultas por área de práctica.</p>
-            <span class="related-arrow">Abrir demo interactiva ↗</span>
           </a>
         </div>
       </div>

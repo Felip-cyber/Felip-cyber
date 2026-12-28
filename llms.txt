@@ -23,6 +23,12 @@ Valores orientativos en pesos colombianos (COP); varían según volumen, integra
 - **Software a Medida / SaaS / POS:** Desde **$3.500.000 COP** (según alcance, módulos y usuarios).
 - **Marca Blanca para Agencias:** Tarifa preferencial por proyecto y bolsa mensual a medida.
 
+## Líneas Bandera Prioritarias
+
+Aunque Aliado Soft ofrece un catálogo de 12 demos interactivas por sector, nuestro foco comercial principal se concentra en **2 líneas bandera**:
+1. **Clínicas y Odontologías ([Software para Odontologías](https://aliadosoft.com/software-para-odontologias/) · Demo [Aura Dental](https://aliadosoft-commerce-factory.pages.dev/demos/odontologia/)):** Recepción IA 24/7 por WhatsApp, agendamiento automático en Google Calendar, recordatorios anti-inasistencias, anticipos Wompi y cumplimiento de Ley 1581.
+2. **Automatización WhatsApp IA y Marca Blanca para Agencias ([Automatización Empresarial](https://aliadosoft.com/automatizacion-empresarial/) · [Aliados Agencias](https://aliadosoft.com/aliados-agencias/)):** Captura, calificación y seguimiento automático de prospectos 24/7 sobre WhatsApp Business Cloud API oficial, más brazo técnico marca blanca para agencias de marketing y pauta.
+
 ## Líneas del Catálogo Comercial
 
 1. [Desarrollo Web y Presencia Digital](https://aliadosoft.com/desarrollo-web/): Sitios corporativos editoriales, landing pages para campañas, tiendas virtuales, catálogos interactivos y sistemas de reservas.

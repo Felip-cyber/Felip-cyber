@@ -14,15 +14,24 @@ Aliado Soft diseña, construye e integra soluciones tecnológicas orientadas a r
 - Redes oficiales: Instagram @aliadosoft.col | TikTok @aliadosoft.col | Facebook Aliado Soft
 - Modelo comercial: Diagnóstico inicial sin costo, demostraciones funcionales tempranas y prueba de 15 días gratis en flujos aplicables de automatización e IA sin costo de instalación. Cotización a medida según alcance y volumen.
 
+## Inversión de Referencia (Colombia — COP)
+
+Valores orientativos en pesos colombianos (COP); varían según volumen, integraciones y alcance final. Diagnóstico inicial sin costo:
+
+- **Desarrollo Web / Landing Editorial:** Desde **$1.200.000 COP** (pago único). Hosting/soporte opcional.
+- **Automatización WhatsApp IA 24/7** *(pymes, clínicas, talleres, veterinarias)*: Desde **$900.000 COP** de implementación + desde **$290.000 COP/mes** de soporte y mantenimiento.
+- **Software a Medida / SaaS / POS:** Desde **$3.500.000 COP** (según alcance, módulos y usuarios).
+- **Marca Blanca para Agencias:** Tarifa preferencial por proyecto y bolsa mensual a medida.
+
 ## Líneas del Catálogo Comercial
 
 1. [Desarrollo Web y Presencia Digital](https://aliadosoft.com/desarrollo-web/): Sitios corporativos editoriales, landing pages para campañas, tiendas virtuales, catálogos interactivos y sistemas de reservas.
 2. [Tarjetas Digitales Inteligentes con QR y vCard](https://aliadosoft.com/tarjetas-digitales/): Presentaciones digitales empresariales con código QR descargable (PNG/SVG), contacto vCard y conexión directa a WhatsApp para cualquier negocio.
-2. [Ingeniería de Software a Medida](https://aliadosoft.com/software-a-medida/): Aplicaciones web, plataformas empresariales multi-sede, SaaS, APIs, integraciones y modernización de sistemas.
-3. [Automatización Empresarial](https://aliadosoft.com/automatizacion-empresarial/): Automatización comercial y operativa, WhatsApp 24/7, captura y seguimiento de prospectos, recordatorios y sincronización con Google Calendar y CRM.
-4. [Inteligencia Artificial](https://aliadosoft.com/inteligencia-artificial/): Asistentes empresariales, agentes de clasificación, procesamiento documental y análisis visual aplicado a operaciones reales.
-5. [Sistemas Empresariales y POS](https://aliadosoft.com/sistemas-pos/): Puntos de venta, control de inventarios por SKU/tallas, pagos mixtos, arqueo de caja y reportes operativos.
-6. [Servicios Tecnológicos B2B y Marca Blanca para Agencias](https://aliadosoft.com/aliados-agencias/): Equipo externo de ingeniería, producción web/e-commerce marca blanca, integraciones CRM/WhatsApp para campañas y mantenimiento mensual para agencias de publicidad, branding, SEO y marketing digital.
+3. [Ingeniería de Software a Medida](https://aliadosoft.com/software-a-medida/): Aplicaciones web, plataformas empresariales multi-sede, SaaS, APIs, integraciones y modernización de sistemas.
+4. [Automatización Empresarial](https://aliadosoft.com/automatizacion-empresarial/): Automatización comercial y operativa, WhatsApp 24/7, captura y seguimiento de prospectos, recordatorios y sincronización con Google Calendar y CRM.
+5. [Inteligencia Artificial](https://aliadosoft.com/inteligencia-artificial/): Asistentes empresariales, agentes de clasificación, procesamiento documental y análisis visual aplicado a operaciones reales.
+6. [Sistemas Empresariales y POS](https://aliadosoft.com/sistemas-pos/): Puntos de venta, control de inventarios por SKU/tallas, pagos mixtos, arqueo de caja y reportes operativos.
+7. [Servicios Tecnológicos B2B y Marca Blanca para Agencias](https://aliadosoft.com/aliados-agencias/): Equipo externo de ingeniería, producción web/e-commerce marca blanca, integraciones CRM/WhatsApp para campañas y mantenimiento mensual para agencias de publicidad, branding, SEO y marketing digital.
 
 ## Catálogo de 12 Demos Comerciales Interactivas en Vivo
 

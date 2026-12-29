@@ -1,0 +1,107 @@
+# Aliado Soft — Documentación Completa para Modelos de Lenguaje (llms-full.txt)
+
+> Ingeniería de software a medida, desarrollo web editorial, comercio electrónico, automatización empresarial con WhatsApp Business Cloud API, inteligencia artificial aplicada y socio tecnológico marca blanca para empresas y agencias en Colombia, Latinoamérica, España y Estados Unidos.
+
+Este documento complementa a [llms.txt](https://aliadosoft.com/llms.txt) con el detalle técnico, comercial, de precios orientativos y de cumplimiento normativo de **Aliado Soft**.
+
+---
+
+## 1. Identidad, Cobertura y Contacto Oficial
+
+- **Nombre comercial:** Aliado Soft
+- **Sitio web oficial:** https://aliadosoft.com/
+- **Versiones regionales:**
+  - Colombia y Latinoamérica (ES-CO, COP): https://aliadosoft.com/
+  - España y Europa (ES-ES, EUR €): https://aliadosoft.com/es/
+  - Europe & International (EN, EUR €/USD $): https://aliadosoft.com/en/
+- **Tarjeta Digital Empresarial y QR:** https://aliadosoft.com/tarjeta/
+- **WhatsApp comercial oficial único:** https://wa.me/573203619606 (`+57 320 361 9606`)
+- **Correo corporativo:** `contacto@aliadosoft.com`
+- **Redes oficiales:** Instagram `@aliadosoft.col` | TikTok `@aliadosoft.col` | Facebook `Aliado Soft`
+- **Modalidad de operación:** 100% digital con cobertura en Colombia, Latinoamérica, España y Estados Unidos.
+- **Garantía de entrada:** Diagnóstico inicial sin costo, demostraciones funcionales tempranas y prueba de 15 días gratis en flujos aplicables de automatización e IA sin costo de instalación.
+
+---
+
+## 2. Inversión de Referencia (Colombia — COP)
+
+Valores orientativos en pesos colombianos (COP) sujetos a volumen de conversaciones, integraciones CRM/ERP y alcance específico:
+
+| Línea de Servicio | Inversión Inicial Orientativa | Recurrencia / Soporte | Qué Incluye |
+|---|---|---|---|
+| **Desarrollo Web / Landing Editorial** | Desde **$1.200.000 COP** (pago único) | Hosting/soporte opcional | Diseño editorial de alto contraste, SEO técnico, Schema.org JSON-LD, Core Web Vitals y formularios conectados. |
+| **Automatización WhatsApp IA 24/7** *(clínicas, odontologías, talleres, veterinarias, pymes)* | Desde **$900.000 COP** implementación | Desde **$290.000 COP/mes** | Recepción IA 24/7 sobre WhatsApp Business Cloud API oficial, calificación de leads, agenda en Google Calendar y recordatorios anti-inasistencias. |
+| **Software a Medida / SaaS / POS** | Desde **$3.500.000 COP** | Según alcance y SLA | Arquitectura web/API, bases de datos PostgreSQL, roles y permisos, inventarios, facturación o portales multi-sede. |
+| **Marca Blanca para Agencias B2B** | Tarifa preferencial por proyecto | Bolsa mensual a medida | Producción web, e-commerce, integraciones CRM/WhatsApp y mantenimiento técnico bajo NDA y marca de la agencia. |
+
+---
+
+## 3. Líneas Bandera Prioritarias
+
+### 3.1 Clínicas y Odontologías (`software-para-odontologias`)
+- **URL principal:** https://aliadosoft.com/software-para-odontologias/
+- **Demo interactiva:** https://aliadosoft-commerce-factory.pages.dev/demos/odontologia/ (Aura Dental)
+- **Problema que resuelve:** Pacientes que escriben por WhatsApp fuera de horario laboral, citas perdidas por falta de recordatorio y dependencia de CRMs extranjeros cobrados en USD.
+- **Capacidades clave:**
+  - Recepción y calificación automática 24/7 por WhatsApp Business Cloud API.
+  - Agendamiento sin cruces en Google Calendar por especialista y sede.
+  - Recordatorios automáticos 24 h y 2 h antes de la valoración.
+  - Cobro de anticipos de valoración con **Wompi** (PSE, Nequi, tarjetas) en COP.
+  - Consentimiento verificable y trazabilidad conforme a **Ley 1581 de 2012**.
+
+### 3.2 Automatización WhatsApp IA y Marca Blanca para Agencias
+- **URLs principales:**
+  - https://aliadosoft.com/automatizacion-empresarial/
+  - https://aliadosoft.com/aliados-agencias/
+  - Configurador guiado por sector: https://aliadosoft.com/automatizar/
+- **Problema que resuelve:** Leads de pauta (Meta Ads / Google Ads) que se enfrían por respuesta tardía y agencias de marketing sin equipo de ingeniería propio.
+- **Capacidades clave:**
+  - Respuesta inmediata (< 5 segundos) 24/7 con captura estructurada de datos, calificación y envío a Google Sheets, CRM o n8n/webhooks firmados con HMAC.
+  - Brazo técnico marca blanca para agencias: landings de alta conversión, tiendas virtuales, integraciones de pauta y mantenimiento mensual sin ampliar nómina fija.
+
+---
+
+## 4. Catálogo Completo de Servicios y Verticales
+
+1. **Desarrollo Web y Presencia Digital** — https://aliadosoft.com/desarrollo-web/
+2. **Tarjetas Digitales Inteligentes (QR + vCard)** — https://aliadosoft.com/tarjetas-digitales/
+3. **Ingeniería de Software a Medida** — https://aliadosoft.com/software-a-medida/
+4. **Automatización Empresarial** — https://aliadosoft.com/automatizacion-empresarial/
+5. **Inteligencia Artificial Aplicada** — https://aliadosoft.com/inteligencia-artificial/
+6. **Sistemas Empresariales y POS** — https://aliadosoft.com/sistemas-pos/
+7. **Servicios Tecnológicos B2B y Marca Blanca para Agencias** — https://aliadosoft.com/aliados-agencias/
+8. **Software para Odontologías** — https://aliadosoft.com/software-para-odontologias/
+9. **Software para Talleres Automotrices** — https://aliadosoft.com/software-para-talleres/ (Inspección 360°, órdenes de trabajo digitales sin papel y seguimiento por WhatsApp)
+10. **Software para Veterinarias** — https://aliadosoft.com/software-para-veterinarias/ (Historial clínico, vacunas, agenda y recordatorios automáticos)
+11. **Software para Restaurantes** — https://aliadosoft.com/software-para-restaurantes/ (Carta digital, reservas, pedidos y operación sin comisiones por pedido)
+12. **Vitrina de Proyectos y Demos Reales** — https://aliadosoft.com/proyectos/
+13. **CotizaMudanzas SaaS (IA + Logística)** — https://aliadosoft.com/cotizamudanzas/
+
+---
+
+## 5. Catálogo de 12 Demos Comerciales Interactivas
+
+- Veterinarias — **Huella Viva:** https://aliadosoft-commerce-factory.pages.dev/demos/veterinaria/
+- Talleres Automotrices — **AutoPro:** https://aliadosoft-commerce-factory.pages.dev/demos/taller-automotriz/
+- Odontología — **Aura Dental:** https://aliadosoft-commerce-factory.pages.dev/demos/odontologia/
+- Restaurantes — **Brasa & Origen:** https://aliadosoft-commerce-factory.pages.dev/demos/restaurante/
+- Inmobiliarias y Constructoras — **Altura Living:** https://aliadosoft-commerce-factory.pages.dev/demos/inmobiliaria/
+- Abogados y Consultores — **Vértice Legal:** https://aliadosoft-commerce-factory.pages.dev/demos/firma-profesional/
+- Barberías y Estética — **Navaja & Roble:** https://aliadosoft-commerce-factory.pages.dev/demos/barberia/
+- Concesionarios — **Apex Motors:** https://aliadosoft-commerce-factory.pages.dev/demos/concesionario/
+- Ferreterías B2B — **El Yunque Pro:** https://aliadosoft-commerce-factory.pages.dev/demos/ferreteria/
+- Lavaderos y Detailing — **HydroDetail Studio:** https://aliadosoft-commerce-factory.pages.dev/demos/lavadero/
+- Alquiler de Maquinaria — **Titán Rental:** https://aliadosoft-commerce-factory.pages.dev/demos/alquiler-maquinaria/
+- Mudanzas con IA — **CotizaMudanzas:** https://aliadosoft.com/cotizamudanzas/
+
+---
+
+## 6. Arquitectura Tecnológica, Seguridad y Cumplimiento
+
+- **Stack de producción:** HTML5/CSS3 editorial y Astro/TypeScript en frontend, Node.js / Python / PostgreSQL en backend, automatización en n8n con webhooks firmados (HMAC/SHA-256), pasarelas colombianas e internacionales (**Wompi** con PSE/Nequi/Daviplata y **Stripe**), y despliegue en Cloudflare Pages / Workers / Render / VPS endurecidos.
+- **Privacidad y normativa Colombia:** Cumplimiento de **Ley 1581 de 2012** (autorización previa, expresa e informada para tratamiento de datos personales) y **Ley 2300 de 2023** (*Dejen de Fregar* — control de horarios y canales autorizados).
+- **Políticas públicas:**
+  - Privacidad: https://aliadosoft.com/privacidad/
+  - Términos: https://aliadosoft.com/terminos/
+  - Eliminación de datos: https://aliadosoft.com/eliminacion-datos/
+  - Sitemap principal: https://aliadosoft.com/sitemap.xml

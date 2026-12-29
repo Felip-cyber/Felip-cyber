@@ -34,7 +34,7 @@
 > AliadoSoft receives webhook notifications when a user publicly comments a specific demo keyword (e.g., `CLINICA`, `TALLER`, `VETERINARIA`, `RESTAURANTE`) on our own Instagram Reels. We use this permission solely to detect the requested sector and reply politely to that comment confirming that we sent the requested demo information via direct message. We do not scrape, store, or sell third-party user data.
 
 ### `instagram_manage_messages` / `instagram_business_manage_messages`
-> When a user comments a keyword on our own Instagram Reel or sends a direct message to our business account (`@aliadosoft.col`), AliadoSoft uses this permission to send the requested demo link and answer follow-up questions about our business automation software via automated AI assistant, always allowing the user to request human support at any time.
+> When a user comments a keyword on our own Instagram Reel or sends a direct message to our business account (`@aliadosoft.co`), AliadoSoft uses this permission to send the requested demo link and answer follow-up questions about our business automation software via automated AI assistant, always allowing the user to request human support at any time.
 
 ### `instagram_business_basic` / `pages_manage_metadata` / `pages_manage_engagement`
 > Required to verify ownership of our connected Instagram Professional account and Facebook Page (`Aliado Soft`), subscribe our webhook endpoint (`https://n8n.aliadosoft.com/webhook/aliadosoft-instagram-dm`), and deliver replies only on assets owned and managed by our business portfolio.
@@ -44,7 +44,7 @@
 ## 4. Guion del video screencast (60–90 segundos, sin cortes)
 
 1. **(0–15 s)** Mostrar la pantalla de `https://aliadosoft.com/` y la URL `https://aliadosoft.com/privacidad/`.
-2. **(15–35 s)** Mostrar la app de Meta/Instagram conectada y un Reel real de `@aliadosoft.col`.
+2. **(15–35 s)** Mostrar la app de Meta/Instagram conectada y un Reel real de `@aliadosoft.co`.
 3. **(35–55 s)** Desde una cuenta tester autorizada, comentar la palabra clave `CLINICA` en ese Reel.
 4. **(55–75 s)** Mostrar en tiempo real que llega: (a) la respuesta pública al comentario y (b) el mensaje directo (DM) con el enlace de la demo.
 5. **(75–90 s)** Mostrar brevemente la ejecución exitosa en `n8n` (`VrY1JylCuhdKCj2q`) y la página `https://aliadosoft.com/eliminacion-datos/`.
@@ -56,6 +56,6 @@
 - [ ] `https://aliadosoft.com/eliminacion-datos/` devuelve `HTTP 200`
 - [ ] `https://aliadosoft.com/terminos/` devuelve `HTTP 200`
 - [ ] Verificación del negocio en Meta Business Suite = **`Verificado`**
-- [ ] `@aliadosoft.col` recuperada y con 2FA activado
+- [ ] `@aliadosoft.co` creada y con 2FA activado
 - [ ] Screencast subido en formato MP4 claro (1080p)
 - [ ] Enviar desde **Chrome normal de Windows** (nunca desde el navegador interno de Antigravity)

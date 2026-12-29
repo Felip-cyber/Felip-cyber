@@ -1808,6 +1808,20 @@
       transition: var(--transition-smooth);
     }
 
+    @media (max-width: 768px) {
+      .wa-floating-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.45rem;
+      }
+      body:has(#contacto input:focus, #contacto select:focus, #contacto textarea:focus) .wa-floating-btn {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
     .wa-floating-btn:hover {
       transform: scale(1.1) translateY(-3px);
       box-shadow: 0 12px 38px rgba(37, 211, 102, 0.65);
@@ -2339,17 +2353,27 @@
 
     .cookie-banner {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
-      width: min(460px, calc(100vw - 40px));
-      background: #0f172a;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0;
+      padding: 12px 24px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
       z-index: 1500;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cookie-banner > div:first-child {
+      max-width: 860px;
     }
 
     html.cookie-consent-saved .cookie-banner,
@@ -2358,7 +2382,7 @@
     }
 
     body.has-cookie-banner {
-      padding-bottom: 132px;
+      padding-bottom: 76px;
     }
 
     @media (max-width: 1080px) {
@@ -2370,8 +2394,10 @@
         right: auto;
         width: min(720px, calc(100% - 24px));
         margin: 76px auto 0;
+        border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 12px;
         padding: 12px 14px;
+        display: block;
         z-index: 20;
       }
       .cookie-banner:not(.dismissed) + .hero-header {
@@ -3635,6 +3661,24 @@
       border: 1px solid #d4d4d8 !important;
       color: #09090b !important;
     }
+    #contacto .form-select {
+      padding-right: 30px !important;
+      font-size: 0.92rem !important;
+    }
+    #contacto .form-optional-details {
+      background: #f8fafc !important;
+      border: 1px dashed #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    #contacto .form-optional-details summary {
+      color: #0f172a !important;
+    }
+    #contacto .form-optional-details .form-label span {
+      color: #52525b !important;
+    }
+    #contacto .form-optional-details .integrations-checks-row {
+      color: #18181b !important;
+    }
     #contacto .form-input::placeholder,
     #contacto .form-textarea::placeholder { color: #71717a !important; }
     #contacto .form-input:focus,
@@ -3687,8 +3731,10 @@
 
     @media (max-width: 768px) {
       .hero-header { padding-top: 92px !important; padding-bottom: 40px !important; }
-      #contacto { padding: 52px 0 !important; }
-      #contacto .contact-form-col { padding: 18px !important; }
+      #contacto { padding: 48px 0 92px !important; }
+      #contacto .container { padding: 0 12px !important; }
+      #contacto .contact-card-master { padding: 16px 12px !important; gap: 20px !important; border-radius: 18px !important; }
+      #contacto .contact-form-col { padding: 16px 14px !important; border-radius: 14px !important; }
     }
   </style>
 
@@ -5283,7 +5329,7 @@
                 <div class="form-field">
                   <label class="form-label" for="form-type">Necesidad principal *</label>
                   <select id="form-type" name="problemType" class="form-select" required>
-                    <option value="Quiero automatizar mi negocio">Automatizar citas o procesos</option>
+                    <option value="Quiero automatizar mi negocio">Automatizar citas/procesos</option>
                     <option value="Necesito organizar mi operación">Organizar gestión / POS</option>
                     <option value="Quiero implementar un sistema">Sistema o web a medida</option>
                     <option value="Necesito una solución con inteligencia artificial">Inteligencia artificial</option>
@@ -5292,28 +5338,28 @@
                 </div>
               </div>
 
-              <details class="form-optional-details" style="margin: 10px 0 14px; border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 10px; padding: 12px 14px; background: rgba(15, 23, 42, 0.45);">
-                <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: #e2e8f0;">Personalizar mi demo (opcional)</summary>
+              <details class="form-optional-details" style="margin: 10px 0 14px; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; background: #f8fafc;">
+                <summary style="cursor: pointer; font-weight: 700; font-size: 0.9rem; color: #0f172a;">Personalizar mi demo (opcional)</summary>
                 <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
                   <div class="form-group-grid">
                     <div class="form-field">
-                      <label class="form-label" for="form-email">Correo electrónico <span style="font-weight:400;color:#94a3b8;">(opcional)</span></label>
+                      <label class="form-label" for="form-email">Correo electrónico <span style="font-weight:400;color:#52525b;">(opcional)</span></label>
                       <input type="email" id="form-email" name="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120">
                     </div>
                     <div class="form-field">
-                      <label class="form-label" for="form-company">Empresa <span style="font-weight:400;color:#94a3b8;">(opcional)</span></label>
+                      <label class="form-label" for="form-company">Empresa <span style="font-weight:400;color:#52525b;">(opcional)</span></label>
                       <input type="text" id="form-company" name="company" class="form-input" placeholder="Ej: Taller, comercio, servicios..." autocomplete="organization" maxlength="120">
                     </div>
                   </div>
 
                   <div class="form-field">
-                    <label class="form-label" for="form-demo-specs">Servicios, profesionales y horarios <span style="font-weight:400;color:#94a3b8;">(para armar tu demo lista)</span></label>
+                    <label class="form-label" for="form-demo-specs">Servicios, profesionales y horarios <span style="font-weight:400;color:#52525b;">(para armar tu demo lista)</span></label>
                     <input type="text" id="form-demo-specs" name="demoSpecs" class="form-input" placeholder="Ej: Consulta 30 min, Vacunas 30 min · 2 especialistas · Lun-Sáb 8am-6pm" maxlength="280">
                   </div>
 
                   <div class="form-field">
-                    <span class="form-label" style="margin-bottom:6px;">Canales a integrar en tu demo <span style="font-weight:400;color:#94a3b8;">(opcional)</span></span>
-                    <div class="integrations-checks-row" style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.86rem; color:#e2e8f0;">
+                    <span class="form-label" style="margin-bottom:6px;">Canales a integrar en tu demo <span style="font-weight:400;color:#52525b;">(opcional)</span></span>
+                    <div class="integrations-checks-row" style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.86rem; color:#18181b;">
                       <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
                         <input type="checkbox" name="desiredIntegration" value="Google Calendar"> Google Calendar
                       </label>

@@ -176,7 +176,8 @@
       margin-bottom: 20px;
       transition: box-shadow 300ms ease;
     }
-    .thumb img {
+    .thumb img,
+    .thumb video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -186,7 +187,8 @@
     .card:hover .thumb {
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
     }
-    .card:hover .thumb img { transform: scale(1.045); }
+    .card:hover .thumb img,
+    .card:hover .thumb video { transform: scale(1.045); }
 
     .card h3 {
       font-size: 21px;
@@ -335,7 +337,7 @@
         <div class="work-grid">
           <a class="card" href="/software-para-odontologias/">
             <div class="thumb">
-              <img src="/assets/demos-editorial/odontologia.jpg" alt="Sistema de agenda 24/7 para clínicas odontológicas" loading="eager" />
+              <video src="/assets/videos/demos/demo_odontologia.mp4" poster="/assets/demos-editorial/odontologia.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sistema de agenda 24/7 para clínicas odontológicas"></video>
             </div>
             <h3>Agenda Dental 24/7</h3>
             <p>Responde dudas frecuentes por WhatsApp, agenda citas directo en Google Calendar y confirma asistencia para reducir inasistencias.</p>
@@ -344,7 +346,7 @@
 
           <a class="card" href="/software-para-veterinarias/">
             <div class="thumb">
-              <img src="/assets/demos-editorial/vet.jpg" alt="Sistema AliadoSoft Vet para clínicas veterinarias" loading="eager" />
+              <video src="/assets/videos/demos/demo_veterinaria.mp4" poster="/assets/demos-editorial/vet.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sistema AliadoSoft Vet para clínicas veterinarias"></video>
             </div>
             <h3>AliadoSoft Vet</h3>
             <p>Separa urgencias, vacunas y peluquería sin caos, registra el historial básico y envía recordatorios automáticos de refuerzo.</p>
@@ -353,7 +355,7 @@
 
           <a class="card" href="/software-para-restaurantes/">
             <div class="thumb">
-              <img src="/assets/demos-editorial/restaurante.jpg" alt="Carta digital y pedidos directos por WhatsApp para restaurantes" loading="eager" />
+              <video src="/assets/videos/demos/demo_restaurante.mp4" poster="/assets/demos-editorial/restaurante.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Carta digital y pedidos directos por WhatsApp para restaurantes"></video>
             </div>
             <h3>Pedidos Directos 0% Comisión</h3>
             <p>Carta digital interactiva conectada a WhatsApp con cálculo por zona, dirección y valor total listo para cocina sin pagar a terceros.</p>
@@ -362,7 +364,7 @@
 
           <a class="card" href="/software-para-talleres/">
             <div class="thumb">
-              <img src="/assets/demos-editorial/taller.jpg" alt="Recepción y órdenes de servicio para talleres automotrices" loading="eager" />
+              <video src="/assets/videos/demos/demo_taller.mp4" poster="/assets/demos-editorial/taller.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Recepción y órdenes de servicio para talleres automotrices"></video>
             </div>
             <h3>Recepción y Órdenes de Taller</h3>
             <p>Atiende cotizaciones mientras el equipo trabaja en bahía, centraliza órdenes de servicio y avisa avances por WhatsApp.</p>
@@ -371,7 +373,7 @@
 
           <a class="card" href="/cotizamudanzas/">
             <div class="thumb">
-              <img src="/assets/demos-editorial/mudanzas.jpg" alt="CotizaMudanzas SaaS con visión artificial y rutas OSRM" loading="eager" />
+              <video src="/assets/videos/demos/demo_mudanzas.mp4" poster="/assets/demos-editorial/mudanzas.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CotizaMudanzas SaaS con visión artificial y rutas OSRM"></video>
             </div>
             <h3>CotizaMudanzas SaaS</h3>
             <p>Analiza fotos del trasteo con visión IA, calcula distancia vial real, genera PDF formal con IVA y agenda camiones sin cruces.</p>
@@ -380,11 +382,65 @@
 
           <a class="card" href="/sistemas-pos/">
             <div class="thumb">
-              <img src="/assets/demos-editorial/ferreteria.jpg" alt="Sistema POS e inventario para ferreterías y comercio" loading="eager" />
+              <video src="/assets/videos/demos/demo_ferreteria.mp4" poster="/assets/demos-editorial/ferreteria.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sistema POS e inventario para ferreterías y comercio"></video>
             </div>
             <h3>POS y Control Comercial</h3>
             <p>Inventario ágil, facturación en caja y seguimiento de cotizaciones para ferreterías y comercios que buscan orden diario.</p>
             <div class="card-link">Ver demo <span>→</span></div>
+          </a>
+
+          <a class="card" href="https://wa.me/573203619606?text=Hola%20AliadoSoft%2C%20quiero%20ver%20la%20demo%20para%20Barber%C3%ADas%20y%20Grooming." target="_blank" rel="noopener">
+            <div class="thumb">
+              <video src="/assets/videos/demos/demo_barberia.mp4" poster="/assets/demos-editorial/barberia.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Agenda y reservas por WhatsApp para barberías"></video>
+            </div>
+            <h3>Barberías &amp; Grooming</h3>
+            <p>Reserva 24/7 eligiendo barbero, recordatorio automático 2 horas antes y anticipo Nequi/PSE para horas pico sin sillas vacías.</p>
+            <div class="card-link">Solicitar demo <span>→</span></div>
+          </a>
+
+          <a class="card" href="https://wa.me/573203619606?text=Hola%20AliadoSoft%2C%20quiero%20ver%20la%20demo%20para%20Inmobiliarias%20y%20Constructoras." target="_blank" rel="noopener">
+            <div class="thumb">
+              <video src="/assets/videos/demos/demo_inmobiliaria.mp4" poster="/assets/demos-editorial/inmobiliaria.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Calificación IA y visitas para inmobiliarias"></video>
+            </div>
+            <h3>Inmobiliarias &amp; Constructoras</h3>
+            <p>Respuesta IA en segundos a leads de portales y pauta, filtro de zona y presupuesto y agenda de visita guiada en calendario.</p>
+            <div class="card-link">Solicitar demo <span>→</span></div>
+          </a>
+
+          <a class="card" href="https://wa.me/573203619606?text=Hola%20AliadoSoft%2C%20quiero%20ver%20la%20demo%20para%20Firmas%20de%20Abogados." target="_blank" rel="noopener">
+            <div class="thumb">
+              <video src="/assets/videos/demos/demo_firma_profesional.mp4" poster="/assets/demos-editorial/firma_profesional.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Filtro de casos y propuestas para firmas de abogados"></video>
+            </div>
+            <h3>Firmas de Abogados &amp; Consultores</h3>
+            <p>Filtra consultas antes de agendar, envía seguimiento automático a propuestas enviadas y organiza reuniones sin interrupciones.</p>
+            <div class="card-link">Solicitar demo <span>→</span></div>
+          </a>
+
+          <a class="card" href="https://wa.me/573203619606?text=Hola%20AliadoSoft%2C%20quiero%20ver%20la%20demo%20para%20Lavaderos%20y%20Detailing." target="_blank" rel="noopener">
+            <div class="thumb">
+              <video src="/assets/videos/demos/demo_lavadero.mp4" poster="/assets/demos-editorial/lavadero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Turnos y avisos WhatsApp para lavaderos y detailing"></video>
+            </div>
+            <h3>Lavaderos &amp; Detailing</h3>
+            <p>Agenda por tipo de vehículo y servicio, avisa por WhatsApp cuando el carro está listo y reactiva clientes recurrentes.</p>
+            <div class="card-link">Solicitar demo <span>→</span></div>
+          </a>
+
+          <a class="card" href="https://wa.me/573203619606?text=Hola%20AliadoSoft%2C%20quiero%20ver%20la%20demo%20para%20Concesionarios." target="_blank" rel="noopener">
+            <div class="thumb">
+              <video src="/assets/videos/demos/demo_concesionario.mp4" poster="/assets/demos-editorial/concesionario.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Test drives y seguimiento de leads para concesionarios"></video>
+            </div>
+            <h3>Concesionarios de Vehículos</h3>
+            <p>Atiende interesados 24/7 con fichas técnicas, filtra intención de compra o financiación y agenda test drives directo con asesores.</p>
+            <div class="card-link">Solicitar demo <span>→</span></div>
+          </a>
+
+          <a class="card" href="https://wa.me/573203619606?text=Hola%20AliadoSoft%2C%20quiero%20ver%20la%20demo%20para%20Alquiler%20de%20Maquinaria." target="_blank" rel="noopener">
+            <div class="thumb">
+              <video src="/assets/videos/demos/demo_alquiler_maquinaria.mp4" poster="/assets/demos-editorial/alquiler_maquinaria.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cotización y despacho de flota para alquiler de maquinaria"></video>
+            </div>
+            <h3>Alquiler de Maquinaria &amp; Obras</h3>
+            <p>Cotiza alquiler por día, semana o mes al instante por WhatsApp y controla despacho de flota sin dobles reservas entre obras.</p>
+            <div class="card-link">Solicitar demo <span>→</span></div>
           </a>
         </div>
       </div>

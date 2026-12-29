@@ -3,11 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automatizar mi negocio | Aliado Soft</title>
+  <title>Cotizar Automatización WhatsApp IA y Citas | Aliado Soft</title>
   <meta name="description" content="Automatiza la atención al cliente, agenda de citas, recordatorios y seguimiento comercial de tu negocio con Aliado Soft.">
-  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aliadosoft.com/automatizar/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aliado Soft">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:url" content="https://aliadosoft.com/automatizar/">
+  <meta property="og:title" content="Cotizar Automatización WhatsApp IA y Citas | Aliado Soft">
+  <meta property="og:description" content="Automatiza la atención al cliente, agenda de citas, recordatorios y seguimiento comercial de tu negocio con Aliado Soft.">
+  <meta property="og:image" content="https://aliadosoft.com/assets/hero_original_tech.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cotizar Automatización WhatsApp IA y Citas | Aliado Soft">
+  <meta name="twitter:description" content="Configura y cotiza atención 24/7 por WhatsApp, citas sin cruces y recordatorios automáticos para tu negocio.">
+  <meta name="twitter:image" content="https://aliadosoft.com/assets/hero_original_tech.jpg">
+  <!-- Google tag (gtag.js) — Consent-gated -->
+  <script src="/assets/js/ga4-consent.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://aliadosoft.com/#organization",
+        "name": "Aliado Soft",
+        "url": "https://aliadosoft.com/",
+        "telephone": "+57-320-361-9606",
+        "email": "contacto@aliadosoft.com",
+        "logo": "https://aliadosoft.com/assets/logos/aliadosoft_icono_nav.png"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://aliadosoft.com/automatizar/#service",
+        "name": "Configurador y Cotizador de Automatización WhatsApp IA y Citas",
+        "serviceType": "Automatización de atención al cliente por WhatsApp, agendamiento y recordatorios",
+        "url": "https://aliadosoft.com/automatizar/",
+        "description": "Configura y cotiza automatización 24/7 por WhatsApp, agenda sin cruces de horario, recordatorios y seguimiento comercial para tu negocio.",
+        "provider": {
+          "@id": "https://aliadosoft.com/#organization"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Colombia" },
+          { "@type": "Place", "name": "Latinoamérica" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://aliadosoft.com/automatizar/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://aliadosoft.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Automatizar", "item": "https://aliadosoft.com/automatizar/" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -429,10 +482,79 @@
         });
       });
 
+      function resolveInitialVertical(catalog) {
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          const raw = (sp.get('vertical') || sp.get('sector') || '').trim().toLowerCase();
+          if (!raw) return 'barberia';
+          const normalized = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+          const aliasMap = {
+            odontologia: 'odontologia',
+            odontologias: 'odontologia',
+            dental: 'odontologia',
+            clinica: 'odontologia',
+            clinicas: 'odontologia',
+            veterinaria: 'veterinaria',
+            veterinarias: 'veterinaria',
+            vet: 'veterinaria',
+            barberia: 'barberia',
+            barberias: 'barberia',
+            salon: 'barberia',
+            estetica: 'estetica',
+            taller: 'taller-automotriz',
+            talleres: 'taller-automotriz',
+            'taller-automotriz': 'taller-automotriz',
+            automotriz: 'taller-automotriz',
+            mecanica: 'taller-automotriz',
+            bicicletas: 'taller-automotriz',
+            lavadero: 'lavadero',
+            lavaderos: 'lavadero',
+            detailing: 'lavadero',
+            concesionario: 'concesionario',
+            concesionarios: 'concesionario',
+            vehiculos: 'concesionario',
+            restaurante: 'restaurante',
+            restaurantes: 'restaurante',
+            gastronomia: 'restaurante',
+            ferreteria: 'ferreteria',
+            ferreterias: 'ferreteria',
+            comercio: 'comercio',
+            tienda: 'comercio',
+            pos: 'comercio',
+            'sistemas-pos': 'comercio',
+            inmobiliaria: 'inmobiliaria',
+            inmobiliarias: 'inmobiliaria',
+            constructora: 'inmobiliaria',
+            constructoras: 'inmobiliaria',
+            'firma-profesional': 'firma-profesional',
+            profesionales: 'firma-profesional',
+            abogados: 'firma-profesional',
+            consultores: 'firma-profesional',
+            agencia: 'agencia-marketing',
+            agencias: 'agencia-marketing',
+            'agencia-marketing': 'agencia-marketing',
+            'marca-blanca': 'agencia-marketing',
+            alquiler: 'alquiler-maquinaria',
+            'alquiler-maquinaria': 'alquiler-maquinaria',
+            maquinaria: 'alquiler-maquinaria',
+            mudanzas: 'mudanzas',
+            logistica: 'mudanzas',
+            cotizamudanzas: 'mudanzas'
+          };
+          const mapped = aliasMap[normalized] || normalized;
+          const exists = catalog.verticals.some((v) => v.slug === mapped);
+          return exists ? mapped : 'barberia';
+        } catch (_e) {
+          return 'barberia';
+        }
+      }
+
       function renderCatalog(catalog) {
+        const initialVertical = resolveInitialVertical(catalog);
         verticalSelect.innerHTML = catalog.verticals
-          .map((v) => `<option value="${escapeHtml(v.slug)}" ${v.slug === 'barberia' ? 'selected' : ''}>${escapeHtml(v.name)}</option>`)
+          .map((v) => `<option value="${escapeHtml(v.slug)}" ${v.slug === initialVertical ? 'selected' : ''}>${escapeHtml(v.name)}</option>`)
           .join('');
+        verticalSelect.value = initialVertical;
 
         plansContainer.innerHTML = catalog.plans
           .map((p) => {

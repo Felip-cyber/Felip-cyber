@@ -19,7 +19,9 @@ const COMMERCIAL_PAGES = [
   { file: 'cotizamudanzas/index.html', canonical: 'https://aliadosoft.com/cotizamudanzas/' },
   { file: 'aliados-agencias/index.html', canonical: 'https://aliadosoft.com/aliados-agencias/' },
   { file: 'tarjeta/index.html', canonical: 'https://aliadosoft.com/tarjeta/' },
-  { file: 'tarjetas-digitales/index.html', canonical: 'https://aliadosoft.com/tarjetas-digitales/' }
+  { file: 'tarjetas-digitales/index.html', canonical: 'https://aliadosoft.com/tarjetas-digitales/' },
+  { file: 'proyectos/index.html', canonical: 'https://aliadosoft.com/proyectos/' },
+  { file: 'automatizar/index.html', canonical: 'https://aliadosoft.com/automatizar/' }
 ];
 
 const TWELVE_DEMO_LINKS = [
@@ -52,7 +54,7 @@ const TWELVE_DEMO_VIDEOS = [
   'assets/videos/demos/demo_mudanzas.mp4'
 ];
 
-test('All 11 commercial pages have valid canonicals, robots, unique titles/descriptions, JSON-LD, official WhatsApp, and zero dead anchors', () => {
+test('All commercial pages have valid canonicals, robots, unique titles/descriptions, unique H1, JSON-LD, consent-gated GA4, official WhatsApp, and zero dead anchors', () => {
   const titles = new Set();
   const descriptions = new Set();
   const sitemapXml = readFileSync(join(ROOT, 'sitemap.xml'), 'utf-8');
@@ -109,6 +111,15 @@ test('All 11 commercial pages have valid canonicals, robots, unique titles/descr
         assert.ok(hasOrg, `Dangling #organization @id in ${page.file}`);
       }
     }
+
+    const h1Tags = html.match(/<h1\b[^>]*>/gi) || [];
+    assert.equal(h1Tags.length, 1, `Expected exactly 1 <h1> in ${page.file}, found ${h1Tags.length}`);
+
+    assert.doesNotMatch(
+      html,
+      /<script[^>]+src="https:\/\/www\.googletagmanager\.com\/gtag\/js/i,
+      `Unconditional gtag.js script found without consent-gate in ${page.file}`
+    );
 
     const imgs = html.match(/<img\b[^>]*>/gi) || [];
     for (const img of imgs) {
@@ -197,4 +208,74 @@ test('Tarjetas Digitales (/tarjetas-digitales/) FAQPage JSON-LD matches visible 
   assert.ok(html.includes('id="td-btn-share"'), 'Missing share button in simulator');
   assert.ok(html.includes('¿Cumple con las normas de protección de datos en Colombia?'), 'Missing visible FAQ item 3');
   assert.doesNotMatch(html, /"name":\s*"¿Puedo escalar después/, 'Stale JSON-LD FAQ question must not exist');
+});
+
+test('Wave 001 Frente C: /proyectos/, /automatizar/, FAQ parity, Wompi/COP odontología, CLS img dimensions, and uniform consent-gated GA4', () => {
+  const sitemapXml = readFileSync(join(ROOT, 'sitemap.xml'), 'utf-8');
+  const llmsTxt = readFileSync(join(ROOT, 'llms.txt'), 'utf-8');
+  assert.ok(sitemapXml.includes('<loc>https://aliadosoft.com/proyectos/</loc>'), 'Missing /proyectos/ in sitemap.xml');
+  assert.ok(llmsTxt.includes('https://aliadosoft.com/proyectos/'), 'Missing /proyectos/ in llms.txt');
+  assert.ok(llmsTxt.includes('https://aliadosoft.com/automatizar/'), 'Missing /automatizar/ in llms.txt');
+
+  const proyectosHtml = readFileSync(join(ROOT, 'proyectos/index.html'), 'utf-8');
+  assert.doesNotMatch(proyectosHtml, /ALIADOSOFT\.CO|AliadoSoft/, 'Brand typo in /proyectos/');
+  assert.ok(proyectosHtml.includes('ALIADO SOFT'), 'Missing corrected ALIADO SOFT brand in /proyectos/');
+  assert.ok(proyectosHtml.includes('/assets/js/proyectos-lazy-video.js'), 'Missing lazy-video script in /proyectos/');
+  assert.doesNotMatch(proyectosHtml, /<h4\b/i, 'Heading jump to <h4> in /proyectos/');
+  const proyectosVideos = proyectosHtml.match(/<video\b[^>]*>/gi) || [];
+  assert.equal(proyectosVideos.length, 12, 'Expected 12 demo videos in /proyectos/');
+  for (const pv of proyectosVideos) {
+    assert.ok(pv.includes('preload="none"'), `Expected preload="none" on /proyectos/ video: ${pv}`);
+    assert.ok(!/\bautoplay\b/i.test(pv), `Expected no eager autoplay on /proyectos/ video: ${pv}`);
+  }
+  for (const demoSlug of ['barberia', 'inmobiliaria', 'firma-profesional', 'lavadero', 'concesionario', 'alquiler-maquinaria']) {
+    assert.ok(
+      proyectosHtml.includes(`https://aliadosoft-commerce-factory.pages.dev/demos/${demoSlug}/`),
+      `Missing live demo link for ${demoSlug} in /proyectos/`
+    );
+  }
+
+  const automatizarHtml = readFileSync(join(ROOT, 'automatizar/index.html'), 'utf-8');
+  assert.ok(automatizarHtml.includes('URLSearchParams(window.location.search)'), 'Missing URLSearchParams vertical prefill in /automatizar/');
+  assert.ok(automatizarHtml.includes("odontologia: 'odontologia'"), 'Missing odontologia vertical alias in /automatizar/');
+
+  const homeHtml = readFileSync(join(ROOT, 'index.html'), 'utf-8');
+  assert.ok(homeHtml.includes('href="/proyectos/"'), 'Missing /proyectos/ nav/footer link on homepage');
+  assert.ok(homeHtml.includes('id="preguntas-frecuentes"'), 'Missing visible FAQ section on homepage');
+  assert.ok(homeHtml.includes('¿Cómo funciona la prueba gratis de 15 días en automatización e IA?'), 'Missing FAQ 1 on homepage');
+  assert.ok(homeHtml.includes('¿Qué sectores pueden automatizar su operación con Aliado Soft?'), 'Missing FAQ 5 on homepage');
+
+  const agenciasHtml = readFileSync(join(ROOT, 'aliados-agencias/index.html'), 'utf-8');
+  assert.ok(agenciasHtml.includes('href="/proyectos/"'), 'Missing /proyectos/ nav/footer link on aliados-agencias');
+  assert.ok(agenciasHtml.includes('¿Qué tipo de proyectos técnicos podemos delegar en Aliado Soft?'), 'Missing 4th visible FAQ item on aliados-agencias');
+
+  const odontoHtml = readFileSync(join(ROOT, 'software-para-odontologias/index.html'), 'utf-8');
+  assert.ok(odontoHtml.includes('Wompi'), 'Missing Wompi anticipos mention on odontologias');
+  assert.ok(odontoHtml.includes('/automatizar/?vertical=odontologia'), 'Missing /automatizar/?vertical=odontologia CTA');
+  const odontoTitle = odontoHtml.match(/<title>([^<]+)<\/title>/i)[1].trim();
+  assert.ok(odontoTitle.length <= 60, `Odontologia title length ${odontoTitle.length} > 60`);
+  const odontoH2s = [...odontoHtml.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+  assert.equal(new Set(odontoH2s).size, odontoH2s.length, 'Duplicate <h2> headings found in software-para-odontologias');
+
+  const agenciasTitle = agenciasHtml.match(/<title>([^<]+)<\/title>/i)[1].trim();
+  assert.ok(agenciasTitle.length <= 60, `Aliados-agencias title length ${agenciasTitle.length} > 60`);
+  assert.ok(agenciasHtml.includes('name="twitter:card"'), 'Missing twitter:card on aliados-agencias');
+
+  const webHtml = readFileSync(join(ROOT, 'desarrollo-web/index.html'), 'utf-8');
+  assert.ok(webHtml.includes('href="/proyectos/"'), 'Missing /proyectos/ nav/footer link on desarrollo-web');
+  const webTitle = webHtml.match(/<title>([^<]+)<\/title>/i)[1].trim();
+  assert.ok(webTitle.length <= 60, `Desarrollo web title length ${webTitle.length} > 60`);
+  for (const img of webHtml.match(/<img\b[^>]*>/gi) || []) {
+    assert.ok(/\bwidth="\d+"/i.test(img) && /\bheight="\d+"/i.test(img), `Missing explicit width/height on img in desarrollo-web: ${img}`);
+  }
+
+  for (const extraFile of ['es/index.html', 'en/index.html', '404.html']) {
+    const extraHtml = readFileSync(join(ROOT, extraFile), 'utf-8');
+    assert.doesNotMatch(
+      extraHtml,
+      /<script[^>]+src="https:\/\/www\.googletagmanager\.com\/gtag\/js/i,
+      `Unconditional gtag.js script found without consent-gate in ${extraFile}`
+    );
+    assert.ok(extraHtml.includes('/assets/js/ga4-consent.js'), `Missing consent-gated GA4 loader in ${extraFile}`);
+  }
 });

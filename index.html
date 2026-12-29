@@ -3762,6 +3762,7 @@
       <ul class="nav-links">
         <li><a href="#demos-industria" style="color: #fdba74 !important; font-weight: 800;">Demos por industria</a></li>
         <li><a href="#automatizaciones-n8n" style="color: #6ee7b7 !important; font-weight: 700;">Automatizaciones</a></li>
+        <li><a href="/proyectos/">Proyectos</a></li>
         <li class="nav-dropdown">
           <a href="#demos-industria" aria-haspopup="true">Soluciones <i class="fas fa-chevron-down" style="font-size:0.65rem;margin-left:4px;" aria-hidden="true"></i></a>
           <div class="nav-dropdown-menu" role="menu" aria-label="Módulos de soluciones">
@@ -3803,6 +3804,7 @@
     <ul class="mobile-nav-links">
       <li><a href="#demos-industria" onclick="closeMobileNav()" style="color:#fdba74 !important; font-weight:800;"><span>Demos por industria</span> <i class="fas fa-layer-group" style="font-size:1.1rem; color:#f97316;" aria-hidden="true"></i></a></li>
       <li><a href="#automatizaciones-n8n" onclick="closeMobileNav()" style="color:#6ee7b7 !important; font-weight:700;"><span>Automatizaciones n8n 24/7</span> <i class="fas fa-project-diagram" style="font-size:1.05rem; color:#10b981;" aria-hidden="true"></i></a></li>
+      <li><a href="/proyectos/" onclick="closeMobileNav()"><span>Proyectos y Demos</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/aliados-agencias/" onclick="closeMobileNav()"><span>Alianzas B2B para Agencias</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/automatizacion-empresarial/" onclick="closeMobileNav()"><span>Automatización Empresarial</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
       <li><a href="/software-para-talleres/" onclick="closeMobileNav()"><span>Software para Talleres</span> <i class="fas fa-arrow-right" style="font-size:1.1rem; color:var(--orange-primary);"></i></a></li>
@@ -4612,7 +4614,7 @@
           padding: 14px 16px;
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-        #auto-video-dialog .auto-dlg-head h1 {
+        #auto-video-dialog .auto-dlg-head h2 {
           margin: 0;
           font-size: 0.98rem;
           font-weight: 700;
@@ -5095,7 +5097,7 @@
       <!-- Modal nativo accesible para vista previa de Reels (light-dismiss + Esc) -->
       <dialog id="auto-video-dialog" closedby="any" aria-labelledby="auto-video-title">
         <div class="auto-dlg-head">
-          <h1 id="auto-video-title">Demo de automatización</h1>
+          <h2 id="auto-video-title">Demo de automatización</h2>
           <form method="dialog" style="margin:0;">
             <button type="submit" class="auto-dlg-close" aria-label="Cerrar vista previa de video">
               <i class="fas fa-times" aria-hidden="true"></i>
@@ -5230,6 +5232,119 @@
           }
         })();
       </script>
+    </section>
+
+    <section id="preguntas-frecuentes" class="section-wrap" aria-labelledby="faq-home-title" style="background:#fafafa;border-top:1px solid #f4f4f5;padding:72px 0;">
+      <style>
+        #preguntas-frecuentes .faq-head {
+          max-width: 720px;
+          margin: 0 auto 36px;
+          text-align: center;
+        }
+        #preguntas-frecuentes .faq-kicker {
+          display: inline-block;
+          background: #fff7ed;
+          color: #c2410c;
+          border: 1px solid #fed7aa;
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          padding: 5px 12px;
+          border-radius: 999px;
+          margin-bottom: 12px;
+        }
+        #preguntas-frecuentes .faq-head h2 {
+          color: #09090b;
+          font-size: clamp(1.6rem, 3vw, 2.2rem);
+          font-weight: 800;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          margin: 0 0 10px;
+        }
+        #preguntas-frecuentes .faq-head p {
+          color: #52525b;
+          font-size: 1rem;
+          margin: 0;
+        }
+        #preguntas-frecuentes .home-faq-list {
+          max-width: 860px;
+          margin: 0 auto;
+          display: grid;
+          gap: 12px;
+        }
+        #preguntas-frecuentes .home-faq-item {
+          background: #ffffff;
+          border: 1px solid #e4e4e7;
+          border-radius: 14px;
+          padding: 18px 20px;
+          transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+        #preguntas-frecuentes .home-faq-item[open] {
+          border-color: #fdba74;
+          box-shadow: 0 10px 28px rgba(9, 9, 11, 0.04);
+        }
+        #preguntas-frecuentes .home-faq-item summary {
+          list-style: none;
+          cursor: pointer;
+          font-weight: 700;
+          font-size: 1rem;
+          color: #09090b;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+        }
+        #preguntas-frecuentes .home-faq-item summary::-webkit-details-marker {
+          display: none;
+        }
+        #preguntas-frecuentes .home-faq-item summary::after {
+          content: "+";
+          color: #ea580c;
+          font-size: 1.25rem;
+          font-weight: 700;
+          line-height: 1;
+          flex-shrink: 0;
+        }
+        #preguntas-frecuentes .home-faq-item[open] summary::after {
+          content: "−";
+        }
+        #preguntas-frecuentes .home-faq-item p {
+          margin: 12px 0 0;
+          color: #52525b;
+          font-size: 0.95rem;
+          line-height: 1.65;
+        }
+      </style>
+      <div class="container">
+        <div class="faq-head">
+          <span class="faq-kicker">Preguntas Frecuentes</span>
+          <h2 id="faq-home-title">Respuestas claras antes de automatizar tu negocio</h2>
+          <p>Todo lo que necesitas saber sobre nuestra prueba de 15 días, tiempos de entrega y cumplimiento legal.</p>
+        </div>
+        <div class="home-faq-list">
+          <details class="home-faq-item" open>
+            <summary>¿Cómo funciona la prueba gratis de 15 días en automatización e IA?</summary>
+            <p>Configuramos tu automatización (captura web, WhatsApp IA 24/7 o agenda con recordatorios) sin costo de instalación para que pruebes resultados reales durante 15 días. Si te funciona, definimos un plan mensual ajustado a tu volumen.</p>
+          </details>
+          <details class="home-faq-item">
+            <summary>¿Cuánto tiempo toma implementar una automatización o software a medida?</summary>
+            <p>Los flujos de automatización comercial, agenda y WhatsApp IA se activan en pocos días. Los sistemas POS y software a medida se entregan por fases operativas con avances visibles desde la primera semana.</p>
+          </details>
+          <details class="home-faq-item">
+            <summary>¿La automatización de WhatsApp cumple políticas oficiales y Ley 1581?</summary>
+            <p>Sí. Trabajamos con integraciones oficiales, consentimiento explícito de datos (Ley 1581 de 2012 en Colombia) y trazabilidad completa sin spam ni prácticas que pongan en riesgo tu línea.</p>
+          </details>
+          <details class="home-faq-item">
+            <summary>¿Trabajan solo en una ciudad o en toda Colombia y Latinoamérica?</summary>
+            <p>Operamos 100% en línea con empresas en toda Colombia, Latinoamérica, España y Estados Unidos, brindando implementación, capacitación y soporte continuo remoto.</p>
+          </details>
+          <details class="home-faq-item">
+            <summary>¿Qué sectores pueden automatizar su operación con Aliado Soft?</summary>
+            <p>Atendemos clínicas veterinarias, consultorios odontológicos, restaurantes, talleres automotrices, tiendas retail con POS por tallas, inmobiliarias, empresas de mudanzas y firmas de servicios.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
     <section id="contacto" class="section-wrap">
@@ -5527,6 +5642,7 @@
         <div>
           <h3 class="ft-col-title">Soluciones</h3>
           <ul class="ft-list">
+            <li><a href="/proyectos/">Proyectos y Demos</a></li>
             <li><a href="/software-a-medida/">Software a Medida</a></li>
             <li><a href="/desarrollo-web/">Desarrollo Web</a></li>
             <li><a href="/automatizacion-empresarial/">Automatización Empresarial</a></li>
@@ -6517,12 +6633,10 @@
         name: d.name || '',
         businessName: d.company || (d.sector ? `${d.sector} (${d.name || 'Cliente Web'})` : d.name || 'Cliente Web'),
         company: d.company || '',
-        sector: d.sector || '',
         demoSpecs: d.demoSpecs || '',
         desiredIntegrations: d.desiredIntegrations || [],
         whatsapp: d.whatsapp || '',
         phone: d.whatsapp || '',
-        email: d.email || '',
         serviceType: d.type || 'Diagnóstico general',
         description: enrichedDesc,
         channel,

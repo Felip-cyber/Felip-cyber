@@ -56,7 +56,7 @@ Valores orientativos en pesos colombianos (COP) sujetos a volumen de conversacio
   - Configurador guiado por sector: https://aliadosoft.com/automatizar/
 - **Problema que resuelve:** Leads de pauta (Meta Ads / Google Ads) que se enfrían por respuesta tardía y agencias de marketing sin equipo de ingeniería propio.
 - **Capacidades clave:**
-  - Respuesta inmediata (< 5 segundos) 24/7 con captura estructurada de datos, calificación y envío a Google Sheets, CRM o n8n/webhooks firmados con HMAC.
+  - Respuesta inmediata (< 5 segundos) 24/7 con captura estructurada de datos, calificación y envío a Google Sheets, CRM o webhooks firmados con HMAC.
   - Brazo técnico marca blanca para agencias: landings de alta conversión, tiendas virtuales, integraciones de pauta y mantenimiento mensual sin ampliar nómina fija.
 
 ---
@@ -98,7 +98,7 @@ Valores orientativos en pesos colombianos (COP) sujetos a volumen de conversacio
 
 ## 6. Arquitectura Tecnológica, Seguridad y Cumplimiento
 
-- **Stack de producción:** HTML5/CSS3 editorial y Astro/TypeScript en frontend, Node.js / Python / PostgreSQL en backend, automatización en n8n con webhooks firmados (HMAC/SHA-256), pasarelas colombianas e internacionales (**Wompi** con PSE/Nequi/Daviplata y **Stripe**), y despliegue en Cloudflare Pages / Workers / Render / VPS endurecidos.
+- **Stack de producción:** HTML5/CSS3 editorial y Astro/TypeScript en frontend, Node.js / Python / PostgreSQL en backend, motores de automatización 24/7 con webhooks firmados (HMAC/SHA-256), pasarelas colombianas e internacionales (**Wompi** con PSE/Nequi/Daviplata y **Stripe**), y despliegue en Cloudflare Pages / Workers / Render / VPS endurecidos.
 - **Privacidad y normativa Colombia:** Cumplimiento de **Ley 1581 de 2012** (autorización previa, expresa e informada para tratamiento de datos personales) y **Ley 2300 de 2023** (*Dejen de Fregar* — control de horarios y canales autorizados).
 - **Políticas públicas:**
   - Privacidad: https://aliadosoft.com/privacidad/

@@ -22,6 +22,9 @@
 > Plataforma corporativa en producción global desplegada en **Cloudflare Pages** con SSL/TLS 1.3 y enrutamiento de correo corporativo (`contacto@aliadosoft.com`). Diseñada para empresas y negocios que buscan sistematizar su operación, vender por WhatsApp y escalar sus ventas.
 
 - 🌐 **Producción en Vivo:** [https://aliadosoft.com](https://aliadosoft.com)
+- 🦷 **Clínicas y Odontologías (WhatsApp IA 24/7):** [aliadosoft.com/software-para-odontologias/](https://aliadosoft.com/software-para-odontologias/)
+- 🤖 **Automatización Empresarial y WhatsApp IA:** [aliadosoft.com/automatizacion-empresarial/](https://aliadosoft.com/automatizacion-empresarial/)
+- 🧩 **Vitrina de Proyectos y Demos Reales:** [aliadosoft.com/proyectos/](https://aliadosoft.com/proyectos/)
 - ⚡ **Ingeniería:** Vanilla JavaScript ES6+, CSS Moderno de alto contraste, carga < 1s y 0 dependencias externas pesadas.
 - 📐 **Calidad:** Diseño 100% responsive (1920px a 360px), formularios con doble canal (WhatsApp + Correo) y auditoría visual en tiempo real.
 - 🎯 **Propósito:** Construir software real, catálogos digitales sin comisiones y sistemas de control POS para negocios y talleres.

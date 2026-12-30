@@ -61,6 +61,7 @@ test('All commercial pages have valid canonicals, robots, unique titles/descript
   const robotsTxt = readFileSync(join(ROOT, 'robots.txt'), 'utf-8');
 
   assert.match(robotsTxt, /Allow:\s*\//);
+  assert.match(robotsTxt, /Disallow:\s*\/cdn-cgi\//);
   assert.match(robotsTxt, /Sitemap:\s*https:\/\/aliadosoft\.com\/sitemap\.xml/);
 
   for (const page of COMMERCIAL_PAGES) {

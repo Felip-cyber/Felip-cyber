@@ -122,6 +122,13 @@ test('All commercial pages have valid canonicals, robots, unique titles/descript
       `Unconditional gtag.js script found without consent-gate in ${page.file}`
     );
 
+    const unwrappedMailto = html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/gi, '');
+    assert.doesNotMatch(
+      unwrappedMailto,
+      /<a\b[^>]*href=["']mailto:/i,
+      `Unwrapped mailto link (will trigger Cloudflare /cdn-cgi/l/email-protection 404) in ${page.file}`
+    );
+
     const imgs = html.match(/<img\b[^>]*>/gi) || [];
     for (const img of imgs) {
       if (img.includes('id="modal-lightbox-img"')) continue;
